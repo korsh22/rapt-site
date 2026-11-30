@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261130e">
-<link rel="stylesheet" href="css/tour.css?v=20261130e">
+<link rel="stylesheet" href="css/style.css?v=20261130f">
+<link rel="stylesheet" href="css/tour.css?v=20261130f">
 <link rel="icon" href="assets/logo/rapt-logo-dark.svg">
 <!-- Яндекс Метрика: тот же счётчик, что на главной -->
 <!-- Примерка шрифтов заголовков: ?font=unb | osw | pf | dela (onest — как сейчас). Выбор запоминается до закрытия вкладки -->
@@ -96,21 +96,27 @@
     <img class="t-hero__bg" src="assets/img/karelia-camp.jpg" alt="Прыжок с верёвкой со скалы над Ладожским озером" fetchpriority="high">
     <a class="t-back" href="index.html#tours">Все туры</a>
     <div class="t-hero__in">
-      <h1 class="t-hero__title" id="t-title"><span class="t-hero__script">Карелия</span><span class="t-hero__big">Экстрим-кэмп</span></h1>
-      <p class="t-hero__lead">Три дня в&nbsp;шхере на&nbsp;Ладоге: прыжки над&nbsp;водой, баня на&nbsp;берегу и&nbsp;никакого города</p>
-      <div class="t-hero__cta">
-        <a class="btn btn--red btn--lg" href="#book">Записаться</a>
-        <a class="round" href="#program" aria-label="Смотреть программу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      <div class="t-hero__main">
+        <h1 class="t-hero__title" id="t-title"><span class="t-hero__script">Карелия</span><span class="t-hero__big">Экстрим-кэмп</span></h1>
+        <p class="t-hero__lead">Три дня в&nbsp;шхере на&nbsp;Ладоге: прыжки над&nbsp;водой, баня на&nbsp;берегу и&nbsp;никакого города</p>
+        <div class="t-hero__cta">
+          <a class="btn btn--red btn--lg" href="#book">Записаться</a>
+          <a class="round" href="#program" aria-label="Смотреть программу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="t-hero__prog" href="#program">Программа по&nbsp;дням</a>
+        </div>
       </div>
-    </div>
-    <div class="t-trust">
-      <div class="faces" aria-hidden="true"><img src="assets/img/faces/f1.jpg" alt=""><img src="assets/img/faces/f2.jpg" alt=""><img src="assets/img/faces/f3.jpg" alt=""><img src="assets/img/faces/f4.jpg" alt=""></div>
-      <p>С&nbsp;нами уже<br><b>2&nbsp;000+ человек</b></p>
-    </div>
-    <div class="t-badge">
-      <div class="faces faces--sm" aria-hidden="true"><img src="assets/img/faces/f5.jpg" alt=""><img src="assets/img/faces/f6.jpg" alt=""><img src="assets/img/faces/f2.jpg" alt=""></div>
-      <p class="t-badge__n">35 м</p>
-      <p class="t-badge__d">скала над&nbsp;водой</p>
+      <!-- Карточка с главными цифрами тура: стекло с тёмной подложкой, чтобы читалось на любом фото -->
+      <aside class="t-hero__card" aria-label="Коротко о туре">
+        <ul class="t-hero__stats">
+          <li><b>35&nbsp;м</b><span>скала над&nbsp;водой</span></li>
+          <li><b>3&nbsp;дня</b><span>июнь&nbsp;— август</span></li>
+          <li><b>до&nbsp;10</b><span>человек в&nbsp;группе</span></li>
+        </ul>
+        <div class="t-hero__trust">
+          <div class="faces" aria-hidden="true"><img src="assets/img/faces/f1.jpg" alt=""><img src="assets/img/faces/f2.jpg" alt=""><img src="assets/img/faces/f3.jpg" alt=""><img src="assets/img/faces/f4.jpg" alt=""></div>
+          <p>С&nbsp;нами уже <b>2&nbsp;000+ человек</b></p>
+        </div>
+      </aside>
     </div>
   </section>
 
@@ -640,7 +646,7 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261130e" defer></script>
+<script src="js/main.js?v=20261130f" defer></script>
 <!-- Панель примерки шрифтов: видна только когда открыт сайт с ?font=… -->
 <script>
 (function () {
