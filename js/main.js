@@ -472,6 +472,22 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   render(); restart();
 })();
 
+// Звук видео на первом экране: по кнопке включается и выключается
+(function () {
+  const b = document.querySelector('.hero__sound');
+  const v = document.querySelector('.hero .slider__video');
+  if (!b || !v) return;
+  const label = b.querySelector('span');
+  b.addEventListener('click', () => {
+    const on = v.muted;
+    v.muted = !on;
+    if (on) { v.volume = 0.8; v.play().catch(() => {}); }
+    b.setAttribute('aria-pressed', String(on));
+    const t = on ? 'Выключить звук' : 'Включить звук';
+    b.setAttribute('aria-label', t); label.textContent = t;
+  });
+})();
+
 // Клики по контактам — цель для Метрики
 document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('click', () => {
   if (typeof window.ym === 'function') window.ym(0, 'reachGoal', a.dataset.goal); // 0 → номер счётчика

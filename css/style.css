@@ -1093,3 +1093,18 @@ html.intro-on, html.intro-on body { overflow: hidden; }
   .date__seats { grid-column: 1 / -1; grid-row: 2; }
 }
 @media (max-width: 760px) { .hero__text { flex: 0 0 auto; } .hero__in { justify-content: flex-end; gap: 28px; } }
+
+/* стык «RAPT в цифрах» и отзывов — без скругления */
+.nums, .nums__sticky { border-radius: var(--r-block) var(--r-block) 0 0 !important; }
+.nums + .reviews { border-radius: 0 0 var(--r-block) var(--r-block) !important; margin-top: 0; }
+/* кнопка звука на первом экране */
+.hero__sound { position: absolute; z-index: 5; right: var(--gut); top: 104px; display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(26,26,26,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; font: 600 14px/1 'Onest', Arial, sans-serif; transition: background .25s, border-color .25s; }
+.hero__sound:hover { background: rgba(26,26,26,.6); border-color: #fff; }
+.hero__sound svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hero__sound svg path:first-child { fill: currentColor; }
+.hero__sound .hs-on { display: none; }
+.hero__sound[aria-pressed="true"] .hs-on { display: inline; }
+.hero__sound[aria-pressed="true"] .hs-off { display: none; }
+.hero__sound[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
+@media (min-width: 1440px) { .hero__sound { right: calc((100vw - var(--wrap)) / 2); } }
+@media (max-width: 760px) { .hero__sound { top: auto; bottom: auto; top: 88px; right: 16px; padding: 9px; } .hero__sound span { display: none; } }
