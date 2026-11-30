@@ -1128,3 +1128,15 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 .font-try a:hover { background: rgba(255,255,255,.2); }
 .font-try a.is-on { background: var(--red); }
 .font-try .font-try__all { background: transparent; border: 1px solid rgba(255,255,255,.35); }
+
+/* ===== Чередование тёмных и белых блоков на главной (правило заказчика): отзывы — белые ===== */
+.reviews { background: var(--paper) !important; color: var(--ink) !important; border-radius: 0 !important; margin-left: 0 !important; margin-right: 0 !important; }
+.reviews__lead p { color: var(--muted); }
+.reviews__count { color: #9A9A9A !important; }
+.reviews__count b { color: var(--ink); }
+.reviews .arrow--light { border-color: var(--ink); color: var(--ink); }
+.reviews .arrow--light:hover { background: var(--ink); color: #fff; }
+.reviews .dcard { box-shadow: 0 30px 60px -34px rgba(26,26,26,.45); }
+.reviews .dcard--light { background: var(--card); }
+/* цифры снова скруглены целиком: под ними теперь белый блок */
+.nums, .nums__sticky { border-radius: var(--r-block) !important; }
