@@ -492,3 +492,59 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('click', () => {
   if (typeof window.ym === 'function') window.ym(0, 'reachGoal', a.dataset.goal); // 0 → номер счётчика
 }));
+
+// Петербург: карточка «Ближайший прыжок» висит на верёвке — падает с отскоком и качается от скролла и курсора
+(function () {
+  const card = document.querySelector('.spb__card');
+  if (!card) return;
+  const next = card.querySelector('.spb__next');
+  const bg = card.querySelector('.spb__bg');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wide = matchMedia('(min-width: 901px)');
+  card.classList.add('spb--anim');
+  let a = 0, va = 0, y = 0, vy = 0, rope = 0, raf = 0, lastY = scrollY, inView = false, dropped = false;
+
+  function useRope() { return !reduce && wide.matches && next; }
+  function measure() {
+    if (!next) return;
+    card.classList.toggle('spb--rope', useRope());
+    const s = next.style.transform; next.style.transform = 'none';
+    rope = Math.max(60, next.getBoundingClientRect().top - card.getBoundingClientRect().top);
+    next.style.transform = s;
+    card.style.setProperty('--rope', rope + 'px');
+  }
+  function apply() { next.style.setProperty('--sa', a.toFixed(3) + 'deg'); next.style.setProperty('--sy', y.toFixed(1) + 'px'); }
+  function step() {
+    va += -a * 0.011; va *= 0.982; a += va;          // маятник
+    vy += -y * 0.028; vy *= 0.9; y += vy;            // пружина верёвки
+    apply();
+    if (Math.abs(a) + Math.abs(va) > 0.004 || Math.abs(y) + Math.abs(vy) > 0.2) raf = requestAnimationFrame(step);
+    else { a = va = y = vy = 0; apply(); raf = 0; }
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(step); }
+
+  function parallax() {
+    if (!bg || reduce) return;
+    const r = card.getBoundingClientRect(), vh = innerHeight;
+    const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height)));
+    bg.style.setProperty('--py', ((p - 0.5) * -70).toFixed(1) + 'px');
+  }
+
+  new IntersectionObserver((es) => es.forEach((e) => {
+    inView = e.isIntersecting;
+    if (inView && !dropped && e.intersectionRatio >= 0.3) {
+      dropped = true; card.classList.add('is-in');
+      if (useRope()) { measure(); y = -rope * 0.55; vy = 0; va = 0.5; kick(); }
+    }
+  }), { threshold: [0, 0.3] }).observe(card);
+
+  addEventListener('scroll', () => {
+    const d = scrollY - lastY; lastY = scrollY;
+    if (!inView) return;
+    parallax();
+    if (useRope() && dropped) { va += Math.max(-0.14, Math.min(0.14, d * 0.0022)); kick(); }
+  }, { passive: true });
+  if (next) next.addEventListener('pointermove', (e) => { if (useRope() && e.pointerType === 'mouse') { va += Math.max(-0.12, Math.min(0.12, e.movementX * 0.006)); kick(); } });
+  addEventListener('resize', () => { measure(); parallax(); });
+  measure(); parallax();
+})();

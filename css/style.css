@@ -1140,3 +1140,28 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 .reviews .dcard--light { background: var(--card); }
 /* цифры снова скруглены целиком: под ними теперь белый блок */
 .nums, .nums__sticky { border-radius: var(--r-block) !important; }
+
+/* ===== Петербург: карточка на верёвке, падение с отскоком, параллакс фона ===== */
+.spb__bg { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); transition: none; will-change: transform; }
+.spb__card:hover .spb__bg { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); }
+.spb__next { position: relative; transform-origin: 50% calc(-1 * var(--rope, 300px)); transform: translate3d(0, var(--sy, 0px), 0) rotate(var(--sa, 0deg)); will-change: transform; }
+.spb__rope { display: none; position: absolute; left: 50%; bottom: calc(100% - 6px); width: 4px; margin-left: -2px; height: calc(var(--rope, 300px) + var(--sy, 0px)); border-radius: 3px; pointer-events: none;
+  background: repeating-linear-gradient(180deg, #C2453F 0 7px, #A8362F 7px 9px); box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
+.spb__rope::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; border: 3px solid #fff; background: var(--red); box-shadow: 0 4px 12px -4px rgba(0,0,0,.5); }
+.spb__rope::before { content: ""; position: absolute; left: 50%; top: -2px; width: 26px; height: 8px; margin-left: -13px; border-radius: 0 0 6px 6px; background: #fff; }
+.spb--rope .spb__rope { display: block; }
+@keyframes spb-drop { 0% { opacity: 0; transform: translateY(-70px); } 45% { opacity: 1; transform: translateY(12px); } 68% { transform: translateY(-6px); } 86% { transform: translateY(2px); } 100% { opacity: 1; transform: none; } }
+.spb--anim:not(.is-in) :is(.spb__text > *, .spb__places li) { opacity: 0; }
+.spb--anim.is-in :is(.spb__text > p, .spb__title, .spb__places li) { animation: spb-drop 1.1s cubic-bezier(.3,.7,.3,1) both; }
+.spb--anim.is-in .spb__title { animation-delay: .08s; }
+.spb--anim.is-in .spb__lead { animation-delay: .18s; }
+.spb--anim.is-in .spb__places { opacity: 1; }
+.spb--anim.is-in .spb__places li:nth-child(1) { animation-delay: .3s; }
+.spb--anim.is-in .spb__places li:nth-child(2) { animation-delay: .4s; }
+.spb--anim.is-in .spb__places li:nth-child(3) { animation-delay: .5s; }
+.spb__places li { transition: transform .35s cubic-bezier(.3,1.6,.5,1), background .25s; }
+.spb__places li:hover { transform: translateY(4px); background: rgba(194,69,63,.55); }
+/* без верёвки (телефон) карточка просто падает вместе с текстом */
+.spb--anim:not(.spb--rope):not(.is-in) .spb__next { opacity: 0; }
+.spb--anim.is-in:not(.spb--rope) .spb__next { animation: spb-drop 1.1s .55s cubic-bezier(.3,.7,.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .spb--anim :is(.spb__text > *, .spb__places li, .spb__next) { animation: none !important; opacity: 1 !important; } .spb__bg { transform: scale(1.05); } }
