@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAPT — шрифты заголовков</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Unbounded:wght@500;600;700&family=Oswald:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Dela+Gothic+One&display=swap">
+<style>
+  :root { --ink: #1A1A1A; --paper: #FFFFFF; --red: #C2453F; --card: #F2F2F0; --card-dark: #2A2A2A; --muted: #6B6B6B; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 'Onest', Arial, sans-serif; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 40px); }
+  header { padding: 48px 0 24px; }
+  header h1 { margin: 0; font: 700 clamp(32px, 4vw, 52px)/1.05 'Onest', sans-serif; letter-spacing: -0.035em; }
+  header p { margin: 14px 0 0; max-width: 62ch; color: var(--muted); }
+  .opt { margin: 28px 0 56px; }
+  .opt__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 14px; }
+  .opt__name { margin: 0; font: 700 22px/1.2 'Onest', sans-serif; }
+  .opt__name small { display: inline-block; margin-left: 10px; padding: 4px 10px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 13px; font-weight: 600; vertical-align: middle; }
+  .opt__desc { margin: 6px 0 0; max-width: 64ch; color: var(--muted); font-size: 15.5px; }
+  .opt__go { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; }
+  .opt__go:hover { background: var(--red); }
+  .demo { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; }
+  .hero { position: relative; min-height: 400px; border-radius: 28px; overflow: hidden; color: #fff; padding: 32px; display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate;
+    background: #222 url("assets/video/home-poster.jpg") center / cover; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.7)); }
+  .tag { align-self: flex-start; padding: 6px 14px; border-radius: 999px; background: rgba(26,26,26,.35); border: 1px solid rgba(255,255,255,.3); font-size: 13px; font-weight: 600; margin-bottom: 16px; }
+  .t1 { margin: 0; font-size: clamp(32px, 3.6vw, 52px); line-height: 1.04; max-width: 14ch; }
+  .sub { margin: 14px 0 0; color: #EDEDED; font-size: 15.5px; max-width: 40ch; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px; font-weight: 600; font-size: 14.5px; }
+  .btn--red { background: var(--red); color: #fff; } .btn--white { background: #fff; color: var(--ink); }
+  .side { display: grid; gap: 12px; grid-template-rows: auto 1fr; }
+  .panel { border-radius: 28px; background: var(--card); padding: 26px 28px; }
+  .t2 { margin: 0; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.05; }
+  .panel p:not(.t2) { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .card { border-radius: 24px; background: var(--card-dark); color: #fff; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+  .t3 { margin: 0; font-size: 22px; line-height: 1.15; }
+  .card span { color: #BDBDBD; font-size: 14px; }
+  .num { border-radius: 24px; background: var(--red); color: #fff; padding: 22px; display: grid; align-content: space-between; }
+  .num b { font-size: clamp(40px, 4vw, 58px); line-height: .9; font-weight: 700; white-space: nowrap; }
+  .num span { font-size: 14px; }
+  .mark { display: inline-block; padding: 0 .12em; background: var(--red); color: #fff; border-radius: .14em; transform: rotate(-1.5deg); }
+  /* шрифты вариантов */
+  .f-onest :is(.t1, .t2, .t3, .num b) { font-family: 'Onest', sans-serif; font-weight: 700; letter-spacing: -0.035em; }
+  .f-unb :is(.t1, .t2, .t3, .num b) { font-family: 'Unbounded', sans-serif; font-weight: 600; letter-spacing: -0.03em; }
+  .f-unb .t1 { font-size: clamp(28px, 3vw, 44px); } .f-unb .t2 { font-size: clamp(24px, 2.4vw, 34px); } .f-unb .t3 { font-size: 19px; }
+  .f-osw :is(.t1, .t2, .t3, .num b) { font-family: 'Oswald', sans-serif; font-weight: 600; text-transform: uppercase; letter-spacing: 0; }
+  .f-osw .t1 { font-size: clamp(38px, 4.4vw, 64px); line-height: .98; } .f-osw .t2 { font-size: clamp(32px, 3.2vw, 46px); line-height: 1; } .f-osw .t3 { font-size: 24px; }
+  .f-pf :is(.t1, .t2, .t3, .num b) { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+  .f-pf .mark { font-style: italic; }
+  .f-dela :is(.t1, .t2, .t3, .num b) { font-family: 'Dela Gothic One', sans-serif; font-weight: 400; letter-spacing: -0.01em; }
+  .f-dela .t1 { font-size: clamp(28px, 3.2vw, 46px); line-height: 1.1; } .f-dela .t2 { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1; } .f-dela .t3 { font-size: 19px; }
+  footer { padding: 8px 0 64px; color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 860px) { .demo { grid-template-columns: 1fr; } .hero { min-height: 360px; padding: 24px; } }
+  @media (max-width: 480px) { .row { grid-template-columns: 1fr; } .opt__go { width: 100%; justify-content: center; } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Шрифт заголовков: варианты</h1>
+  <p>Основной текст во всех вариантах остаётся Onest — он хорошо читается. Меняется только шрифт заголовков, цифр и названий туров. Кнопка «Открыть сайт» показывает весь сайт с этим шрифтом. Внизу сайта будет панель, ею можно переключать варианты прямо на странице.</p>
+</header>
+<main class="wrap" id="list"></main>
+<footer class="wrap">Все шрифты бесплатные (Google Fonts), с кириллицей, их можно использовать в коммерческом проекте.</footer>
+<script>
+  var V = [
+    ['onest', 'Onest', 'сейчас', 'Ровный и аккуратный, отлично читается. Минус — нейтральный: такой шрифт легко спутать с любым другим сайтом.'],
+    ['unb', 'Unbounded', 'характер', 'Широкий, округлый, современный. Сразу узнаётся, похож на шрифты спортивных и outdoor-брендов. Заголовки получаются плотными и уверенными.'],
+    ['osw', 'Oswald', 'спорт и экспедиции', 'Узкий плакатный шрифт заглавными буквами. Ощущение спорта, экспедиций и афиши. Длинные заголовки помещаются в одну-две строки.'],
+    ['pf', 'Playfair Display', 'путешествия', 'Журнальная антиква с засечками, акцентные слова — курсивом. Больше про атмосферу путешествий и комфорт, меньше про экстрим.'],
+    ['dela', 'Dela Gothic One', 'самый смелый', 'Очень жирный, дерзкий шрифт с японским характером. Запоминается сильнее всех, но им лучше набирать только крупные заголовки.']
+  ];
+  document.getElementById('list').innerHTML = V.map(function (v) {
+    return '<section class="opt f-' + v[0] + '">' +
+      '<div class="opt__head"><div><h2 class="opt__name">' + v[1] + '<small>' + v[2] + '</small></h2><p class="opt__desc">' + v[3] + '</p></div>' +
+      '<a class="opt__go" href="index.html?font=' + v[0] + '">Открыть сайт с этим шрифтом →</a></div>' +
+      '<div class="demo">' +
+        '<div class="hero"><span class="tag">Туры и прыжки с 2007 года</span><p class="t1">19 лет нам доверяют жизнь. Теперь — отпуск</p><p class="sub">Авторские путешествия, в которых прыжок — часть большого приключения</p><div class="btns"><span class="btn btn--red">Расписание туров</span><span class="btn btn--white">Роупджампинг в Петербурге</span></div></div>' +
+        '<div class="side"><div class="panel"><p class="t2">Нам доверяют <span class="mark">жизнь</span></p><p>Без текучки: прыжки проводят те же люди, что и 19 лет назад. Мы знаем своё дело и отвечаем за него сами.</p></div>' +
+        '<div class="row"><div class="card"><p class="t3">Карелия: экстрим-кэмп</p><span>3 дня · от 34 900 ₽</span></div><div class="num"><b>2 000+</b><span>людей уже были с нами</span></div></div></div>' +
+      '</div></section>';
+  }).join('');
+</script>
+</body>
+</html>

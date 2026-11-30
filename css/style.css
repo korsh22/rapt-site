@@ -1108,3 +1108,23 @@ html.intro-on, html.intro-on body { overflow: hidden; }
 .hero__sound[aria-pressed="true"] { background: var(--red); border-color: var(--red); }
 @media (min-width: 1440px) { .hero__sound { right: calc((100vw - var(--wrap)) / 2); } }
 @media (max-width: 760px) { .hero__sound { top: auto; bottom: auto; top: 88px; right: 16px; padding: 9px; } .hero__sound span { display: none; } }
+
+/* ===== Примерка шрифтов заголовков (?font=…). Основной текст везде остаётся Onest ===== */
+html.f-unb :is(h1, h2, h3, .h2, .hero__title, .nums__n, .spb__date, .jb__n, .mate__big, .card__title, .slide__title, .gift__title, .faq-sec__title, .apply__title, .crew__title, .t-hero h1, .sc__n, .intro__alt b, .ticket__h, .dcard__q) { font-family: 'Unbounded', 'Onest', sans-serif; font-weight: 600; letter-spacing: -0.03em; }
+html.f-unb :is(.hero__title) { font-size: clamp(34px, 4vw, 62px); }
+html.f-unb :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title) { font-size: clamp(28px, 3.6vw, 48px); }
+html.f-osw :is(h1, h2, h3, .h2, .hero__title, .nums__n, .spb__date, .jb__n, .mate__big, .card__title, .slide__title, .gift__title, .faq-sec__title, .apply__title, .crew__title, .t-hero h1, .sc__n, .intro__alt b, .ticket__h, .dcard__q) { font-family: 'Oswald', 'Onest', sans-serif; font-weight: 600; letter-spacing: 0; text-transform: uppercase; }
+html.f-osw .hero__title { font-size: clamp(42px, 5.2vw, 84px); line-height: .98; }
+html.f-osw :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title) { font-size: clamp(36px, 4.6vw, 64px); line-height: 1; }
+html.f-osw .card__title { font-size: 26px; }
+html.f-pf :is(h1, h2, h3, .h2, .hero__title, .nums__n, .spb__date, .jb__n, .mate__big, .card__title, .slide__title, .gift__title, .faq-sec__title, .apply__title, .crew__title, .t-hero h1, .sc__n, .intro__alt b, .ticket__h, .dcard__q) { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; letter-spacing: -0.01em; }
+html.f-pf .mark { font-style: italic; }
+html.f-dela :is(h1, h2, h3, .h2, .hero__title, .nums__n, .spb__date, .jb__n, .mate__big, .card__title, .slide__title, .gift__title, .faq-sec__title, .apply__title, .crew__title, .t-hero h1, .sc__n, .intro__alt b, .ticket__h, .dcard__q) { font-family: 'Dela Gothic One', 'Onest', sans-serif; font-weight: 400; letter-spacing: -0.01em; }
+html.f-dela .hero__title { font-size: clamp(34px, 4.2vw, 64px); line-height: 1.08; }
+html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title) { font-size: clamp(28px, 3.7vw, 50px); line-height: 1.1; }
+.font-try { position: fixed; z-index: 9000; left: 16px; bottom: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; max-width: calc(100vw - 32px); padding: 10px; border-radius: 18px; background: rgba(26,26,26,.88); backdrop-filter: blur(12px); color: #fff; font: 500 13px/1.2 'Onest', Arial, sans-serif; box-shadow: 0 12px 30px -12px rgba(0,0,0,.6); }
+.font-try b { padding: 0 6px; font-weight: 600; color: #BDBDBD; }
+.font-try a { padding: 8px 12px; border-radius: 999px; color: #fff; text-decoration: none; background: rgba(255,255,255,.1); }
+.font-try a:hover { background: rgba(255,255,255,.2); }
+.font-try a.is-on { background: var(--red); }
+.font-try .font-try__all { background: transparent; border: 1px solid rgba(255,255,255,.35); }

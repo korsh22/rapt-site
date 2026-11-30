@@ -8,9 +8,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261130d">
+<link rel="stylesheet" href="css/style.css?v=20261130e">
 <link rel="icon" href="assets/logo/rapt-logo-dark.svg">
 <!-- Яндекс Метрика: вставить счётчик сюда. Цели: отправка формы (form_sent), клики по Telegram / телефону / почте (contact_click) -->
+<!-- Примерка шрифтов заголовков: ?font=unb | osw | pf | dela (onest — как сейчас). Выбор запоминается до закрытия вкладки -->
+<script>
+(function () {
+  var F = {unb:'Unbounded:wght@500;600;700',osw:'Oswald:wght@500;600;700',pf:'Playfair+Display:ital,wght@0,600;0,700;1,600',dela:'Dela+Gothic+One'}, q = new URLSearchParams(location.search).get('font'), k;
+  try { if (q !== null) sessionStorage.setItem('rapt-font', q); k = sessionStorage.getItem('rapt-font'); } catch (e) { k = q; }
+  if (!k || !F[k]) return;
+  document.documentElement.classList.add('f-' + k, 'f-try');
+  var l = document.createElement('link'); l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=' + F[k] + '&display=swap';
+  document.head.appendChild(l);
+})();
+</script>
 </head>
 <body>
 <!-- Заставка при первом входе: верёвка с логотипом «прыгает» вниз, счётчик высоты 0 → 35 м, потом экран уезжает вверх.
@@ -468,6 +480,17 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=20261130d" defer></script>
+<script src="js/main.js?v=20261130e" defer></script>
+<!-- Панель примерки шрифтов: видна только когда открыт сайт с ?font=… -->
+<script>
+(function () {
+  var h = document.documentElement; if (!/(^| )f-try( |$)/.test(h.className) && new URLSearchParams(location.search).get('font') === null) return;
+  var cur = (h.className.match(/f-(unb|osw|pf|dela)/) || [, 'onest'])[1];
+  var L = [['onest', 'Onest (сейчас)'], ['unb', 'Unbounded'], ['osw', 'Oswald'], ['pf', 'Playfair Display'], ['dela', 'Dela Gothic One']];
+  var d = document.createElement('div'); d.className = 'font-try';
+  d.innerHTML = '<b>Шрифт заголовков</b>' + L.map(function (x) { return '<a href="?font=' + x[0] + '"' + (x[0] === cur ? ' class="is-on"' : '') + '>' + x[1] + '</a>'; }).join('') + '<a class="font-try__all" href="fonts.html">Сравнить все</a>';
+  document.body.appendChild(d);
+})();
+</script>
 </body>
 </html>
