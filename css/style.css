@@ -1176,7 +1176,7 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 /* ближайшие приключения: белые карточки на тёмном, вертикальное фото, цена и группа прижаты к низу */
 .tours--white-cards .tours__head { align-items: flex-end; }
 .tours--white-cards .card { background: #fff !important; color: var(--ink); flex-basis: clamp(280px, 27vw, 360px); }
-.tours--white-cards .card:is(:hover, :focus-within) { background: #fff !important; box-shadow: 0 30px 50px -28px rgba(0,0,0,.9); }
+.tours--white-cards .card:is(:hover, :focus-within) { color: var(--ink) !important; background: #fff !important; box-shadow: 0 30px 50px -28px rgba(0,0,0,.9); }
 .tours--white-cards .card__ph { aspect-ratio: 4 / 5; }
 .tours--white-cards .card__body { gap: 12px; padding: 22px 24px 24px; }
 .tours--white-cards .card__text { color: #4A4A4A; font-size: 15.5px; line-height: 1.45; }
@@ -1332,3 +1332,5 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 .doc-page .footer { margin-top: 0; }
 .nowrap { white-space: nowrap; }
 @media (max-width: 640px) { .spb__btn { font-size: 15px; padding-left: 14px; padding-right: 14px; } .spb__next { padding: 22px 20px; } }
+.tours--white-cards .card:is(:hover, :focus-within) .card__title { color: var(--ink) !important; }
+.tours--white-cards .card:is(:hover, :focus-within) .btn--line:not(:hover) { color: var(--ink) !important; border-color: var(--ink) !important; }
