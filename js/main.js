@@ -419,10 +419,42 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const restart = () => { clearInterval(timer); if (!reduceMotion) timer = setInterval(next, 7000); };
   document.querySelector('[data-deck="next"]')?.addEventListener('click', () => { next(); restart(); });
   document.querySelector('[data-deck="prev"]')?.addEventListener('click', () => { prev(); restart(); });
-  deck.addEventListener('click', () => { next(); restart(); });
-  let x0 = null;
-  deck.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
-  deck.addEventListener('touchend', (e) => { if (x0 !== null && Math.abs(e.changedTouches[0].clientX - x0) > 40) { next(); restart(); } x0 = null; });
+  // перетаскивание мышью и пальцем: верхняя карточка едет за курсором; утянули дальше 70 px — улетает, иначе возвращается.
+  // Влево — следующий отзыв, вправо — предыдущий. Простой клик — следующий
+  let x0 = null, dx = 0, drag = null;
+  deck.style.touchAction = 'pan-y';
+  deck.addEventListener('pointerdown', (e) => {
+    if (busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    drag = cards[order[0]]; x0 = e.clientX; dx = 0;
+    drag.style.transition = 'none';
+    deck.setPointerCapture(e.pointerId);
+    clearInterval(timer);
+  });
+  deck.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    dx = e.clientX - x0;
+    drag.style.transform = `translateX(${dx}px) rotate(${dx / 18}deg)`;
+  });
+  const release = () => {
+    if (!drag) return;
+    const c = drag; drag = null;
+    c.style.transition = ''; c.style.transform = '';
+    if (Math.abs(dx) < 6) next();               // клик
+    else if (dx < -70) next();
+    else if (dx > 70) prev();
+    restart();
+  };
+  deck.addEventListener('pointerup', release);
+  deck.addEventListener('pointercancel', () => { dx = 0; if (drag) { drag.style.transition = ''; drag.style.transform = ''; drag = null; } });
+  deck.addEventListener('dragstart', (e) => e.preventDefault());
+  // горизонтальная прокрутка тачпадом
+  let wheelLock = 0;
+  deck.addEventListener('wheel', (e) => {
+    if (Math.abs(e.deltaX) < Math.abs(e.deltaY) || Math.abs(e.deltaX) < 25) return;
+    e.preventDefault();
+    const now = Date.now(); if (now - wheelLock < 700) return; wheelLock = now;
+    (e.deltaX > 0 ? next : prev)(); restart();
+  }, { passive: false });
   deck.addEventListener('mouseenter', () => clearInterval(timer));
   deck.addEventListener('mouseleave', restart);
   render(); restart();

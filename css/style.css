@@ -1334,3 +1334,4 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 @media (max-width: 640px) { .spb__btn { font-size: 15px; padding-left: 14px; padding-right: 14px; } .spb__next { padding: 22px 20px; } }
 .tours--white-cards .card:is(:hover, :focus-within) .card__title { color: var(--ink) !important; }
 .tours--white-cards .card:is(:hover, :focus-within) .btn--line:not(:hover) { color: var(--ink) !important; border-color: var(--ink) !important; }
+.deck { cursor: grab; } .deck:active { cursor: grabbing; } @media (hover:hover) and (pointer:fine) { .deck, .deck * { cursor: grab !important; } .deck:active, .deck:active * { cursor: grabbing !important; } }
