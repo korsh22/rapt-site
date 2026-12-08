@@ -91,7 +91,8 @@
   });
 })();
 
-// Форма заявки. Пока без отправки: сюда подключается Telegram-бот, почта или CRM
+// Форма заявки. Пока без отправки: сюда подключается Telegram-бот, почта или CRM.
+// Обязательные поля — с атрибутом required. При отправке в заявку пишутся дата, время и версия согласия (consent_at, consent_version)
 (function () {
   const form = document.getElementById('apply');
   if (!form) return;
@@ -100,24 +101,25 @@
 
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = form.elements.name;
-    const contact = form.elements.contact;
+    const fields = [...form.querySelectorAll('input[required]:not([type=checkbox])')];
     const agree = form.elements.agree;
-    [name, contact].forEach((f) => f.setAttribute('aria-invalid', String(!f.value.trim())));
+    fields.forEach((f) => f.setAttribute('aria-invalid', String(!f.value.trim())));
+    const empty = fields.find((f) => !f.value.trim());
 
     let msg = '';
-    if (!name.value.trim() || !contact.value.trim()) msg = 'Заполни имя и телефон или ник в Telegram — без них не сможем связаться.';
-    else if (!agree.checked) msg = 'Поставь галочку согласия на обработку данных, иначе заявку не отправить.';
+    if (empty) msg = 'Заполните имя и телефон — без них мы не сможем связаться с вами.';
+    else if (!agree.checked) msg = 'Поставьте галочку согласия на обработку данных, иначе заявку не отправить.';
 
     if (msg) {
       error.textContent = msg;
       error.hidden = false;
-      (!name.value.trim() ? name : !contact.value.trim() ? contact : agree).focus();
+      (empty || agree).focus();
       return;
     }
 
     error.hidden = true;
-    // TODO: отправка данных + цель Метрики: ym(XXXXXX, 'reachGoal', 'form_sent')
+    if (form.elements.consent_at) form.elements.consent_at.value = new Date().toISOString();
+    // TODO: отправка данных (вместе с consent_at и consent_version) + цель Метрики: ym(XXXXXX, 'reachGoal', 'form_sent')
     form.classList.add('is-sent');
     done.hidden = false;
     done.focus();
@@ -192,52 +194,6 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
     words.forEach((w, k) => w.classList.toggle('on', k < n));
   };
   window.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update);
-  update();
-})();
-
-// «RAPT в цифрах»: при прокрутке по очереди показываются цифры, число досчитывает от нуля, фон меняется
-(function () {
-  const sec = document.getElementById('numbers');
-  if (!sec) return;
-  const items = [...sec.querySelectorAll('.nums__list li')];
-  const bgs = [...sec.querySelectorAll('.nums__bg')];
-  const bars = [...sec.querySelectorAll('.nums__bars i')];
-  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  bgs.forEach((im) => { im.loading = 'eager'; });
-  let stage = -1, raf = 0, seen = false;
-
-  const countUp = (el) => {
-    const to = Number(el.dataset.to);
-    if (still) { el.textContent = to.toLocaleString('ru-RU'); return; }
-    const t0 = performance.now(), dur = 1200;
-    const step = (now) => {
-      const k = Math.min(1, (now - t0) / dur);
-      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('ru-RU');
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  };
-
-  const setStage = (n) => {
-    if (n === stage) return;
-    stage = n;
-    items.forEach((li, k) => li.classList.toggle('is-on', k === n));
-    bgs.forEach((im, k) => im.classList.toggle('is-on', k === n));
-    bars.forEach((b, k) => b.classList.toggle('is-on', k === n));
-    const num = items[n] && items[n].querySelector('[data-to]');
-    if (num && seen) countUp(num);
-  };
-
-  const update = () => {
-    raf = 0;
-    const r = sec.getBoundingClientRect();
-    if (r.top < window.innerHeight && !seen) { seen = true; stage = -1; }
-    const range = sec.offsetHeight - window.innerHeight;
-    const p = Math.min(0.999, Math.max(0, -r.top / range));
-    setStage(Math.floor(p * items.length));
-  };
-  window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
   window.addEventListener('resize', update);
   update();
 })();
@@ -530,15 +486,16 @@ document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('clic
     bg.style.setProperty('--py', ((p - 0.5) * -70).toFixed(1) + 'px');
   }
 
-  new IntersectionObserver((es) => es.forEach((e) => {
-    inView = e.isIntersecting;
-    if (inView && !dropped && e.intersectionRatio >= 0.3) {
-      dropped = true; card.classList.add('is-in');
-      if (useRope()) { measure(); y = -rope * 0.55; vy = 0; va = 0.5; kick(); }
-    }
-  }), { threshold: [0, 0.3] }).observe(card);
+  // падение запускается, когда верх карточки прошёл четверть экрана (или карточка уже выше) — даже при очень быстрой прокрутке
+  function tryDrop() {
+    if (dropped || card.getBoundingClientRect().top > innerHeight * 0.75) return;
+    dropped = true; card.classList.add('is-in');
+    if (useRope()) { measure(); y = -rope * 0.55; vy = 0; va = 0.5; kick(); }
+  }
+  new IntersectionObserver((es) => es.forEach((e) => { inView = e.isIntersecting; if (inView) tryDrop(); }), { threshold: [0, 0.15, 0.3] }).observe(card);
 
   addEventListener('scroll', () => {
+    tryDrop();
     const d = scrollY - lastY; lastY = scrollY;
     if (!inView) return;
     parallax();
@@ -547,4 +504,51 @@ document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('clic
   if (next) next.addEventListener('pointermove', (e) => { if (useRope() && e.pointerType === 'mouse') { va += Math.max(-0.12, Math.min(0.12, e.movementX * 0.006)); kick(); } });
   addEventListener('resize', () => { measure(); parallax(); });
   measure(); parallax();
+})();
+
+// «RAPT в цифрах»: число досчитывает от нуля, когда плитка появилась на экране (год 2007 — без пробела)
+(function () {
+  const nums = document.querySelectorAll('[data-count]');
+  if (!nums.length) return;
+  const fmt = (el, v) => { el.textContent = el.hasAttribute('data-plain') ? String(v) : v.toLocaleString('ru-RU'); };
+  const run = (el) => {
+    const to = Number(el.dataset.count);
+    if (reduceMotion) { fmt(el, to); return; }
+    const from = el.hasAttribute('data-plain') ? to - 40 : 0;
+    const t0 = performance.now(), dur = 1400;
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / dur);
+      fmt(el, Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3))));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { run(e.target); io.unobserve(e.target); } }), { threshold: 0.6 });
+  nums.forEach((el) => io.observe(el));
+})();
+
+// Вопросы: режим «соло» — открыт только один вопрос, остальные закрываются
+(function () {
+  document.querySelectorAll('[data-solo]').forEach((box) => {
+    const items = [...box.querySelectorAll('details')];
+    items.forEach((d) => d.addEventListener('toggle', () => {
+      if (d.open) items.forEach((o) => { if (o !== d) o.open = false; });
+    }));
+  });
+})();
+
+// Всплывающие окна (данные ИП, противопоказания): кнопка с data-open="id" открывает, × / фон / Esc закрывают
+(function () {
+  document.addEventListener('click', (e) => {
+    const op = e.target.closest('[data-open]');
+    if (op) {
+      const d = document.getElementById(op.dataset.open);
+      if (d && d.showModal) { e.preventDefault(); d.showModal(); }
+      return;
+    }
+    const cl = e.target.closest('[data-close]');
+    if (cl) { const d = cl.closest('dialog'); if (d) d.close(); return; }
+    if (e.target.tagName === 'DIALOG') e.target.close(); // клик по затемнению
+  });
 })();

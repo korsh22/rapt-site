@@ -1165,3 +1165,170 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 .spb--anim:not(.spb--rope):not(.is-in) .spb__next { opacity: 0; }
 .spb--anim.is-in:not(.spb--rope) .spb__next { animation: spb-drop 1.1s .55s cubic-bezier(.3,.7,.3,1) both; }
 @media (prefers-reduced-motion: reduce) { .spb--anim :is(.spb__text > *, .spb__places li, .spb__next) { animation: none !important; opacity: 1 !important; } .spb__bg { transform: scale(1.05); } }
+
+/* ===== 08.12 — правки Андрея по главной ===== */
+/* первый экран: три слова столбиком, последнее красное */
+.hero__title--words { max-width: none !important; text-transform: uppercase; font-size: clamp(40px, 6vw, 96px); line-height: .94; letter-spacing: -0.03em; }
+.hero__title--words span { display: block; }
+.hero__accent { color: var(--red); }
+.hero__sub { max-width: 40ch; }
+
+/* ближайшие приключения: белые карточки на тёмном, вертикальное фото, цена и группа прижаты к низу */
+.tours--white-cards .tours__head { align-items: flex-end; }
+.tours--white-cards .card { background: #fff !important; color: var(--ink); flex-basis: clamp(280px, 27vw, 360px); }
+.tours--white-cards .card:is(:hover, :focus-within) { background: #fff !important; box-shadow: 0 30px 50px -28px rgba(0,0,0,.9); }
+.tours--white-cards .card__ph { aspect-ratio: 4 / 5; }
+.tours--white-cards .card__body { gap: 12px; padding: 22px 24px 24px; }
+.tours--white-cards .card__text { color: #4A4A4A; font-size: 15.5px; line-height: 1.45; }
+.tours--white-cards .card__img--soon small { color: #9A9A9A; }
+.card__dates { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.card__dates li { padding: 6px 12px; border-radius: 999px; background: var(--card); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.card__dates--wait li { background: transparent; border: 1.5px dashed #C9C9C9; color: var(--muted); font-weight: 500; }
+.card__foot { margin-top: auto; width: 100%; padding-top: 14px; border-top: 1px solid #E6E6E3; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.card__price { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+.card__group { font-size: 14px; color: var(--muted); }
+.tours--white-cards .btn--line { border-color: var(--ink) !important; color: var(--ink) !important; width: 100%; justify-content: center; margin-top: 4px; }
+.tours--white-cards .btn--line:hover { border-color: var(--red) !important; color: #fff !important; }
+.tours--white-cards .tours__foot { justify-content: center; }
+
+/* Петербург: три места фото-плитками, плашка на верёвке со ссылкой на страницу прыжков */
+.spb__places { gap: 10px; flex-wrap: nowrap; }
+.spb__places li { position: relative; overflow: hidden; width: 150px; aspect-ratio: 3 / 4; padding: 12px; display: flex; flex-direction: column; justify-content: flex-end; gap: 0; border-radius: var(--r-md); background: #222; border: 1px solid rgba(255,255,255,.22); isolation: isolate; }
+.spb__places li img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.spb__places li::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.78) 100%); }
+.spb__places li:hover { transform: translateY(4px); background: #222; }
+.spb__places li:hover img { transform: scale(1.08); }
+.spb__places b { font-size: 17px; }
+.spb__places span { font-size: 13.5px; color: #DADADA; }
+.spb__state[hidden] { display: none !important; }
+.spb__more { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2); font-size: 14.5px; line-height: 1.4; color: #DADADA; }
+.spb__btn { margin-top: 14px; width: 100%; justify-content: center; }
+.spb__btn span { margin-left: 10px; }
+@media (max-width: 900px) {
+  .spb__places li { flex: 1 1 0; width: auto; min-width: 0; }
+  .spb__places b { font-size: 15px; }
+  .spb__places span { font-size: 12.5px; }
+}
+
+/* RAPT в цифрах: тёмный блок, 4 плитки + 2 фото (стиль бывшего «Нам доверяют жизнь») */
+.trust { margin: 0 var(--edge); border-radius: var(--r-block); background: var(--ink); color: #fff; padding: clamp(64px, 8vw, 112px) 0; }
+.trust__kicker { font-size: 15px; font-weight: 600; color: #FF9C96; margin-bottom: 14px; }
+.trust__title { max-width: 22ch; margin-bottom: 40px; }
+.trust__grid { display: grid; gap: 14px; grid-template-columns: 1.1fr 1fr 1fr 1.1fr; grid-template-rows: repeat(2, minmax(240px, auto)); }
+.trust__ph { position: relative; margin: 0; border-radius: var(--r-lg); overflow: hidden; background: #222; grid-row: 1 / 3; }
+.trust__ph--a { grid-column: 1; } .trust__ph--b { grid-column: 4; }
+.trust__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.2,.7,.2,1); }
+@media (hover: hover) { .trust__ph:hover img { transform: scale(1.05); } }
+.trust__n { border-radius: var(--r-lg); background: var(--card-dark); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.trust__n--red { background: var(--red); }
+.trust__n--light { background: #F2F2F0; color: var(--ink); }
+.trust__num { font-size: clamp(44px, 4.4vw, 68px); line-height: .9; font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.trust__n h3 { font-size: 20px; font-weight: 600; line-height: 1.2; }
+.trust__n p:not(.trust__num) { margin-top: 6px; font-size: 15.5px; line-height: 1.4; color: #C9C9C9; }
+.trust__n--red p:not(.trust__num) { color: #fff; }
+.trust__n--light p:not(.trust__num) { color: var(--muted); }
+@media (max-width: 1024px) {
+  .trust__grid { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .trust__ph { grid-row: auto; grid-column: auto !important; aspect-ratio: 4 / 3; }
+}
+/* телефон: фото прячем, плитки при прокрутке ложатся стопкой одна на другую */
+@media (max-width: 640px) {
+  .trust__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .trust__ph { display: none; }
+  .trust__n { position: sticky; top: calc(84px + var(--n) * 14px); min-height: 190px; box-shadow: 0 -10px 30px -12px rgba(0,0,0,.6); }
+}
+
+/* отзывы: в каждой карточке фото человека на месте поездки + подпись места */
+.deck--ph .dcard { padding: 0; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 0; overflow: hidden; }
+.dcard__ph { position: relative; margin: 0; }
+.dcard__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.dcard__ph .ph__pill { top: auto; bottom: 16px; left: 16px; padding-left: 14px; }
+.dcard__body { padding: 32px 34px 28px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+.deck--ph blockquote { font-size: clamp(18px, 1.45vw, 21px); }
+.deck--ph .dcard__who { display: block; font-weight: 600; font-size: 16px; line-height: 1.35; }
+.deck--ph .dcard__who span { display: block; font-weight: 400; font-size: 14.5px; opacity: .7; }
+@media (max-width: 640px) {
+  .deck--ph { height: 560px; }
+  .deck--ph .dcard { grid-template-columns: minmax(0, 1fr); grid-template-rows: 190px 1fr; }
+  .dcard__body { padding: 22px 22px 22px; }
+}
+
+/* О проекте: тёмный блок 50/50 — фото и текст */
+.story { margin: 0 var(--edge); border-radius: var(--r-block); background: var(--ink); color: #fff; overflow: clip; }
+.story__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 620px; }
+.story__ph { position: relative; margin: 0; }
+.story__ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.story__text { padding: clamp(40px, 6vw, 96px) clamp(28px, 5vw, 80px); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 18px; }
+.story__title { margin: 0; max-width: 16ch; }
+.story__lead { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.35; font-weight: 600; }
+.story__text p:not(.story__lead) { color: #C9C9C9; max-width: 52ch; }
+.story__text .btn { margin-top: 12px; }
+.story__text .btn span { margin-left: 10px; }
+@media (max-width: 900px) {
+  .story__in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .story__ph { aspect-ratio: 4 / 3; }
+}
+
+/* вопросы: кнопка-ссылка на противопоказания */
+.qa__link { padding: 0; border: 0; background: none; color: #fff; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.qa__link:hover, .qa__a a:hover { color: #FF9C96; }
+.qa__a a { color: #fff; text-underline-offset: 4px; }
+.qa__a p + p { margin-top: 10px; }
+
+/* короткая форма */
+.apply--short .apply__title { margin-top: 0; }
+.apply--short .steps { margin-top: 28px; }
+.apply--short .check { font-size: 13px; line-height: 1.45; }
+.check a { color: inherit; text-underline-offset: 3px; }
+
+/* подвал */
+.footer__contacts { align-items: center; }
+.footer__hours { color: var(--muted-dark); font-size: 14px; width: 100%; text-align: right; }
+.footer__ip { padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.footer__ip:hover { color: #fff; }
+.footer__note { width: 100%; font-size: 12.5px; opacity: .75; }
+@media (max-width: 1024px) { .footer__hours { text-align: left; } }
+
+/* всплывающие окна */
+.modal { width: min(620px, calc(100vw - 32px)); max-height: calc(100svh - 48px); padding: clamp(24px, 4vw, 40px); border: 0; border-radius: var(--r-lg); background: #fff; color: var(--ink); box-shadow: 0 40px 80px -30px rgba(0,0,0,.6); overflow: auto; }
+.modal::backdrop { background: rgba(20,20,20,.6); backdrop-filter: blur(4px); }
+.modal[open] { animation: rise .4s cubic-bezier(.2,.7,.2,1) both; }
+.modal__x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--card); color: var(--ink); font-size: 26px; line-height: 1; cursor: pointer; }
+.modal__x:hover { background: var(--red); color: #fff; }
+.modal__title { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin: 0 48px 20px 0; }
+.modal__dl { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 10px 20px; margin: 0; font-size: 15.5px; }
+.modal__dl dt { color: var(--muted); }
+.modal__dl dd { margin: 0; font-weight: 500; }
+.modal__dl a, .modal__note a { color: var(--ink); }
+.modal__list { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15.5px; line-height: 1.45; }
+.modal__note { margin-top: 18px; color: var(--muted); font-size: 14.5px; }
+@media (max-width: 560px) { .modal__dl { grid-template-columns: minmax(0, 1fr); gap: 2px; } .modal__dl dd { margin-bottom: 10px; } }
+
+/* ===== Страницы документов: политика, согласие, оферта ===== */
+.doc-page { background: var(--paper); }
+.doc-head { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid #EAEAE7; }
+.doc-head__in { display: flex; justify-content: space-between; align-items: center; min-height: 68px; }
+.doc-head__logo img { display: block; height: 24px; width: auto; }
+.doc-head__back { color: var(--ink); font-weight: 600; font-size: 15px; text-decoration: none; }
+.doc-head__back:hover { color: var(--red); }
+.doc { padding: clamp(36px, 5vw, 72px) 0 clamp(56px, 7vw, 96px); }
+.doc__in { max-width: 860px; }
+.doc__tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
+.doc__tabs a { padding: 9px 16px; border-radius: 999px; background: var(--card); color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 600; }
+.doc__tabs a:hover { background: #E6E6E3; }
+.doc__tabs a[aria-current] { background: var(--ink); color: #fff; }
+.doc__body { font-size: 16.5px; line-height: 1.6; }
+.doc__body h1 { font-size: clamp(30px, 4vw, 48px); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; margin: 0; text-wrap: balance; }
+.doc__sub { margin-top: 8px; font-size: 19px; color: var(--muted); }
+.doc__date { margin: 14px 0 28px; display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--card); color: var(--muted); font-size: 14px; }
+.doc__body h1 + .doc__date, .doc__sub + .doc__date { display: table; }
+.doc__body h2 { margin: 40px 0 12px; font-size: clamp(21px, 2vw, 26px); line-height: 1.2; font-weight: 700; letter-spacing: -0.015em; }
+.doc__body h3 { margin: 24px 0 8px; font-size: 18px; font-weight: 600; }
+.doc__body p { margin: 0 0 12px; }
+.doc__body ul { margin: 0 0 14px; padding-left: 22px; }
+.doc__body li { margin-bottom: 4px; }
+.doc__body li::marker { color: var(--red); }
+.doc__body a { color: var(--ink); text-underline-offset: 3px; }
+.doc-page .footer { margin-top: 0; }
+.nowrap { white-space: nowrap; }
+@media (max-width: 640px) { .spb__btn { font-size: 15px; padding-left: 14px; padding-right: 14px; } .spb__next { padding: 22px 20px; } }
