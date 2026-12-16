@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Экстрим-кэмп в&nbsp;Карелии&nbsp;— RAPT</title>
-<meta name="description" content="Три дня в шхере на севере Ладожского озера: прыжки с верёвкой над водой, сапы, скалолазание, баня на берегу и еда от шефа.">
+<title>Карелия: экстрим-кэмп&nbsp;— RAPT</title>
+<meta name="description" content="Три дня в уединённой шхере на севере Ладожского озера: прыжки над водой, сапы, скалолазание, баня на берегу и живая музыка.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261208f">
-<link rel="stylesheet" href="css/tour.css?v=20261208f">
+<link rel="stylesheet" href="css/style.css?v=20261216b">
+<link rel="stylesheet" href="css/tour.css?v=20261216b">
+<link rel="stylesheet" href="css/pages.css?v=20261216b">
 <link rel="icon" href="assets/logo/rapt-logo-dark.svg">
 <!-- Яндекс Метрика: тот же счётчик, что на главной -->
 <!-- Примерка шрифтов заголовков: ?font=unb | osw | pf | dela (onest — как сейчас). Выбор запоминается до закрытия вкладки -->
@@ -82,7 +83,7 @@
       <a href="index.html#tours">Календарь приключений</a>
       <a href="index.html#spb">Прыжки в&nbsp;Петербурге</a>
       <a href="index.html#certificates">Сертификаты</a>
-      <a href="index.html#about">О&nbsp;проекте</a>
+      <a href="about.html">О&nbsp;проекте</a>
       <a href="#form">Связаться</a>
     </nav>
     <a class="btn btn--ghost header__tg" href="https://t.me/raptteam" target="_blank" rel="noopener" data-goal="contact_click">Написать в&nbsp;Telegram</a>
@@ -92,320 +93,244 @@
 
 <main id="main">
 
-  <!-- 1. Первый экран тура: рукописное слово + крупный заголовок, внизу — «доверие» и плашка с главной цифрой -->
+  <!-- 1. Обложка + 2. Краткая информация о туре (стеклянная карточка справа).
+       Стрелку «вниз» убрали по просьбе Андрея. Сложность и даты — уточнить -->
   <section class="t-hero" aria-labelledby="t-title">
     <img class="t-hero__bg" src="assets/img/karelia-camp.jpg" alt="Прыжок с верёвкой со скалы над Ладожским озером" fetchpriority="high">
-    <a class="t-back" href="index.html#tours">Все туры</a>
+    <a class="t-back" href="index.html#tours">Все приключения</a>
     <div class="t-hero__in">
       <div class="t-hero__main">
         <h1 class="t-hero__title" id="t-title"><span class="t-hero__script">Карелия</span><span class="t-hero__big">Экстрим-кэмп</span></h1>
-        <p class="t-hero__lead">Три дня в&nbsp;шхере на&nbsp;Ладоге: прыжки над&nbsp;водой, баня на&nbsp;берегу и&nbsp;никакого города</p>
+        <p class="t-hero__lead">Три дня в&nbsp;уединённой шхере на&nbsp;севере Ладожского озера. Разнообразные активности, уютный лагерь и&nbsp;большая компания классных ребят. Это&nbsp;маленькая жизнь вдали от&nbsp;городской суеты.</p>
         <div class="t-hero__cta">
-          <a class="btn btn--red btn--lg" href="#book">Записаться</a>
-          <a class="round" href="#program" aria-label="Смотреть программу"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a class="btn btn--red btn--lg" href="#form">Записаться</a>
           <a class="t-hero__prog" href="#program">Программа по&nbsp;дням</a>
         </div>
       </div>
-      <!-- Карточка с главными цифрами тура: стекло с тёмной подложкой, чтобы читалось на любом фото -->
-      <aside class="t-hero__card" aria-label="Коротко о туре">
-        <ul class="t-hero__stats">
-          <li><b>35&nbsp;м</b><span>скала над&nbsp;водой</span></li>
-          <li><b>3&nbsp;дня</b><span>июнь&nbsp;— август</span></li>
-          <li><b>до&nbsp;10</b><span>человек в&nbsp;группе</span></li>
-        </ul>
-        <div class="t-hero__trust">
-          <div class="faces" aria-hidden="true"><img src="assets/img/faces/f1.jpg" alt=""><img src="assets/img/faces/f2.jpg" alt=""><img src="assets/img/faces/f3.jpg" alt=""><img src="assets/img/faces/f4.jpg" alt=""></div>
-          <p>С&nbsp;нами уже <b>2&nbsp;000+ человек</b></p>
-        </div>
+      <aside class="t-hero__card t-info" aria-label="Коротко о туре">
+        <dl class="t-info__list">
+          <div><dt>Даты</dt><dd>12–14 июня, 3–5 июля, 7–9 августа</dd></div>
+          <div><dt>Стоимость</dt><dd>от&nbsp;34 900 ₽</dd></div>
+          <div><dt>Размер группы</dt><dd>до&nbsp;36 гостей</dd></div>
+          <div><dt>Формат</dt><dd>Кэмп в&nbsp;палаточном лагере</dd></div>
+          <div><dt>Сложность</dt><dd>Лёгкая, подойдёт новичкам</dd></div>
+        </dl>
       </aside>
     </div>
   </section>
 
-  <!-- 2. О выезде: слева текст, по центру — фото-слайдер «Яркие моменты», справа — факты и отзыв -->
-  <section class="ov" aria-labelledby="ov-title">
-    <div class="wrap ov__in">
-      <div class="ov__text">
-        <p class="ov__over"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 2.9 6.9L22 9.3l-5.5 4.7 1.7 7.3L12 17.6 5.8 21.3l1.7-7.3L2 9.3l7.1-.4L12 2Z"/></svg>О&nbsp;выезде</p>
-        <h2 class="ov__title" id="ov-title">Три дня, когда каждый день не&nbsp;похож на&nbsp;другой&nbsp;— <span>Ладога</span></h2>
-        <ul class="ov__tags">
-          <li>Прыжки над&nbsp;водой</li>
-          <li>Сапы</li>
-          <li>Баня на&nbsp;берегу</li>
-        </ul>
-        <p class="ov__p">Уединённая шхера на&nbsp;севере Ладожского озера. Прыжки с&nbsp;35-метровой скалы, скалолазание, гамаки и&nbsp;костёр, еда от&nbsp;шеф-повара и&nbsp;большая компания крутых ребят. Тотальная перезагрузка от&nbsp;городской суеты.</p>
-        <a class="link-arrow" href="#program">Смотреть программу<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-      </div>
-
-      <div class="hl" aria-roledescription="карусель" aria-label="Яркие моменты">
-        <ul class="hl__track" id="hl-track">
-          <li><img src="assets/img/karelia-jump-v.jpg" alt="Прыжок с верёвкой со скалы над водой" loading="lazy"><div class="hl__cap"><h3>Три прыжка над&nbsp;водой</h3><p>С&nbsp;35-метровой скалы прямо над&nbsp;Ладогой</p></div></li>
-          <li><img src="assets/img/karelia-sup.jpg" alt="Участники на сапах" loading="lazy"><div class="hl__cap"><h3>Сапы по&nbsp;шхерам</h3><p>Тихая вода и&nbsp;виды северной природы</p></div></li>
-          <li><img src="assets/img/climb.jpg" alt="Участница лезет по скале" loading="lazy"><div class="hl__cap"><h3>Скалолазание</h3><p>С&nbsp;инструктором и&nbsp;страховкой</p></div></li>
-          <li><img src="assets/img/hammock.jpg" alt="Гамаки в лагере" loading="lazy"><div class="hl__cap"><h3>Уютный лагерь</h3><p>Гамаки, слэклайн, дартс и&nbsp;лучный тир</p></div></li>
-          <li><img src="assets/img/karelia-food.jpg" alt="Ужин в котелке на костре" loading="lazy"><div class="hl__cap"><h3>Еда от&nbsp;шефа</h3><p>Трёхразовое питание и&nbsp;баня вечером</p></div></li>
-        </ul>
-        <p class="hl__label">Яркие моменты</p>
-        <div class="hl__nav">
-          <button type="button" data-hl="-1" aria-label="Предыдущее фото">‹</button>
-          <button type="button" data-hl="1" aria-label="Следующее фото">›</button>
-        </div>
-      </div>
-
-      <div class="ov__side">
-        <dl class="ov__facts">
-          <div><dt>Где</dt><dd>Импилахти, Ладога</dd></div>
-          <div><dt>Когда</dt><dd>[даты]</dd></div>
-          <div><dt>Сколько</dt><dd>3 дня</dd></div>
-          <div><dt>Стоимость</dt><dd>от&nbsp;[цена] ₽</dd></div>
-        </dl>
-        <div class="story">
-          <span class="story__ava" aria-hidden="true">В</span>
-          <p class="story__q">«Лучший отдых в&nbsp;моей жизни. Вы продумали все мелочи, все детали»</p>
-          <p class="story__who">Виолетта, Карелия 2024</p>
-          <a class="link-arrow" href="#review">Читать отзыв<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
-        </div>
+  <!-- 3. Яркие моменты: отдельный слайдер, фото с затемнением снизу и подписью. Листается стрелками, мышью и пальцем -->
+  <section class="moments" aria-labelledby="moments-title">
+    <div class="wrap sl-head">
+      <h2 class="h2" id="moments-title">Моменты, ради которых стоит поехать</h2>
+      <div class="sl-arrows">
+        <button class="arrow" type="button" data-sl="-1" data-for="moments-track" aria-label="Назад">←</button>
+        <button class="arrow" type="button" data-sl="1" data-for="moments-track" aria-label="Вперёд">→</button>
       </div>
     </div>
+    <ul class="sl moments__track" id="moments-track">
+      <li class="mo"><img src="assets/img/karelia-jump-v.jpg" alt="Прыжок с верёвкой со скалы над водой" loading="lazy"><div class="mo__cap"><h3>Прыжки над&nbsp;водой</h3><p>Со&nbsp;скалы прямо над&nbsp;Ладогой</p></div></li>
+      <li class="mo"><img src="assets/img/boat.jpg" alt="Участники на лодке по пути в лагерь" loading="lazy"><div class="mo__cap"><h3>Дорога на&nbsp;лодках</h3><p>40 минут среди скалистых островов</p></div></li>
+      <li class="mo"><img src="assets/img/karelia-sup.jpg" alt="Участники на сапах" loading="lazy"><div class="mo__cap"><h3>Сапы по&nbsp;шхерам</h3><p>Тихая вода и&nbsp;северные пейзажи</p></div></li>
+      <li class="mo"><img src="assets/img/climb.jpg" alt="Участница лезет по скале" loading="lazy"><div class="mo__cap"><h3>Скалолазание</h3><p>С&nbsp;инструктором и&nbsp;страховкой</p></div></li>
+      <li class="mo"><img src="assets/img/karelia-food.jpg" alt="Ужин в котелке на костре" loading="lazy"><div class="mo__cap"><h3>Еда от&nbsp;наших шефов</h3><p>Трёхразовое питание в&nbsp;лагере</p></div></li>
+      <li class="mo"><img src="assets/img/chair.jpg" alt="Отдых в шезлонге на скале у воды" loading="lazy"><div class="mo__cap"><h3>Время на&nbsp;себя</h3><p>Гамак, вид на&nbsp;Ладогу и&nbsp;никуда не&nbsp;надо</p></div></li>
+      <li class="mo"><img src="assets/img/karelia-rock.jpg" alt="Девушка сидит на скале у воды" loading="lazy"><div class="mo__cap"><h3>Баня и&nbsp;живая музыка</h3><p>Вечер у&nbsp;костра на&nbsp;берегу озера</p></div></li>
+    </ul>
   </section>
 
-  <!-- 3. Программа по дням: сначала фото, подробности под катом -->
+  <!-- 4. Программа: тёмный блок, каждый день — светлая карточка (текст + фото). При прокрутке карточки ложатся одна на другую.
+       Подробности дня раскрываются по красному плюсу. Если дней больше четырёх, остальные прячутся под кнопку «Смотреть весь маршрут» -->
   <section class="t-prog" id="program" aria-labelledby="program-title">
     <div class="wrap">
-      <h2 class="h2" id="program-title">Программа</h2>
-      <ol class="days">
-        <li class="day">
-          <div class="day__side">
-            <div class="day__head">
-            <p class="day__n"><span>День</span>01</p>
-            <h3 class="day__title">Дорога, заброска на&nbsp;лодках, вечер знакомств</h3>
+      <h2 class="h2" id="program-title">Программа путешествия</h2>
+      <ol class="pdays">
+        <li class="pday" style="--n:0">
+          <div class="pday__text">
+            <p class="pday__n">День 1</p>
+            <h3 class="pday__title">Дорога, лодки и&nbsp;знакомство</h3>
+            <details class="pday__more">
+              <summary><span>Подробнее</span></summary>
+              <p>Встречаемся в&nbsp;Петербурге, садимся на&nbsp;комфортабельный автобус и&nbsp;отправляемся в&nbsp;Карелию. Дорога до&nbsp;посёлка Импилахти займёт около пяти часов. Там пересядем на&nbsp;лодки и&nbsp;отправимся к&nbsp;лагерю через Ладожское озеро. Ещё около 40 минут по&nbsp;воде среди скалистых островов, чаек и&nbsp;северных пейзажей&nbsp;— и&nbsp;мы&nbsp;на&nbsp;месте.</p>
+              <p>В&nbsp;лагере нас уже будет ждать ужин. Познакомимся, расскажем о&nbsp;планах на&nbsp;выходные, поставим палатки и&nbsp;будем отдыхать!</p>
+            </details>
           </div>
-            <details class="day__more">
-            <summary>Как&nbsp;проходит день</summary>
-            <p>В&nbsp;14:00 садимся в&nbsp;автобус у&nbsp;метро «Проспект Просвещения». До&nbsp;Импилахти около 5 часов&nbsp;— возьмите перекус и&nbsp;музыку. В&nbsp;Импилахти пересаживаемся на&nbsp;лодки: 40 минут по&nbsp;Ладоге до&nbsp;соседней шхеры. В&nbsp;лагере ждёт ужин, расскажем о&nbsp;выходных, ставим палатки и&nbsp;отдыхаем.</p>
-          </details>
-          </div>
-          <ul class="day__photos">
-            <li><img src="assets/img/boat.jpg" alt="Участники на лодке по пути в лагерь" loading="lazy"><p>Заброска на&nbsp;лодках по&nbsp;шхерам</p></li>
-            <li><img src="assets/img/karelia-rock.jpg" alt="Девушка сидит на скале у воды" loading="lazy"><p>Виды северной природы</p></li>
-            <li><img src="assets/img/hammock.jpg" alt="Отдых в гамаках" loading="lazy"><p>Ужин и&nbsp;знакомство в&nbsp;лагере</p></li>
+          <ul class="pday__photos">
+            <li><img src="assets/img/boat.jpg" alt="Участники на лодке по пути в лагерь" loading="lazy"></li>
+            <li><img src="assets/img/karelia-rock.jpg" alt="Скалы у воды" loading="lazy"></li>
+            <li><img src="assets/img/karelia-food.jpg" alt="Ужин в лагере" loading="lazy"></li>
           </ul>
         </li>
-        <li class="day">
-          <div class="day__side">
-            <div class="day__head">
-            <p class="day__n"><span>День</span>02</p>
-            <h3 class="day__title">Прыжки и&nbsp;активности, вечером баня и&nbsp;живая музыка</h3>
+        <li class="pday" style="--n:1">
+          <div class="pday__text">
+            <p class="pday__n">День 2</p>
+            <h3 class="pday__title">Прыжки, активности, баня и&nbsp;живая музыка</h3>
+            <details class="pday__more">
+              <summary><span>Подробнее</span></summary>
+              <p>Главный день кэмпа! После завтрака распределимся по&nbsp;активностям: кто-то отправится прыгать со&nbsp;скалы, кто-то кататься на&nbsp;сапе, купаться или&nbsp;стрелять из&nbsp;лука, а&nbsp;кто-то предпочтёт провести время в&nbsp;гамаке с&nbsp;видом на&nbsp;Ладогу.</p>
+              <p>В&nbsp;середине дня соберёмся на&nbsp;обед, а&nbsp;затем продолжим отдыхать и&nbsp;заниматься тем, что&nbsp;нравится. Вечером нас ждут ужин, баня на&nbsp;берегу озера, костёр и&nbsp;музыка. Будем петь любимые песни под&nbsp;живое исполнение, с&nbsp;микрофоном и&nbsp;хорошим звуком.</p>
+            </details>
           </div>
-            <details class="day__more">
-            <summary>Как&nbsp;проходит день</summary>
-            <p>Во&nbsp;сколько просыпаться&nbsp;— каждый решает сам. Завтрак с&nbsp;8:30 до&nbsp;9:30, на&nbsp;нём же&nbsp;записываемся на&nbsp;прыжки. Дальше кто прыгает, кто купается, кто стреляет из&nbsp;лука, кто валяется в&nbsp;гамаке. В&nbsp;середине дня обед. Вечером ужин, костёр, баня на&nbsp;берегу озера и&nbsp;музыка.</p>
-          </details>
-          </div>
-          <ul class="day__photos">
-            <li><img src="assets/img/karelia-jump-v.jpg" alt="Прыжок над водой" loading="lazy"><p>Прыжки над&nbsp;водой</p></li>
-            <li><img src="assets/img/climb.jpg" alt="Скалолазание" loading="lazy"><p>Скалолазание</p></li>
-            <li><img src="assets/img/karelia-food.jpg" alt="Ужин на костре" loading="lazy"><p>Ужин, костёр и&nbsp;баня</p></li>
+          <ul class="pday__photos">
+            <li><img src="assets/img/karelia-jump-v.jpg" alt="Прыжок над водой" loading="lazy"></li>
+            <li><img src="assets/img/climb.jpg" alt="Скалолазание" loading="lazy"></li>
+            <li><img src="assets/img/karelia-sup.jpg" alt="Сапы на озере" loading="lazy"></li>
           </ul>
         </li>
-        <li class="day">
-          <div class="day__side">
-            <div class="day__head">
-            <p class="day__n"><span>День</span>03</p>
-            <h3 class="day__title">Чилим на&nbsp;сапах, последние прыжки, дорога домой</h3>
+        <li class="pday" style="--n:2">
+          <div class="pday__text">
+            <p class="pday__n">День 3</p>
+            <h3 class="pday__title">Последние прыжки и&nbsp;дорога домой</h3>
+            <details class="pday__more">
+              <summary><span>Подробнее</span></summary>
+              <p>Утро в&nbsp;лагере&nbsp;— ещё одна возможность успеть на&nbsp;прыжок, искупаться, покататься на&nbsp;сапах или&nbsp;просто провести время на&nbsp;берегу. После обеда соберём вещи, попрощаемся с&nbsp;лагерем и&nbsp;на&nbsp;лодках вернёмся в&nbsp;Импилахти.</p>
+              <p>Там пересядем в&nbsp;автобус и&nbsp;отправимся обратно в&nbsp;Петербург. По&nbsp;дороге сделаем остановку у&nbsp;магазина, чтобы купить перекус. Ориентировочное время прибытия&nbsp;— поздний вечер.</p>
+              <p>Если вы приезжаете из&nbsp;другого города, обратные билеты лучше брать с&nbsp;запасом&nbsp;— не&nbsp;раньше полуночи.</p>
+            </details>
           </div>
-            <details class="day__more">
-            <summary>Как&nbsp;проходит день</summary>
-            <p>Завтрак с&nbsp;9:00 до&nbsp;10:00, потом прыгаем, купаемся и&nbsp;отдыхаем. Обед с&nbsp;14:00 до&nbsp;15:00, собираем вещи. В&nbsp;15:00 лодки везут нас в&nbsp;Импилахти, в&nbsp;16:00 стартует автобус. В&nbsp;Петербурге около 23:00. Если едете из&nbsp;другого города, берите обратные билеты не&nbsp;раньше полуночи: автобус может задержаться в&nbsp;пробках.</p>
-          </details>
-          </div>
-          <ul class="day__photos">
-            <li><img src="assets/img/karelia-sup.jpg" alt="Сапы на озере" loading="lazy"><p>Сапы</p></li>
-            <li><img src="assets/img/karelia-camp.jpg" alt="Прыжок над озером" loading="lazy"><p>Последние прыжки</p></li>
-            <li><img src="assets/img/chair.jpg" alt="Отдых в шезлонге на скале" loading="lazy"><p>Отдых перед дорогой</p></li>
+          <ul class="pday__photos">
+            <li><img src="assets/img/chair.jpg" alt="Отдых на берегу" loading="lazy"></li>
+            <li><img src="assets/img/karelia-jump-v.jpg" alt="Последние прыжки" loading="lazy"></li>
+            <li><img src="assets/img/boat.jpg" alt="Обратно на лодках" loading="lazy"></li>
           </ul>
         </li>
       </ol>
     </div>
   </section>
 
-  <!-- Как устроен выезд (перенесён с главной): слева — неподвижный текст, справа при прокрутке «наезжают» друг на друга карточки
-       с номером, текстом и линейной иллюстрацией (рисуется, когда карточка появляется) -->
-  <section class="safety trip" aria-labelledby="trip-title">
-    <div class="wrap safety__in">
-      <div class="safety__lead">
-        <h2 class="h2" id="trip-title">Как&nbsp;устроен <span class="mark">выезд</span></h2>
-        <p>Организацию берём на&nbsp;себя целиком: дорогу, жильё, еду, программу и&nbsp;прыжки. Вам остаётся собрать рюкзак.</p>
-        <p>Можно ехать одному: с&nbsp;группой познакомитесь в&nbsp;чате ещё до&nbsp;выезда.</p>
-        <a class="btn btn--dark trip__btn" href="#book">Даты и&nbsp;стоимость</a>
+  <!-- 5. Перекрёстная ссылка на Карелию BIG. Кнопка ведёт на страницу BIG, когда она появится -->
+  <section class="xlink" aria-labelledby="xlink-title">
+    <div class="wrap xlink__in">
+      <div class="xlink__ph">
+        <img class="xlink__a" src="assets/img/hammock.jpg" alt="Гамаки в карельском лесу" loading="lazy">
+        <img class="xlink__b" src="assets/img/karelia-sup.jpg" alt="Сапы по Ладожским шхерам" loading="lazy">
       </div>
-
-      <ol class="steps-stack">
-        <li class="sc" style="--n:0">
-          <p class="sc__n">01.</p>
-          <div class="sc__txt"><h3>Заявка и&nbsp;чат группы</h3><p>Вы оставляете заявку, мы&nbsp;связываемся и&nbsp;подтверждаем даты. Дальше&nbsp;— чат группы, где&nbsp;заранее понятно, что&nbsp;взять с&nbsp;собой.</p></div>
-          <svg class="sc__art sc__ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M227.79,186.39a76,76,0,0,0-61-110.07A76,76,0,1,0,28.21,138.39L20.5,164.6a12,12,0,0,0,14.9,14.9l26.21-7.71a75.93,75.93,0,0,0,27.6,7.9,76,76,0,0,0,105.18,40.1l26.21,7.71a12,12,0,0,0,14.9-14.9ZM60.9,163.66l-27.76,8.17a4,4,0,0,1-5-5l8.17-27.76a4.07,4.07,0,0,0-.31-3A68,68,0,1,1,63.92,164,4.06,4.06,0,0,0,60.9,163.66Zm165.92,55.16a4,4,0,0,1-4,1l-27.76-8.17a4.07,4.07,0,0,0-3,.31A68,68,0,0,1,98,180a76,76,0,0,0,71.5-95.28A68,68,0,0,1,220,184.08a4.07,4.07,0,0,0-.31,3l8.17,27.76A4,4,0,0,1,226.82,218.82Z"/></svg>
-        </li>
-        <li class="sc" style="--n:1">
-          <p class="sc__n">02.</p>
-          <div class="sc__txt"><h3>Дорога на&nbsp;нас</h3><p>Трансфер из&nbsp;Петербурга и&nbsp;обратно, заброска до&nbsp;места. Не&nbsp;нужно ничего искать и&nbsp;бронировать самому.</p></div>
-          <svg class="sc__art sc__ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M251,109.4,205.47,56.3a12,12,0,0,0-9.21-4.3H32A12,12,0,0,0,20,64V176a12,12,0,0,0,12,12H52.29a28,28,0,0,0,55.42,0h56.58a28,28,0,0,0,55.42,0H240a12,12,0,0,0,12-12V112A4,4,0,0,0,251,109.4ZM199.36,61.47,239.3,108H172V60h24.26A4,4,0,0,1,199.36,61.47ZM100,108V60h64v48ZM32,60H92v48H28V64A4,4,0,0,1,32,60ZM80,204a20,20,0,1,1,20-20A20,20,0,0,1,80,204Zm112,0a20,20,0,1,1,20-20A20,20,0,0,1,192,204Zm48-24H219.71a28,28,0,0,0-55.42,0H107.71a28,28,0,0,0-55.42,0H32a4,4,0,0,1-4-4V116H244v60A4,4,0,0,1,240,180Z"/></svg>
-        </li>
-        <li class="sc" style="--n:2">
-          <p class="sc__n">03.</p>
-          <div class="sc__txt"><h3>Жильё и&nbsp;еда</h3><p>Где жить и&nbsp;чем кормить, продумываем заранее. На&nbsp;кэмпе&nbsp;— лагерь у&nbsp;воды и&nbsp;трёхразовое питание.</p></div>
-          <svg class="sc__art sc__ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M219.81,225.21A4,4,0,0,1,216,228a3.92,3.92,0,0,1-1.21-.19L128,200.2,41.21,227.81A3.92,3.92,0,0,1,40,228a4,4,0,0,1-1.21-7.81l76-24.19-76-24.19a4,4,0,1,1,2.42-7.62L128,191.8l86.79-27.61a4,4,0,1,1,2.42,7.62l-76,24.19,76,24.19A4,4,0,0,1,219.81,225.21ZM72,108c0-19,9.38-38.85,27.12-57.27A152,152,0,0,1,125.9,28.59a4,4,0,0,1,4.2,0,152,152,0,0,1,26.78,22.14C174.62,69.15,184,89,184,108a56,56,0,0,1-54.56,56c-.48,0-1,0-1.44,0s-1,0-1.44,0A56,56,0,0,1,72,108Zm56,48a20,20,0,0,0,20-20c0-17.39-14.37-30.53-20-35-5.63,4.48-20,17.62-20,35A20,20,0,0,0,128,156ZM80,108a48,48,0,0,0,23.28,41.13A27.83,27.83,0,0,1,100,136c0-25.84,24.73-42.63,25.78-43.33a4,4,0,0,1,4.44,0c1.05.7,25.78,17.49,25.78,43.33a27.83,27.83,0,0,1-3.28,13.13A48,48,0,0,0,176,108c0-36.37-38.49-64.76-48-71.21C118.5,43.25,80,71.68,80,108Z"/></svg>
-        </li>
-        <li class="sc" style="--n:3">
-          <p class="sc__n">04.</p>
-          <div class="sc__txt"><h3>Программа на&nbsp;каждый день</h3><p>Прогулки, сапы, скалолазание, баня, закаты. Расписание есть, но&nbsp;без&nbsp;беготни: время на&nbsp;отдых остаётся.</p></div>
-          <svg class="sc__art sc__ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M240,156H194.94A68,68,0,1,0,60,144a68.73,68.73,0,0,0,1.06,12H16a4,4,0,0,0,0,8H240a4,4,0,0,0,0-8ZM68,144a60,60,0,1,1,118.79,12H69.21A60.16,60.16,0,0,1,68,144Zm144,56a4,4,0,0,1-4,4H48a4,4,0,0,1,0-8H208A4,4,0,0,1,212,200ZM76.42,41.79a4,4,0,0,1,7.16-3.58l8,16a4,4,0,0,1-7.16,3.58Zm-56,52.42a4,4,0,0,1,5.37-1.79l16,8a4,4,0,0,1-3.58,7.16l-16-8A4,4,0,0,1,20.42,94.21Zm192,11.58a4,4,0,0,1,1.79-5.37l16-8a4,4,0,1,1,3.58,7.16l-16,8a4,4,0,0,1-5.37-1.79Zm-48-51.58,8-16a4,4,0,1,1,7.16,3.58l-8,16a4,4,0,0,1-7.16-3.58Z"/></svg>
-        </li>
-        <li class="sc" style="--n:4">
-          <p class="sc__n">05.</p>
-          <div class="sc__txt"><h3>Прыжки с&nbsp;командой</h3><p>Прыжки&nbsp;— яркая часть поездки, а&nbsp;не&nbsp;её&nbsp;смысл. Проводят инструкторы RAPT, как&nbsp;именно&nbsp;— рассказываем ниже.</p></div>
-          <svg class="sc__art sc__ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M228,120a100,100,0,0,0-200,0,4,4,0,0,0,1.3,2.94,2.81,2.81,0,0,0,.3.26L124,194v26H112a4,4,0,0,0,0,8h32a4,4,0,0,0,0-8H132V194l94.4-70.8h0A4,4,0,0,0,228,120Zm-8.09-4H172C171,67.38,152.13,40.86,140,28.79A92.14,92.14,0,0,1,219.91,116ZM128,28.89A76.67,76.67,0,0,1,145,47.64c8.36,12.69,18.27,34.71,19,68.36H92.05c.73-33.65,10.64-55.67,19-68.36A76.47,76.47,0,0,1,128,28.89ZM161.2,124,128,183.76,94.8,124Zm-75.55,0,29.74,53.54L44,124Zm84.7,0H212l-71.39,53.54ZM116,28.79C103.87,40.86,85,67.38,84,116H36.09A92.14,92.14,0,0,1,116,28.79Z"/></svg>
-        </li>
-        <li class="sc" style="--n:5">
-          <p class="sc__n">06.</p>
-          <div class="sc__txt"><h3>Фото и&nbsp;видео</h3><p>С&nbsp;группой едут фотографы. Вам не&nbsp;нужно отвлекаться на&nbsp;телефон&nbsp;— кадры пришлём после.</p></div>
-          <svg class="sc__art sc__ico" viewBox="0 0 256 256" aria-hidden="true"><path d="M198.71,57.29A100,100,0,1,0,57.29,198.71,100,100,0,1,0,198.71,57.29Zm10.37,114.27-61-11.14L210.4,87a92.26,92.26,0,0,1-1.32,84.52ZM95.87,122.13,117,97.24l32.14,5.86,11,30.77L139,158.76l-32.14-5.86ZM206.24,79.58l-40.13,47.25L133.75,36.2a92.09,92.09,0,0,1,72.49,43.38ZM63,63a91.31,91.31,0,0,1,62.26-26.88L146,94.41,51.32,77.11A92.94,92.94,0,0,1,63,63Zm-16,21.49,61,11.14L45.6,169a92.26,92.26,0,0,1,1.32-84.52Zm2.84,92,40.13-47.25,32.36,90.63a92.09,92.09,0,0,1-72.49-43.38Zm143.29,16.63a91.31,91.31,0,0,1-62.26,26.88L110,161.59l94.72,17.3A92.94,92.94,0,0,1,193.05,193.05Z"/></svg>
-        </li>
-      </ol>
-    </div>
-  </section>
-
-  <!-- 4. Даты и стоимость -->
-  <section class="t-price" id="book" aria-labelledby="price-title">
-    <div class="wrap t-price__in">
-      <div>
-        <h2 class="h2" id="price-title">Даты и&nbsp;стоимость</h2>
-        <ul class="dates">
-          <li><span>[дата 1]</span><span class="dates__st dates__st--hot">Осталось [N] места</span></li>
-          <li><span>[дата 2]</span><span class="dates__st">Есть места</span></li>
-          <li><span>[дата 3]</span><span class="dates__st">Есть места</span></li>
-          <li class="dates__full"><span>[дата 4]</span><span class="dates__st">Мест нет</span></li>
-        </ul>
-      </div>
-      <div class="prices">
-        <table>
-          <caption class="sr">Стоимость участия</caption>
-          <tbody>
-            <tr><th scope="row">С&nbsp;трансфером</th><td>[цена] ₽</td></tr>
-            <tr><th scope="row">Без&nbsp;трансфера</th><td>[цена] ₽</td></tr>
-            <tr><th scope="row">Без&nbsp;прыжков</th><td>[цена] ₽</td></tr>
-            <tr><th scope="row">Без&nbsp;прыжков и&nbsp;трансфера</th><td>[цена] ₽</td></tr>
-            <tr><th scope="row">Разовый прыжок<br><span>приехать, прыгнуть и&nbsp;уехать</span></th><td>[цена] ₽</td></tr>
-          </tbody>
-        </table>
-        <ul class="prices__notes">
-          <li>Скидка [сумма] ₽ при&nbsp;полной оплате до&nbsp;[дата]</li>
-          <li>Всем, кто уже ездил с&nbsp;нами в&nbsp;Карелию,&nbsp;— скидка 10%</li>
-        </ul>
-        <a class="btn btn--red" href="#form">Записаться</a>
+      <div class="xlink__text">
+        <h2 class="h2" id="xlink-title">Хотите увидеть больше Карелии?</h2>
+        <p class="xlink__lead">В&nbsp;формате Карелия BIG отправляемся в&nbsp;путешествие на&nbsp;несколько дней раньше: ретро-поезд, каяки среди Ладожских шхер, Рускеала и&nbsp;водопады.</p>
+        <p>Отличный вариант для&nbsp;первого знакомства с&nbsp;Карелией и&nbsp;тех, кому хочется больше приключений.</p>
+        <a class="btn btn--dark btn--lg" href="#">Смотреть программу Карелии BIG<span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
-  <!-- 5. Что входит -->
-  <section class="t-sec" aria-labelledby="inc-title">
-    <div class="wrap inc">
-      <div>
-        <h2 class="h2" id="inc-title">Что&nbsp;входит</h2>
-        <ul class="inc__list">
-          <li>Трансфер Петербург&nbsp;— Импилахти&nbsp;— Петербург</li>
-          <li>Заброска на&nbsp;лодках до&nbsp;лагеря и&nbsp;обратно</li>
-          <li>Трёхразовое питание от&nbsp;шеф-повара</li>
-          <li>Лагерь с&nbsp;гамаками, слэклайном, дартсом и&nbsp;лучным тиром</li>
-          <li>Три прыжка с&nbsp;35-метровой скалы над&nbsp;водой</li>
-          <li>Скалолазание и&nbsp;сапы</li>
-          <li>Баня на&nbsp;берегу Ладожского озера</li>
-          <li>Фото и&nbsp;видео: на&nbsp;кэмпе два фотографа</li>
-        </ul>
+  <!-- 6. Формат путешествия: тёмный блок, текст и фото быта. ФОТО ВРЕМЕННЫЕ — нужны лагерь, кухня, гамаки, станция зарядки -->
+  <section class="fmt" aria-labelledby="fmt-title">
+    <div class="wrap fmt__in">
+      <div class="fmt__text">
+        <h2 class="h2" id="fmt-title">Формат путешествия</h2>
+        <p class="fmt__lead">Во&nbsp;время кэмпа будем жить в&nbsp;палаточном лагере в&nbsp;уединённой шхере на&nbsp;севере Ладожского озера. Это&nbsp;возможность провести три дня на&nbsp;природе, вдали от&nbsp;городской суеты, не&nbsp;отказываясь при&nbsp;этом от&nbsp;привычных удобств.</p>
+        <p>В&nbsp;лагере есть всё необходимое для&nbsp;комфортного отдыха: оборудованный туалет, кухня, трёхразовое питание от&nbsp;наших шеф-поваров, а&nbsp;также чай и&nbsp;кофе. Вещи доставим на&nbsp;лодках, поэтому не&nbsp;придётся нести тяжёлые рюкзаки. Обо&nbsp;всех бытовых вопросах позаботится наша команда.</p>
       </div>
-      <div>
-        <h3 class="inc__h3">Не&nbsp;входит</h3>
-        <ul class="inc__list inc__list--no">
-          <li>Палатка, пенка, спальник</li>
-          <li>Миска, кружка и&nbsp;ложка</li>
-        </ul>
-        <p class="inc__note">Нет своего снаряжения&nbsp;— арендуй у&nbsp;нас. Привезём, поставим и&nbsp;потом сами соберём. С&nbsp;собой останется взять посуду и&nbsp;одежду.</p>
-      </div>
+      <ul class="fmt__ph">
+        <li><img src="assets/img/karelia-rock.jpg" alt="Лагерь на скалистом берегу" loading="lazy"><span class="ph__pill">Лагерь у&nbsp;воды</span></li>
+        <li><img src="assets/img/karelia-food.jpg" alt="Еда на костре" loading="lazy"><span class="ph__pill">Кухня</span></li>
+        <li><img src="assets/img/chair.jpg" alt="Отдых с видом на озеро" loading="lazy"><span class="ph__pill">Отдых</span></li>
+        <li><img src="assets/img/boat.jpg" alt="Вещи едут на лодке" loading="lazy"><span class="ph__pill">Вещи на&nbsp;лодках</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- Про прыжки (перенесён с главной, заменил короткий блок «Безопасность»): безопасность в шести пунктах + противопоказания -->
-  <section class="jumps" id="jumps" aria-labelledby="jumps-title">
-    <div class="wrap jumps__in">
-      <div class="jumps__lead">
-        <p class="jumps__kicker">Про&nbsp;прыжки</p>
-        <h2 class="h2" id="jumps-title">Безопасно, даже если прыгаете впервые</h2>
-        <p>Роупджампинг&nbsp;— потенциально опасная активность. Поэтому мы&nbsp;делаем его настолько безопасным, насколько это&nbsp;возможно, и&nbsp;не&nbsp;экономим на&nbsp;снаряжении. Перед прыжком инструктор всё объяснит, наденет и&nbsp;проверит.</p>
-        <details class="contra">
-          <summary>Кому нельзя прыгать</summary>
-          <ul>
-            <li>Травмы и&nbsp;операции на&nbsp;позвоночнике, грыжи межпозвоночных дисков, сколиоз 3 степени</li>
-            <li>Пороки сердца, кардиостимулятор, нарушения ритма, гипертония 2–3 стадии, сердечная недостаточность</li>
-            <li>Бронхиальная астма</li>
-            <li>Первые 1,5–2 месяца после операции</li>
-            <li>Сильная миопия, лазерная коррекция зрения</li>
-            <li>Повышенное внутричерепное давление, эпилепсия</li>
-            <li>Тиреотоксикоз, беременность</li>
-            <li>Психиатрические заболевания в&nbsp;стадии обострения, сильные нервные расстройства</li>
-            <li>Опущение почек 2–3 степени</li>
+  <!-- 7. Даты, стоимость, что включено. Количество мест не показываем: только пометка «Мест нет» у заполненных дат -->
+  <section class="book" id="book" aria-labelledby="book-title">
+    <div class="wrap">
+      <h2 class="h2" id="book-title">Даты, стоимость и&nbsp;что&nbsp;включено</h2>
+      <div class="book__grid">
+        <div class="book__col">
+          <h3 class="book__h">Даты 2027</h3>
+          <ul class="book__dates">
+            <li>12–14 июня</li>
+            <li>3–5 июля</li>
+            <li class="is-full">7–9 августа<small>Мест нет</small></li>
           </ul>
-          <p class="contra__src">Список составила врач Наталья Терских. Если сомневаетесь&nbsp;— напишите нам до&nbsp;записи.</p>
-        </details>
+          <h3 class="book__h">Стоимость</h3>
+          <table class="book__prices">
+            <caption class="sr">Стоимость участия</caption>
+            <tbody>
+              <tr><th scope="row">С&nbsp;трансфером</th><td>[цена] ₽</td></tr>
+              <tr><th scope="row">Без&nbsp;трансфера</th><td>[цена] ₽</td></tr>
+              <tr><th scope="row">Без&nbsp;прыжков</th><td>[цена] ₽</td></tr>
+              <tr><th scope="row">Без&nbsp;прыжков и&nbsp;трансфера</th><td>[цена] ₽</td></tr>
+              <tr><th scope="row">Разовый прыжок<span>приехать, прыгнуть и&nbsp;уехать</span></th><td>[цена] ₽</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="book__col">
+          <h3 class="book__h">Входит в&nbsp;стоимость</h3>
+          <ul class="inc__list">
+            <li>Трансфер Петербург&nbsp;— Импилахти&nbsp;— Петербург</li>
+            <li>Заброска на&nbsp;лодках до&nbsp;лагеря и&nbsp;обратно</li>
+            <li>Трёхразовое питание от&nbsp;шеф-повара</li>
+            <li>Лагерь с&nbsp;гамаками, слэклайном, дартсом и&nbsp;лучным тиром</li>
+            <li>Три прыжка со&nbsp;скалы над&nbsp;водой</li>
+            <li>Скалолазание и&nbsp;сапы</li>
+            <li>Баня на&nbsp;берегу Ладожского озера</li>
+            <li>Фото и&nbsp;видео: на&nbsp;кэмпе два фотографа</li>
+          </ul>
+          <h3 class="book__h">Не&nbsp;входит</h3>
+          <ul class="inc__list inc__list--no">
+            <li>Палатка, пенка, спальник&nbsp;— можно арендовать у&nbsp;нас</li>
+            <li>Миска, кружка и&nbsp;ложка</li>
+          </ul>
+        </div>
       </div>
-      <div class="jb">
-        <figure class="jb__ph">
-          <img src="assets/img/karelia-jump-v.jpg" alt="Прыжок с верёвкой со скалы над озером" loading="lazy">
-          <span class="ph__pill jb__pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7l4-4 4 4M8 17l4 4 4-4"/></svg>35 м над&nbsp;Ладогой</span>
-          <figcaption class="jb__order">
-            <p class="jb__order-t">Кто прыгает первым</p>
-            <ol>
-              <li><b>1</b>Груз</li>
-              <li><b>2</b>Команда</li>
-              <li><b>3</b>Вы</li>
-            </ol>
-            <p class="jb__order-s">Новую систему сначала проверяем тестовым грузом, потом прыгают инструкторы</p>
-          </figcaption>
-        </figure>
-
-        <div class="jb__t jb__t--dark">
-          <span class="jb__faces" aria-hidden="true"><img src="assets/img/team/andrey.jpg" alt=""><img src="assets/img/team/anton.jpg" alt=""><i></i></span>
-          <div><b class="jb__n">2 инструктора</b><p>проверяют систему перед каждым прыжком: сначала один, потом второй</p></div>
-        </div>
-
-        <div class="jb__t jb__t--red">
-          <span class="jb__dup" aria-hidden="true"><i></i><i></i></span>
-          <div><b class="jb__n">Всё ×2</b><p>все элементы системы дублируются: подведёт одно&nbsp;— держит второе</p></div>
-        </div>
-
-        <div class="jb__t">
-          <svg class="jb__wave" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C 25 2, 25 38, 50 20 S 75 2, 100 20 S 125 38, 150 20 S 175 2, 200 20"/></svg>
-          <div><b class="jb__n">Мягкий рывок</b><p>динамические верёвки растягиваются и&nbsp;гасят удар в&nbsp;конце</p></div>
-        </div>
-
-        <div class="jb__t">
-          <svg class="jb__seal" viewBox="0 0 256 256" aria-hidden="true"><path d="M223,105.58c-4-4.2-8.2-8.54-10-12.8-1.65-4-1.73-9.53-1.82-15.41-.14-9-.29-19.19-6.83-25.74s-16.74-6.69-25.74-6.83c-5.88-.09-11.43-.17-15.41-1.82-4.26-1.76-8.6-5.93-12.8-9.95-6.68-6.41-13.59-13-22.42-13s-15.74,6.62-22.42,13c-4.2,4-8.54,8.2-12.8,10-4,1.65-9.53,1.73-15.41,1.82-9,.14-19.19.29-25.74,6.83S44.94,68.37,44.8,77.37c-.09,5.88-.17,11.43-1.82,15.41-1.76,4.26-5.93,8.6-9.95,12.8-6.41,6.68-13,13.59-13,22.42s6.62,15.74,13,22.42c4,4.2,8.2,8.54,10,12.8,1.65,4,1.73,9.53,1.82,15.41.14,9,.29,19.19,6.83,25.74s16.74,6.69,25.74,6.83c5.88.09,11.43.17,15.41,1.82,4.26,1.76,8.6,5.93,12.8,9.95,6.68,6.41,13.59,13,22.42,13s15.74-6.62,22.42-13c4.2-4,8.54-8.2,12.8-10,4-1.65,9.53-1.73,15.41-1.82,9-.14,19.19-.29,25.74-6.83s6.69-16.74,6.83-25.74c.09-5.88.17-11.43,1.82-15.41,1.76-4.26,5.93-8.6,9.95-12.8,6.41-6.68,13-13.59,13-22.42S229.38,112.26,223,105.58Zm-5.78,39.3c-4.54,4.73-9.24,9.63-11.57,15.28-2.23,5.39-2.33,12-2.43,18.35-.12,8.2-.24,16-4.49,20.2s-12,4.37-20.2,4.49c-6.37.1-13,.2-18.35,2.43-5.65,2.33-10.55,7-15.28,11.57C139.09,222.75,133.62,228,128,228s-11.09-5.25-16.88-10.8c-4.73-4.54-9.63-9.24-15.28-11.57-5.39-2.23-12-2.33-18.35-2.43-8.2-.12-15.95-.24-20.2-4.49s-4.37-12-4.49-20.2c-.1-6.37-.2-13-2.43-18.35-2.33-5.65-7-10.55-11.57-15.28C33.25,139.09,28,133.62,28,128s5.25-11.09,10.8-16.88c4.54-4.73,9.24-9.63,11.57-15.28,2.23-5.39,2.33-12,2.43-18.35.12-8.2.24-15.95,4.49-20.2s12-4.37,20.2-4.49c6.37-.1,13-.2,18.35-2.43,5.65-2.33,10.55-7,15.28-11.57C116.91,33.25,122.38,28,128,28s11.09,5.25,16.88,10.8c4.73,4.54,9.63,9.24,15.28,11.57,5.39,2.23,12,2.33,18.35,2.43,8.2.12,16,.24,20.2,4.49s4.37,12,4.49,20.2c.1,6.37.2,13,2.43,18.35,2.33,5.65,7,10.55,11.57,15.28,5.55,5.79,10.8,11.26,10.8,16.88S222.75,139.09,217.2,144.88Zm-46.37-43.71a4,4,0,0,1,0,5.66l-56,56a4,4,0,0,1-5.66,0l-24-24a4,4,0,0,1,5.66-5.66L112,154.34l53.17-53.17A4,4,0,0,1,170.83,101.17Z"/></svg>
-          <div><b class="jb__n">UIAA</b><p>только сертифицированное снаряжение, осматриваем после каждого дня</p></div>
-        </div>
+      <div class="book__foot">
+        <a class="btn btn--red btn--lg" href="#form">Записаться</a>
+        <p class="book__note">Оставьте заявку, и&nbsp;мы&nbsp;свяжемся с&nbsp;вами, ответим на&nbsp;вопросы и&nbsp;расскажем подробности поездки. Заявка ни&nbsp;к&nbsp;чему не&nbsp;обязывает&nbsp;— оплачивать участие сейчас не&nbsp;нужно.</p>
       </div>
     </div>
   </section>
 
-  <!-- Кто поедет с тобой (перенесён с главной). Состав и тексты — со старой страницы «Команда»; актуальный состав уточнить у заказчика -->
+  <!-- 8. Отзывы о кэмпе: та же колода, что на главной, но в тёмном блоке. Тексты — со старой страницы Карелии.
+       ФОТО ВРЕМЕННЫЕ — заменить на фото авторов -->
+  <section class="reviews reviews--dark" aria-labelledby="reviews-title">
+    <div class="wrap reviews__in">
+      <div class="reviews__lead">
+        <h2 class="h2" id="reviews-title">Что&nbsp;говорят <span class="mark">участники</span></h2>
+        <p>Отзывы тех, кто уже был на&nbsp;кэмпе.</p>
+        <div class="reviews__nav">
+          <button class="arrow arrow--light" type="button" data-deck="prev" aria-label="Предыдущий отзыв">←</button>
+          <p class="reviews__count" aria-live="polite"><b>01</b> / 03</p>
+          <button class="arrow arrow--light" type="button" data-deck="next" aria-label="Следующий отзыв">→</button>
+        </div>
+      </div>
+      <ul class="deck deck--ph">
+        <li class="dcard dcard--light">
+          <figure class="dcard__ph"><img src="assets/img/hammock.jpg" alt="" loading="lazy"><span class="ph__pill">Кэмп, 2024</span></figure>
+          <div class="dcard__body">
+            <blockquote>«Честно, не&nbsp;ожидала, что&nbsp;будет настолько круто. Вы продумали все мелочи, все детали. Вы обустроили для&nbsp;нас небольшой интересный мир, где в&nbsp;каждом уголке находишь что-нибудь новое и&nbsp;интересное. Лучший отдых в&nbsp;моей жизни, спасибо»</blockquote>
+            <p class="dcard__who">Виолетта, Санкт-Петербург<span>Июль и&nbsp;август 2024</span></p>
+          </div>
+        </li>
+        <li class="dcard dcard--red">
+          <figure class="dcard__ph"><img src="assets/img/karelia-camp.jpg" alt="" loading="lazy"><span class="ph__pill">Кэмп, 2023</span></figure>
+          <div class="dcard__body">
+            <blockquote>«Здесь половина ребят боятся высоты, это&nbsp;нормально! Да и&nbsp;скидывать тебя никто не&nbsp;собирается. Помимо прыжков, там масса развлекух и&nbsp;активностей. Мы&nbsp;радовались, как&nbsp;дети»</blockquote>
+            <p class="dcard__who">Наталья<span>Июнь 2023</span></p>
+          </div>
+        </li>
+        <li class="dcard dcard--light">
+          <figure class="dcard__ph"><img src="assets/img/karelia-sup.jpg" alt="" loading="lazy"><span class="ph__pill">Кэмп, 2023</span></figure>
+          <div class="dcard__body">
+            <blockquote>«Там кроме команды никто никого не&nbsp;знал, в&nbsp;автобусе все перезнакомились и&nbsp;уже к&nbsp;месту стоянки приехали друзьями. И&nbsp;да, там нет связи от&nbsp;слова совсем, и&nbsp;это&nbsp;здорово»</blockquote>
+            <p class="dcard__who">Наталья<span>Июнь 2023</span></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 9. Команда кэмпа. Состав и тексты — со старой страницы «Команда»; актуальный состав уточнить у Андрея -->
   <section class="crew" id="crew" aria-labelledby="crew-title">
     <div class="wrap">
       <div class="crew__head">
-        <h2 class="crew__title" id="crew-title">Кто поедет с&nbsp;вами</h2>
-        <p class="crew__lead">Инструкторы&nbsp;— та же&nbsp;команда, что&nbsp;проводит прыжки с&nbsp;2007 года. Без&nbsp;текучки и&nbsp;случайных людей.</p>
+        <h2 class="crew__title" id="crew-title">Команда кэмпа</h2>
+        <p class="crew__lead">В&nbsp;проведении кэмпа участвует больше десяти организаторов. Познакомьтесь с&nbsp;основными людьми команды и&nbsp;узнайте, за&nbsp;что&nbsp;каждый из&nbsp;них отвечает.</p>
       </div>
       <ul class="crew__grid">
         <li class="mate mate--big">
           <img src="assets/img/team/andrey.jpg" alt="Андрей Нефёдов" loading="lazy">
           <div class="mate__info">
-            <p class="mate__since">В&nbsp;команде с&nbsp;2007</p>
             <h3 class="mate__name">Андрей Нефёдов</h3>
             <p class="mate__role">Капитан и&nbsp;основатель RAPT</p>
             <p class="mate__more">Мастер спорта и&nbsp;двукратный чемпион России по&nbsp;альпинизму. Скалолаз, бейсджампер, путешественник и&nbsp;фотограф.</p>
@@ -414,7 +339,6 @@
         <li class="mate">
           <img src="assets/img/team/anton.jpg" alt="Антон Червяков" loading="lazy">
           <div class="mate__info">
-            <p class="mate__since">С&nbsp;2007</p>
             <h3 class="mate__name">Антон Червяков</h3>
             <p class="mate__role">Мастер ассистов</p>
             <p class="mate__more">Не&nbsp;даст запутаться в&nbsp;верёвке на&nbsp;высокой скале. Бейсджампер и&nbsp;вингсьют-пилот.</p>
@@ -423,7 +347,6 @@
         <li class="mate">
           <img src="assets/img/team/anya.jpg" alt="Анна Сновалёва" loading="lazy">
           <div class="mate__info">
-            <p class="mate__since">С&nbsp;2012</p>
             <h3 class="mate__name">Анна Сновалёва</h3>
             <p class="mate__role">Тревел-гид</p>
             <p class="mate__more">Встретит, запишет на&nbsp;прыжок и&nbsp;наденет снаряжение. Любит людей, петь и&nbsp;летать на&nbsp;параплане.</p>
@@ -432,7 +355,6 @@
         <li class="mate">
           <img src="assets/img/team/yura.jpg" alt="Юрий Люблин" loading="lazy">
           <div class="mate__info">
-            <p class="mate__since">С&nbsp;2016</p>
             <h3 class="mate__name">Юрий Люблин</h3>
             <p class="mate__role">Отвечает за&nbsp;снаряжение</p>
             <p class="mate__more">Настоящий технарь и&nbsp;промышленный альпинист. Любит снаряжение и&nbsp;всё, что&nbsp;с&nbsp;ним связано.</p>
@@ -441,7 +363,6 @@
         <li class="mate">
           <img src="assets/img/team/igor.jpg" alt="Игорь Дикушин" loading="lazy">
           <div class="mate__info">
-            <p class="mate__since">С&nbsp;2010</p>
             <h3 class="mate__name">Игорь Дикушин</h3>
             <p class="mate__role">Инструктор прыжков</p>
             <p class="mate__more">Роупджампер, скайдайвер, любитель сноуборда и&nbsp;фанат мотоциклов.</p>
@@ -450,7 +371,6 @@
         <li class="mate">
           <img src="assets/img/team/slava.jpg" alt="Вячеслав Мальцев" loading="lazy">
           <div class="mate__info">
-            <p class="mate__since">С&nbsp;2012</p>
             <h3 class="mate__name">Вячеслав Мальцев</h3>
             <p class="mate__role">Инструктор и&nbsp;главный водитель</p>
             <p class="mate__more">Скалолаз и&nbsp;бейсджампер. Садитесь в&nbsp;машину, засыпаете&nbsp;— и&nbsp;просыпаетесь уже на&nbsp;месте.</p>
@@ -458,95 +378,83 @@
         </li>
         <li class="mate mate--tile">
           <svg class="mate__rope" viewBox="0 0 300 300" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M-10 70 C 60 20, 110 120, 170 70 S 280 30, 320 90"/><path pathLength="1" d="M-10 150 C 50 110, 120 200, 180 150 S 270 110, 320 170"/></svg>
-          <p class="mate__big"><span class="mate__count" data-to="100">100</span>+</p>
-          <p class="mate__tile-t">проведённых выездов за&nbsp;плечами каждого</p>
+          <p class="mate__big"><span class="mate__count" data-to="10">10</span>+</p>
+          <p class="mate__tile-t">организаторов работают на&nbsp;кэмпе</p>
           <a class="mate__cta" href="#form"><span>Поехать с&nbsp;нами</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></i></a>
         </li>
       </ul>
     </div>
   </section>
 
-  <!-- 7. Вопросы. Ответы со скобками — уточнить у заказчика -->
-  <section class="faq-sec" id="faq" aria-labelledby="faq-title">
+  <!-- 10. Вопросы: пока «рыба» на 8 вопросов, Андрей допишет тексты. Открыт может быть только один -->
+  <section class="faq-sec faq-sec--dark" id="faq" aria-labelledby="faq-title">
     <div class="wrap">
       <h2 class="faq-sec__title" id="faq-title">Знаем, что&nbsp;вас <span class="mark">волнует</span></h2>
-      <div class="qa">
+      <div class="qa" data-solo>
         <details class="qa__item"><summary>Подойдёт ли&nbsp;это&nbsp;новичку?</summary><div class="qa__a"><p>Да. Опыт не&nbsp;нужен: инструктор всё объяснит, наденет и&nbsp;проверит снаряжение.</p></div></details>
         <details class="qa__item"><summary>Можно ли&nbsp;поехать одному?</summary><div class="qa__a"><p>Конечно, многие так и&nbsp;едут. До&nbsp;старта добавим вас в&nbsp;общий чат группы, а&nbsp;в&nbsp;лагере компания складывается в&nbsp;первый же&nbsp;вечер.</p></div></details>
         <details class="qa__item"><summary>Где будем жить?</summary><div class="qa__a"><p>В&nbsp;палатках в&nbsp;обустроенном лагере на&nbsp;берегу. Палатку можно взять свою или&nbsp;арендовать у&nbsp;нас&nbsp;— поставим и&nbsp;соберём сами.</p></div></details>
-        <details class="qa__item"><summary>Что&nbsp;будем есть?</summary><div class="qa__a"><p>Трёхразовое питание от&nbsp;шеф-повара. Участники говорят, что&nbsp;как&nbsp;в&nbsp;ресторане,&nbsp;— хотя это&nbsp;поход.</p></div></details>
-        <details class="qa__item"><summary>Что&nbsp;взять с&nbsp;собой?</summary><div class="qa__a"><p>Миску, кружку, ложку и&nbsp;одежду по&nbsp;погоде. Палатку, пенку и&nbsp;спальник&nbsp;— если есть свои, иначе арендуй у&nbsp;нас.</p></div></details>
+        <details class="qa__item"><summary>Что&nbsp;будем есть?</summary><div class="qa__a"><p>Трёхразовое питание от&nbsp;наших шеф-поваров, а&nbsp;также чай и&nbsp;кофе.</p></div></details>
+        <details class="qa__item"><summary>Что&nbsp;взять с&nbsp;собой?</summary><div class="qa__a"><p>Миску, кружку, ложку и&nbsp;одежду по&nbsp;погоде. Палатку, пенку и&nbsp;спальник&nbsp;— если есть свои, иначе арендуйте у&nbsp;нас.</p></div></details>
         <details class="qa__item"><summary>Будут ли&nbsp;фото и&nbsp;видео?</summary><div class="qa__a"><p>Да, на&nbsp;кэмпе работают два фотографа. Материалы выкладываем в&nbsp;чате участников.</p></div></details>
-        <details class="qa__item"><summary>Сколько будет участников?</summary><div class="qa__a"><p>[ответ]</p></div></details>
+        <details class="qa__item"><summary>Есть ли&nbsp;ограничения для&nbsp;прыжков?</summary><div class="qa__a"><p>К&nbsp;прыжкам допускаются участники от&nbsp;18 лет весом до&nbsp;110 кг. Есть небольшой список медицинских противопоказаний. <button class="qa__link" type="button" data-open="contra">Ознакомиться с&nbsp;противопоказаниями</button></p></div></details>
         <details class="qa__item"><summary>Что&nbsp;если будет плохая погода?</summary><div class="qa__a"><p>Безопасность важнее расписания: в&nbsp;непогоду прыжки переносим на&nbsp;другое время. Программу планируем с&nbsp;запасом, чтобы успеть всё.</p></div></details>
       </div>
     </div>
   </section>
 
-  <!-- 8. Отзыв (необязательный) -->
-  <section class="t-quote" id="review" aria-label="Отзыв участницы">
+  <!-- 11. Фотогалерея и видео. Фото открываются крупно по клику. Видео — пока ролик с главной, заменить на костёр, песни, прыжки -->
+  <section class="gal" aria-labelledby="gal-title">
     <div class="wrap">
-      <div class="t-quote__in">
-        <blockquote>«Спасибо команде. Честно, не&nbsp;ожидала, что&nbsp;будет настолько круто. Вы продумали все мелочи, все детали. Вы обустроили для&nbsp;нас небольшой интересный мир, где в&nbsp;каждом уголке находишь что-нибудь новое»</blockquote>
-        <p class="review__who">Виолетта, Санкт-Петербург<br><span>Карелия, июль и&nbsp;август 2024</span></p>
+      <div class="gal__head">
+        <h2 class="h2" id="gal-title">Как&nbsp;это&nbsp;было</h2>
+        <p>Фото и&nbsp;видео с&nbsp;прошлых кэмпов.</p>
       </div>
+      <ul class="gal__grid">
+        <li class="gal__video"><video src="assets/video/home.mp4" poster="assets/video/home-poster.jpg" muted loop playsinline preload="none" aria-label="Видео с кэмпа"></video><button class="gal__play" type="button" aria-label="Включить видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button></li>
+        <li><button class="gal__ph" type="button"><img src="assets/img/karelia-jump-v.jpg" alt="Прыжок со скалы над водой" loading="lazy"></button></li>
+        <li><button class="gal__ph" type="button"><img src="assets/img/hammock.jpg" alt="Гамаки в лагере" loading="lazy"></button></li>
+        <li><button class="gal__ph" type="button"><img src="assets/img/karelia-sup.jpg" alt="Сапы на озере" loading="lazy"></button></li>
+        <li><button class="gal__ph" type="button"><img src="assets/img/karelia-camp.jpg" alt="Прыжок с верёвкой над озером" loading="lazy"></button></li>
+        <li><button class="gal__ph" type="button"><img src="assets/img/boat.jpg" alt="Лодка по пути в лагерь" loading="lazy"></button></li>
+        <li><button class="gal__ph" type="button"><img src="assets/img/karelia-food.jpg" alt="Ужин на костре" loading="lazy"></button></li>
+        <li><button class="gal__ph" type="button"><img src="assets/img/climb.jpg" alt="Скалолазание" loading="lazy"></button></li>
+        <li><button class="gal__ph" type="button"><img src="assets/img/group.jpg" alt="Участники вместе на скалах" loading="lazy"></button></li>
+        <li><button class="gal__ph" type="button"><img src="assets/img/chair.jpg" alt="Отдых у воды" loading="lazy"></button></li>
+        <li><button class="gal__ph" type="button"><img src="assets/img/karelia-rock.jpg" alt="Скала у воды" loading="lazy"></button></li>
+      </ul>
     </div>
   </section>
 
-  <!-- 9. Заявка: тёмный продающий блок, как на главной. Даты и варианты — свои для каждого тура -->
-  <section class="apply apply--sell" id="form" aria-labelledby="apply-title">
+  <!-- 12. Финальный призыв: свой блок «Забронируйте место в Карелии». Без выбора дат и формата — это обсуждается с менеджером -->
+  <section class="apply apply--sell apply--short" id="form" aria-labelledby="apply-title">
     <img class="apply__bg" src="assets/img/karelia-rock.jpg" alt="" loading="lazy">
     <div class="wrap apply__in">
-
       <div class="apply__lead">
-        <p class="pill pill--light">Лето 2027</p>
         <h2 class="apply__title" id="apply-title">Забронируйте место в&nbsp;Карелии</h2>
-        <p class="apply__sub">Едем небольшой группой, поэтому места на&nbsp;летние даты заканчиваются быстро. Заявка ни&nbsp;к&nbsp;чему не&nbsp;обязывает.</p>
+        <p class="apply__sub">Собираем компанию на&nbsp;летние даты. Количество мест ограничено, поэтому лучше не&nbsp;откладывать. Заявка ни&nbsp;к&nbsp;чему не&nbsp;обязывает.</p>
         <ol class="steps">
           <li><b>Оставляете заявку</b><span>Займёт минуту</span></li>
-          <li><b>Связываемся с&nbsp;вами</b><span>Отвечаем на&nbsp;вопросы и&nbsp;подтверждаем даты</span></li>
+          <li><b>Связываемся с&nbsp;вами</b><span>Отвечаем на&nbsp;вопросы и&nbsp;подбираем даты</span></li>
           <li><b>Бронируете место</b><span>И&nbsp;попадаете в&nbsp;чат своей группы</span></li>
         </ol>
-        <p class="hot"><i aria-hidden="true"></i>[дата 1]: осталось [N] места</p>
       </div>
       <form class="form" id="apply" novalidate>
-        <fieldset class="field">
-          <legend>Даты</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="date" value="[дата 1]" checked><span>[дата 1]</span></label>
-            <label class="chip"><input type="radio" name="date" value="[дата 2]"><span>[дата 2]</span></label>
-            <label class="chip"><input type="radio" name="date" value="[дата 3]"><span>[дата 3]</span></label>
-            <label class="chip"><input type="radio" name="date" value="Пока не знаю"><span>Пока не&nbsp;знаю</span></label>
-          </div>
-        </fieldset>
-        <fieldset class="field">
-          <legend>Вариант участия</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="option" value="С трансфером" checked><span>С&nbsp;трансфером</span></label>
-            <label class="chip"><input type="radio" name="option" value="Без трансфера"><span>Без&nbsp;трансфера</span></label>
-            <label class="chip"><input type="radio" name="option" value="Без прыжков"><span>Без&nbsp;прыжков</span></label>
-            <label class="chip"><input type="radio" name="option" value="Без прыжков и трансфера"><span>Без&nbsp;прыжков и&nbsp;трансфера</span></label>
-            <label class="chip"><input type="radio" name="option" value="Разовый прыжок"><span>Разовый прыжок</span></label>
-          </div>
-        </fieldset>
+        <label class="field">
+          <span>Имя</span>
+          <input type="text" name="name" autocomplete="given-name" required>
+        </label>
         <div class="form__row">
           <label class="field">
-            <span>Имя</span>
-            <input type="text" name="name" autocomplete="given-name" required>
+            <span>Телефон</span>
+            <input type="tel" name="phone" autocomplete="tel" inputmode="tel" required>
           </label>
           <label class="field">
-            <span>Телефон или&nbsp;ник в&nbsp;Telegram</span>
-            <input type="text" name="contact" autocomplete="tel" required>
+            <span>Telegram</span>
+            <input type="text" name="telegram" placeholder="@ник" autocomplete="off">
           </label>
         </div>
-        <fieldset class="field">
-          <legend>Как&nbsp;удобнее связаться</legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="via" value="telegram" checked><span>Telegram</span></label>
-            <label class="chip"><input type="radio" name="via" value="email"><span>Почта</span></label>
-            <label class="chip"><input type="radio" name="via" value="call"><span>Позвонить</span></label>
-          </div>
-        </fieldset>
+        <input type="hidden" name="tour" value="Карелия: экстрим-кэмп">
         <label class="check">
           <input type="checkbox" name="agree" required>
           <span>Даю согласие на&nbsp;обработку персональных данных в&nbsp;соответствии с <a href="consent.html" target="_blank">Согласием на&nbsp;обработку персональных данных</a> и&nbsp;подтверждаю, что&nbsp;ознакомлен(а) с <a href="privacy.html" target="_blank">Политикой в&nbsp;отношении обработки персональных данных</a>.</span>
@@ -554,8 +462,7 @@
         <input type="hidden" name="consent_at">
         <input type="hidden" name="consent_version" value="2026-12-02">
         <p class="form__error" id="form-error" role="alert" hidden></p>
-        <button class="btn btn--red form__btn" type="submit">Отправить заявку</button>
-        <p class="form__note">Ни&nbsp;к&nbsp;чему не&nbsp;обязывает. Ответим удобным вам способом</p>
+        <button class="btn btn--red form__btn" type="submit">Забронировать место</button>
         <div class="form__done" id="form-done" hidden tabindex="-1">
           <svg class="form__ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1"/><path d="M15 27l7 7 15-16" pathLength="1"/></svg>
           <h3>Заявка отправлена</h3>
@@ -565,55 +472,71 @@
     </div>
   </section>
 
-  <!-- 10. Другие туры -->
-  <section class="tours tours--more" aria-labelledby="tours-title">
+  <!-- 13. Другие путешествия: слайдер карточек, как на главной (без этого тура). Кнопка по центру -->
+  <section class="tours tours--white-cards tours--light" aria-labelledby="tours-title">
     <div class="wrap tours__head">
-      <h2 class="h2" id="tours-title">Другие туры</h2>
+      <h2 class="h2" id="tours-title">Другие путешествия</h2>
       <div class="tours__arrows">
-        <button class="arrow" type="button" data-dir="-1" aria-label="Предыдущие туры">←</button>
-        <button class="arrow" type="button" data-dir="1" aria-label="Следующие туры">→</button>
+        <button class="arrow" type="button" data-dir="-1" aria-label="Предыдущие путешествия">←</button>
+        <button class="arrow" type="button" data-dir="1" aria-label="Следующие путешествия">→</button>
       </div>
     </div>
     <ul class="track" id="track">
-      <li class="card">
-        <img class="card__img" src="assets/img/caucasus.jpg" alt="Девушка сидит над каньоном на Кавказе" loading="lazy">
+      <li class="card" style="--i:0">
+        <div class="card__ph card__ph--gallery"><img class="card__img" src="assets/img/caucasus.jpg" alt="Девушка сидит над каньоном на Кавказе" loading="lazy"><img class="card__img" src="assets/img/climb.jpg" alt="Скалолазание" loading="lazy"><img class="card__img" src="assets/img/group.jpg" alt="Участники на скалах" loading="lazy"></div>
         <div class="card__body">
-          <p class="badge">Набираем группу</p>
           <h3 class="card__title">Кавказ</h3>
-          <p class="card__meta">[даты], [N] дней<br>от&nbsp;[цена] ₽</p>
+          <p class="card__text">Неделя в&nbsp;горах: прыжки над&nbsp;Сулакским каньоном, треккинг, гостевой дом и&nbsp;местная кухня. Подойдёт и&nbsp;тем, кто прыгает впервые.</p>
+          <ul class="card__dates" aria-label="Даты"><li>7–14 августа</li></ul>
+          <div class="card__foot">
+            <p class="card__price">от&nbsp;79 000 ₽</p>
+            <p class="card__group">Группа до&nbsp;10 человек</p>
+          </div>
           <a class="btn btn--line" href="#">Подробнее</a>
         </div>
       </li>
-      <li class="card">
-        <img class="card__img" src="assets/img/karelia-sup.jpg" alt="Участники на сапах на озере в Карелии" loading="lazy">
+      <li class="card" style="--i:1">
+        <div class="card__ph card__ph--gallery"><img class="card__img" src="assets/img/karelia-sup.jpg" alt="Участники на сапах на озере в Карелии" loading="lazy"><img class="card__img" src="assets/img/boat.jpg" alt="Заброска на лодке по Ладоге" loading="lazy"><img class="card__img" src="assets/img/karelia-rock.jpg" alt="Скала у воды" loading="lazy"><img class="card__img" src="assets/img/chair.jpg" alt="Отдых в шезлонге у озера" loading="lazy"></div>
         <div class="card__body">
-          <p class="badge">Набираем группу</p>
           <h3 class="card__title">Карелия: второй формат</h3>
-          <p class="card__meta">[даты], [N] дней<br>от&nbsp;[цена] ₽</p>
+          <p class="card__text">Пять дней на&nbsp;озере: два дня прыжков, сапы, домики у&nbsp;воды и&nbsp;баня. Спокойнее кэмпа, больше времени на&nbsp;отдых.</p>
+          <ul class="card__dates" aria-label="Даты"><li>22–26 июля</li><li>19–23 августа</li></ul>
+          <div class="card__foot">
+            <p class="card__price">от&nbsp;49 900 ₽</p>
+            <p class="card__group">Группа до&nbsp;10 человек</p>
+          </div>
           <a class="btn btn--line" href="#">Подробнее</a>
         </div>
       </li>
-      <li class="card">
-        <div class="card__img card__img--empty">Фото появится</div>
+      <li class="card" style="--i:2">
+        <div class="card__ph"><div class="card__img card__img--soon" aria-hidden="true"><span>Марокко</span><small>Фото с&nbsp;разведки&nbsp;— скоро</small></div></div>
         <div class="card__body">
-          <p class="badge badge--soft">Скоро анонс</p>
           <h3 class="card__title">Марокко</h3>
-          <p class="card__meta">[даты], [N] дней<br>от&nbsp;[цена] ₽</p>
-          <a class="btn btn--line" href="#">Подробнее</a>
+          <p class="card__text">Ущелье Тодра, ночь в&nbsp;лагере посреди пустыни и&nbsp;колоритные города. Перелёт оплачивается отдельно.</p>
+          <ul class="card__dates card__dates--wait" aria-label="Даты"><li>Октябрь&nbsp;— лист ожидания</li></ul>
+          <div class="card__foot">
+            <p class="card__price">от&nbsp;129 000 ₽</p>
+            <p class="card__group">Группа до&nbsp;10 человек</p>
+          </div>
+          <a class="btn btn--line" href="#">В&nbsp;лист ожидания</a>
         </div>
       </li>
-      <li class="card">
-        <div class="card__img card__img--empty">Фото появится</div>
+      <li class="card" style="--i:3">
+        <div class="card__ph"><div class="card__img card__img--soon" aria-hidden="true"><span>Япония</span><small>Фото с&nbsp;разведки&nbsp;— скоро</small></div></div>
         <div class="card__body">
-          <p class="badge badge--soft">Скоро анонс</p>
           <h3 class="card__title">Япония</h3>
-          <p class="card__meta">[даты], [N] дней<br>от&nbsp;[цена] ₽</p>
-          <a class="btn btn--line" href="#">Подробнее</a>
+          <p class="card__text">Прыжки с&nbsp;горных мостов, рёканы и&nbsp;горячие источники. Перелёт оплачивается отдельно.</p>
+          <ul class="card__dates card__dates--wait" aria-label="Даты"><li>Ноябрь&nbsp;— лист ожидания</li></ul>
+          <div class="card__foot">
+            <p class="card__price">от&nbsp;189 000 ₽</p>
+            <p class="card__group">Группа до&nbsp;10 человек</p>
+          </div>
+          <a class="btn btn--line" href="#">В&nbsp;лист ожидания</a>
         </div>
       </li>
     </ul>
-    <div class="wrap">
-      <a class="btn btn--dark" href="index.html#tours">Всё расписание</a>
+    <div class="wrap tours__foot">
+      <a class="btn btn--dark btn--lg" href="index.html#tours">Всё расписание</a>
     </div>
   </section>
 
@@ -621,9 +544,10 @@
 
 <!-- Липкая кнопка записи на телефоне -->
 <div class="stick" id="stick" aria-hidden="true">
-  <p>от&nbsp;[цена] ₽<span>3 дня, Ладога</span></p>
+  <p>от&nbsp;34 900 ₽<span>3 дня, Ладога</span></p>
   <a class="btn btn--red" href="#form" tabindex="-1">Записаться</a>
 </div>
+
 
 <footer class="footer">
   <div class="wrap footer__in">
@@ -632,7 +556,7 @@
       <a href="index.html#tours">Календарь приключений</a>
       <a href="index.html#spb">Прыжки в&nbsp;Петербурге</a>
       <a href="index.html#certificates">Сертификаты</a>
-      <a href="index.html#about">О&nbsp;проекте</a>
+      <a href="about.html">О&nbsp;проекте</a>
     </nav>
     <div class="footer__contacts">
       <a href="https://t.me/raptteam" target="_blank" rel="noopener" data-goal="contact_click">Telegram</a>
@@ -684,7 +608,7 @@
   <p class="modal__note">Список составила врач Наталья Терских. Если сомневаетесь&nbsp;— <a href="index.html#form" data-close>напишите нам</a> до&nbsp;прыжка.</p>
 </dialog>
 
-<script src="js/main.js?v=20261208f" defer></script>
+<script src="js/main.js?v=20261216b" defer></script>
 <!-- Панель примерки шрифтов: видна только когда открыт сайт с ?font=… -->
 <script>
 (function () {

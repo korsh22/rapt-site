@@ -1,0 +1,250 @@
+/* RAPT — страница тура (новая структура Андрея, 16.12) и страница «О проекте». Общие стили — в style.css и tour.css */
+
+/* ---------- общий слайдер: стрелки + перетаскивание мышью, на телефоне — пальцем ---------- */
+.sl-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; }
+.sl-head .h2 { margin: 0; }
+.sl-arrows { display: flex; gap: 10px; flex-shrink: 0; }
+.sl { list-style: none; margin: 0; display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  padding: 4px var(--gut) 8px; padding-left: max(var(--gut), calc((100vw - var(--wrap)) / 2)); scroll-padding-left: max(var(--gut), calc((100vw - var(--wrap)) / 2));
+  scrollbar-width: none; cursor: grab; }
+.sl::-webkit-scrollbar { display: none; }
+.sl.is-drag { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; }
+.sl.is-drag * { pointer-events: none; }
+.sl > li { scroll-snap-align: start; flex-shrink: 0; }
+.sl img { -webkit-user-drag: none; user-select: none; }
+
+/* ---------- 1–2. Обложка тура: карточка с краткой информацией ---------- */
+.t-info { width: 380px; padding: 8px 24px; }
+.t-info__list { margin: 0; }
+.t-info__list div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.14); }
+.t-info__list div:last-child { border-bottom: 0; }
+.t-info__list dt { font-size: 14px; color: #BDBDBD; padding-top: 2px; }
+.t-info__list dd { margin: 0; font-weight: 600; font-size: 16px; line-height: 1.35; }
+.t-info__list div:nth-child(2) dd { font-size: 22px; letter-spacing: -0.02em; }
+.t-hero__lead { max-width: 52ch; }
+@media (max-width: 900px) { .t-info { width: 100%; } }
+
+/* ---------- 3. Яркие моменты: белый блок, вертикальные фото с затемнением снизу ---------- */
+.moments { background: var(--paper); padding: clamp(64px, 8vw, 112px) 0; overflow: clip; }
+.mo { position: relative; width: clamp(260px, 26vw, 340px); aspect-ratio: 3 / 4; border-radius: var(--r-lg); overflow: hidden; background: var(--ink); }
+.mo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.7,.2,1); }
+.mo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,20,0) 45%, rgba(20,20,20,.55) 72%, rgba(20,20,20,.9) 100%); pointer-events: none; }
+.mo:hover img { transform: scale(1.05); }
+.mo__cap { position: absolute; z-index: 1; left: 22px; right: 22px; bottom: 22px; color: #fff; }
+.mo__cap h3 { font-size: 23px; line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.mo__cap p { margin-top: 6px; font-size: 15px; line-height: 1.4; color: #E2E2E2; }
+
+/* ---------- 4. Программа: светлые карточки дней на тёмном фоне, ложатся одна на другую ---------- */
+.pdays { list-style: none; margin: 0; padding: 0; display: grid; gap: 28px; }
+.pday { position: sticky; top: calc(96px + var(--n, 0) * 18px); display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.4fr); gap: 32px;
+  padding: clamp(22px, 2.6vw, 36px); border-radius: var(--r-lg); background: #fff; color: var(--ink); box-shadow: 0 -18px 40px -24px rgba(0,0,0,.7); }
+.pday[hidden] { display: none; }
+.pday__text { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.pday__n { font-size: 15px; font-weight: 700; color: #fff; background: var(--red); padding: 6px 14px; border-radius: 999px; }
+.pday__title { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.pday__more { width: 100%; margin-top: auto; }
+.pday__more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 12px; font-weight: 600; padding-top: 8px; }
+.pday__more summary::-webkit-details-marker { display: none; }
+.pday__more summary::before { content: "+"; flex: 0 0 44px; height: 44px; border-radius: 50%; background: var(--red); color: #fff; display: grid; place-items: center; font-size: 26px; font-weight: 400; line-height: 1; transition: transform .3s cubic-bezier(.2,.7,.2,1); }
+.pday__more[open] summary::before { transform: rotate(45deg); }
+.pday__more[open] summary span::after { content: ""; }
+.pday__more p { margin-top: 14px; color: #474747; font-size: 16px; line-height: 1.6; }
+.pday__more[open] p { animation: rise .4s ease both; }
+.pday__photos { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-self: start; }
+.pday__photos img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--r-md); }
+.pdays__all { margin-top: 28px; display: flex; justify-content: center; }
+@media (max-width: 900px) {
+  .pday { grid-template-columns: minmax(0, 1fr); gap: 18px; top: calc(84px + var(--n, 0) * 12px); }
+  .pday__photos { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .pday__photos li { scroll-snap-align: start; }
+}
+@media (max-width: 640px) { .pday__photos { grid-auto-columns: 62%; } }
+
+/* ---------- 5. Карелия BIG: белый блок, два фото внахлёст и текст ---------- */
+.xlink { background: var(--paper); padding: clamp(64px, 8vw, 112px) 0; }
+.xlink__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px clamp(40px, 6vw, 96px); align-items: center; }
+.xlink__ph { position: relative; padding: 0 18% 14% 0; }
+.xlink__a { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-lg); }
+.xlink__b { position: absolute; right: 0; bottom: 0; width: 38%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: var(--r-md); border: 6px solid #fff; box-shadow: 0 24px 40px -24px rgba(0,0,0,.6); transform: rotate(3deg); }
+.xlink__text { display: grid; gap: 16px; justify-items: start; }
+.xlink__text .h2 { margin: 0; }
+.xlink__lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; font-weight: 500; }
+.xlink__text p:not(.xlink__lead) { color: var(--muted); }
+.xlink__text .btn { margin-top: 10px; }
+.xlink__text .btn span { margin-left: 10px; }
+@media (max-width: 900px) { .xlink__in { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 6. Формат путешествия: тёмный блок ---------- */
+.fmt { background: var(--ink); color: #fff; padding: clamp(64px, 8vw, 112px) 0; margin: 0 var(--edge); border-radius: var(--r-block); overflow: clip; }
+.fmt__in { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 40px clamp(40px, 6vw, 88px); align-items: center; }
+.fmt__text { display: grid; gap: 18px; }
+.fmt__text .h2 { margin: 0 0 6px; }
+.fmt__lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; font-weight: 500; }
+.fmt__text p:not(.fmt__lead) { color: #C9C9C9; }
+.fmt__ph { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.fmt__ph li { position: relative; border-radius: var(--r-md); overflow: hidden; }
+.fmt__ph li:nth-child(even) { margin-top: 40px; }
+.fmt__ph img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.fmt__ph .ph__pill { top: auto; bottom: 12px; left: 12px; padding: 6px 12px; font-size: 13px; }
+@media (max-width: 1024px) { .fmt__in { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .fmt__ph { grid-template-columns: repeat(2, minmax(0, 1fr)); } .fmt__ph li:nth-child(even) { margin-top: 24px; } }
+
+/* ---------- 7. Даты, стоимость, что включено: белый блок, даты компактные ---------- */
+.book { background: var(--paper); padding: clamp(64px, 8vw, 112px) 0; }
+.book .h2 { margin-bottom: 36px; }
+.book__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(40px, 6vw, 88px); }
+.book__h { font-size: 15px; font-weight: 600; color: var(--red); margin: 0 0 14px; }
+.book__h:not(:first-child) { margin-top: 32px; }
+.book__dates { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.book__dates li { padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; font-size: 17px; }
+.book__dates .is-full { background: transparent; color: #9A9A9A; border: 1.5px solid var(--line); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.book__dates .is-full small { display: inline-block; margin-left: 8px; font-size: 12px; font-weight: 600; color: var(--red); text-decoration: none; text-transform: uppercase; letter-spacing: .04em; }
+.book__prices { width: 100%; border-collapse: collapse; }
+.book__prices th, .book__prices td { padding: 14px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.book__prices tr:first-child :is(th, td) { border-top: 1px solid var(--line); }
+.book__prices th { font-weight: 500; font-size: 17px; }
+.book__prices th span { display: block; font-weight: 400; font-size: 14px; color: var(--muted); }
+.book__prices td { text-align: right; font-weight: 700; font-size: 18px; white-space: nowrap; padding-left: 16px; }
+.book .inc__list li { padding: 11px 0 11px 32px; border-top-width: 1px; }
+.book .inc__list li::before { top: 18px; }
+.book .inc__list--no li::before { top: 22px; }
+.book__foot { margin-top: 40px; display: flex; align-items: center; gap: 20px 32px; flex-wrap: wrap; padding-top: 28px; border-top: 1px solid var(--line); }
+.book__note { flex: 1 1 320px; max-width: 64ch; font-size: 14px; line-height: 1.5; color: var(--muted); }
+@media (max-width: 900px) { .book__grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- 8. Отзывы в тёмном варианте (на страницах тура и «О проекте») ---------- */
+.reviews.reviews--dark { background: var(--ink) !important; color: #fff !important; margin: 0 var(--edge) !important; border-radius: var(--r-block) !important; }
+.reviews--dark .reviews__lead p { color: #BDBDBD; }
+.reviews--dark .reviews__count b { color: #fff; }
+.reviews--dark .arrow--light { border-color: rgba(255,255,255,.35); color: #fff; }
+.reviews--dark .arrow--light:hover { background: #fff; color: var(--ink); border-color: #fff; }
+.reviews--dark .dcard { box-shadow: 0 30px 60px -30px rgba(0,0,0,.9); }
+.reviews--dark .dcard--light { background: #fff; }
+
+/* ---------- 9. Команда кэмпа: без «с какого года» ---------- */
+.page-tour .crew { background: var(--paper); }
+.page-tour .crew__lead { max-width: 48ch; }
+
+/* ---------- 10. Вопросы в тёмном варианте ---------- */
+.faq-sec.faq-sec--dark { background: var(--ink); color: #fff; margin: 0 var(--edge); border-radius: var(--r-block); }
+.faq-sec--dark .qa__item { background: var(--card-dark); }
+.faq-sec--dark .qa__item[open] { background: #fff; color: var(--ink); }
+.faq-sec--dark .qa__item[open] .qa__a { color: #474747; }
+.faq-sec--dark .qa__item[open] .qa__link { color: var(--red); }
+
+/* ---------- 11. Галерея: фото в колонках своей пропорции (вертикальные остаются вертикальными), открываются крупно ---------- */
+.gal { background: var(--paper); padding: clamp(64px, 8vw, 112px) 0; }
+.gal__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 32px; }
+.gal__head .h2 { margin: 0; }
+.gal__head p { color: var(--muted); }
+.gal__grid { list-style: none; margin: 0; padding: 0; columns: 4 220px; column-gap: 12px; }
+.gal__grid li { break-inside: avoid; margin-bottom: 12px; border-radius: var(--r-md); overflow: hidden; position: relative; background: var(--card); }
+.gal__ph { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.gal__ph img, .gal__video video { display: block; width: 100%; height: auto; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.gal__ph:hover img { transform: scale(1.04); }
+.gal__ph:focus-visible { outline: 3px solid var(--red); outline-offset: -3px; }
+.gal__video video { aspect-ratio: 3 / 4; object-fit: cover; }
+.gal__play { position: absolute; inset: 0; margin: auto; width: 72px; height: 72px; border-radius: 50%; border: 0; background: var(--red); color: #fff; display: grid; place-items: center; cursor: pointer; box-shadow: 0 10px 30px -10px rgba(0,0,0,.6); transition: transform .25s; }
+.gal__play:hover { transform: scale(1.08); }
+.gal__play svg { width: 28px; height: 28px; fill: currentColor; margin-left: 4px; }
+.gal__video.is-on .gal__play { display: none; }
+.lbox { width: min(92vw, 1200px); max-height: 92vh; padding: 0; border: 0; background: transparent; overflow: visible; }
+.lbox::backdrop { background: rgba(15,15,15,.88); }
+.lbox img { display: block; max-width: 100%; max-height: 86vh; margin: 0 auto; border-radius: var(--r-md); }
+.lbox__x, .lbox__nav { position: fixed; z-index: 2; width: 52px; height: 52px; border-radius: 50%; border: 0; background: rgba(255,255,255,.14); color: #fff; font: 500 24px/1 'Onest', Arial, sans-serif; cursor: pointer; backdrop-filter: blur(8px); }
+.lbox__x:hover, .lbox__nav:hover { background: #fff; color: var(--ink); }
+.lbox__x { top: 20px; right: 20px; font-size: 30px; }
+.lbox__nav { top: 50%; margin-top: -26px; }
+.lbox__nav--p { left: 20px; } .lbox__nav--n { right: 20px; }
+@media (max-width: 640px) { .gal__grid { columns: 2; column-gap: 8px; } .gal__grid li { margin-bottom: 8px; } .gal__head { display: block; } .gal__head p { margin-top: 10px; } .lbox__nav { top: auto; bottom: 20px; margin: 0; } }
+
+/* ---------- 12. Финальная заявка на странице тура ---------- */
+.page-tour .apply__sub { margin: 14px 0 26px; color: #D6D6D6; max-width: 44ch; }
+
+/* ---------- 13. Другие путешествия: белый блок, серые карточки, кнопка по центру ---------- */
+.tours--light { background: var(--paper) !important; }
+.tours--white-cards.tours--light .card,
+.tours--white-cards.tours--light .card:is(:hover, :focus-within) { background: var(--card) !important; }
+.tours--white-cards.tours--light .card:is(:hover, :focus-within) { box-shadow: 0 30px 50px -30px rgba(26,26,26,.45); }
+
+/* =================================== О ПРОЕКТЕ =================================== */
+.a-hero__kicker { font-size: 15px; font-weight: 600; color: #fff; background: var(--red); padding: 6px 14px; border-radius: 999px; margin-bottom: 18px; animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.a-hero__title { font-size: clamp(44px, 6vw, 96px); max-width: 12ch; }
+.a-hero .hero__sub { max-width: 52ch; }
+@media (max-width: 760px) { .a-hero__kicker { margin-bottom: 12px; } }
+
+/* 2. Приветствие: белый блок */
+.hello { background: var(--paper); padding: clamp(64px, 8vw, 120px) 0; }
+.hello__in { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 40px clamp(40px, 7vw, 112px); align-items: start; }
+.hello__card { position: sticky; top: 100px; margin: 0; border-radius: var(--r-lg); overflow: hidden; background: var(--ink); color: #fff; }
+.hello__card img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.hello__card figcaption { padding: 22px 24px 26px; display: grid; gap: 4px; }
+.hello__card b { font-size: 24px; letter-spacing: -0.02em; }
+.hello__card figcaption > span { color: #BDBDBD; font-size: 15px; }
+.hello__tags { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.hello__tags li { font-size: 13px; font-weight: 600; line-height: 1.3; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); }
+.hello__tags li:first-child { background: var(--red); }
+.hello__text { display: grid; gap: 18px; max-width: 62ch; font-size: 18px; line-height: 1.6; color: #3A3A3A; }
+.hello__lead { font-size: clamp(24px, 2.4vw, 34px); line-height: 1.3; font-weight: 600; letter-spacing: -0.02em; color: var(--ink); }
+.hello__end { font-weight: 600; color: var(--ink); }
+.hello__sign { font-family: "Marck Script", "Brush Script MT", cursive; font-size: 40px; line-height: 1; color: var(--red); transform: rotate(-4deg); transform-origin: left; margin-top: 6px; }
+@media (max-width: 860px) { .hello__in { grid-template-columns: minmax(0, 1fr); } .hello__card { position: static; max-width: 420px; } .hello__text { font-size: 17px; } }
+
+/* 3. История: тёмный блок, карточки-вехи */
+.hist { background: var(--ink); color: #fff; padding: clamp(64px, 8vw, 112px) 0; margin: 0 var(--edge); border-radius: var(--r-block); overflow: clip; }
+.hc { width: clamp(290px, 31vw, 420px); border-radius: var(--r-lg); overflow: hidden; background: var(--card-dark); display: flex; flex-direction: column; }
+.hc img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+.hc__body { padding: 22px 24px 26px; display: grid; gap: 10px; align-content: start; }
+.hc__y { display: flex; align-items: baseline; gap: 12px; font-size: clamp(28px, 2.4vw, 36px); font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+.hc__y span { font-size: 14px; font-weight: 600; letter-spacing: 0; color: #E0675F; }
+.hc h3 { font-size: 20px; line-height: 1.25; font-weight: 600; }
+.hc__body p:not(.hc__y) { font-size: 15.5px; line-height: 1.55; color: #C9C9C9; }
+.hc--now { background: var(--red); }
+.hc--now .hc__y span { color: #fff; opacity: .75; }
+.hc--now .hc__body p:not(.hc__y) { color: #FBE9E8; }
+
+/* 4. Подход: белый блок, 4 плитки */
+.way { background: var(--paper); padding: clamp(64px, 8vw, 112px) 0; }
+.way__title { max-width: 22ch; margin-bottom: 40px; }
+.way__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.way__item { padding: 26px 24px 28px; border-radius: var(--r-lg); background: var(--card); display: grid; gap: 12px; align-content: start; }
+.way__n { font-size: 56px; line-height: .9; font-weight: 700; letter-spacing: -0.05em; color: var(--red); margin-bottom: 18px; }
+.way__item h3 { font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; }
+.way__item p:not(.way__n) { font-size: 15.5px; line-height: 1.55; color: #474747; }
+.way__item--red { background: var(--red); color: #fff; }
+.way__item--red .way__n { color: #fff; opacity: .8; }
+.way__item--red p:not(.way__n) { color: #FBE9E8; }
+.way__item--dark { background: var(--ink); color: #fff; }
+.way__item--dark p:not(.way__n) { color: #C9C9C9; }
+@media (max-width: 1024px) { .way__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .way__grid { grid-template-columns: minmax(0, 1fr); } .way__n { font-size: 44px; margin-bottom: 8px; } }
+
+/* 6. Люди RAPT: белый блок, портреты 4:5 */
+.people { background: var(--paper); padding: clamp(64px, 8vw, 112px) 0; }
+.people__head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 48px; align-items: end; margin-bottom: 36px; }
+.people__head .h2 { margin: 0; }
+.people__head p { color: var(--muted); font-size: 17px; max-width: 52ch; }
+.people__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.people__grid li { display: grid; gap: 4px; }
+.people__grid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--r-md); margin-bottom: 10px; filter: grayscale(.15); transition: filter .4s, transform .5s cubic-bezier(.2,.7,.2,1); }
+.people__grid li:hover img { filter: none; transform: translateY(-4px); }
+.people__grid b { font-size: 17px; line-height: 1.25; }
+.people__grid span { font-size: 14px; line-height: 1.35; color: var(--muted); }
+@media (max-width: 1024px) { .people__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .people__head { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .people__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 7. Призыв с карточками туров */
+.page-about .tours--dark { margin: 0 var(--edge); border-radius: var(--r-block); overflow: clip; }
+.a-cta__lead { margin-top: 14px; max-width: 48ch; color: #BDBDBD; font-size: clamp(16px, 1.3vw, 18px); }
+
+/* блоки страниц с отступом между тёмными и белыми, как на главной */
+.page-tour main > section + .fmt, .page-tour main > section + .reviews--dark, .page-tour main > section + .faq-sec--dark { margin-top: 0; }
+
+/* правки после проверки */
+@media (min-width: 1025px) {
+  .fmt__ph { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 500px; justify-self: end; width: 100%; }
+}
+@media (max-width: 640px) { .sl-arrows { display: none; } }
+@media (max-width: 640px) {
+  .xlink__text .btn { white-space: normal; text-align: center; height: auto; min-height: 60px; padding: 14px 24px; width: 100%; justify-content: center; }
+}

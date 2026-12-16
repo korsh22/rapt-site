@@ -19,7 +19,7 @@
 // Карусель «Ближайшие туры»: стрелки листают на одну карточку
 (function () {
   const track = document.getElementById('track');
-  const arrows = document.querySelectorAll('.arrow');
+  const arrows = document.querySelectorAll('.arrow[data-dir]');
   if (!track) return;
   const step = () => {
     const card = track.querySelector('.card');
@@ -582,5 +582,80 @@ document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('clic
     const cl = e.target.closest('[data-close]');
     if (cl) { const d = cl.closest('dialog'); if (d) d.close(); return; }
     if (e.target.tagName === 'DIALOG') e.target.close(); // клик по затемнению
+  });
+})();
+
+// Слайдеры «Яркие моменты» и «История RAPT»: стрелки листают на одну карточку, мышью можно тянуть ленту, на телефоне — пальцем
+(function () {
+  document.querySelectorAll('.sl').forEach((track) => {
+    const btns = [...document.querySelectorAll(`[data-for="${track.id}"]`)];
+    const step = () => { const c = track.firstElementChild; return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 16) : 300; };
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth - 2;
+      btns.forEach((b) => { b.disabled = b.dataset.sl === '-1' ? track.scrollLeft <= 2 : track.scrollLeft >= max; });
+    };
+    btns.forEach((b) => b.addEventListener('click', () => track.scrollBy({ left: step() * Number(b.dataset.sl) })));
+    track.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    // перетаскивание мышью (палец и тачпад листают ленту сами)
+    let x0 = null, s0 = 0, moved = false;
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      x0 = e.clientX; s0 = track.scrollLeft; moved = false;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('is-drag'); }
+      if (moved) track.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (x0 === null) return;
+      x0 = null;
+      if (!moved) return;
+      track.classList.remove('is-drag');
+      // доводим до ближайшей карточки
+      const w = step();
+      track.scrollTo({ left: Math.round(track.scrollLeft / w) * w });
+    });
+    track.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+})();
+
+// Программа: если дней больше четырёх, остальные прячутся под кнопку «Смотреть весь маршрут»
+(function () {
+  document.querySelectorAll('.pdays').forEach((list) => {
+    const days = [...list.children];
+    if (days.length <= 4) return;
+    days.slice(4).forEach((d) => { d.hidden = true; });
+    const box = document.createElement('div');
+    box.className = 'pdays__all';
+    box.innerHTML = '<button class="btn btn--white btn--lg" type="button">Смотреть весь маршрут</button>';
+    list.after(box);
+    box.querySelector('button').addEventListener('click', () => { days.forEach((d) => { d.hidden = false; }); box.remove(); });
+  });
+})();
+
+// Галерея: фото открываются крупно (стрелки, клавиши ← →, Esc), видео запускается по кнопке
+(function () {
+  const grid = document.querySelector('.gal__grid');
+  if (!grid) return;
+  const imgs = [...grid.querySelectorAll('.gal__ph img')];
+  const d = document.createElement('dialog');
+  d.className = 'lbox';
+  d.setAttribute('aria-label', 'Фото');
+  d.innerHTML = '<button class="lbox__x" type="button" data-close aria-label="Закрыть">×</button><button class="lbox__nav lbox__nav--p" type="button" aria-label="Предыдущее фото">←</button><img alt=""><button class="lbox__nav lbox__nav--n" type="button" aria-label="Следующее фото">→</button>';
+  document.body.appendChild(d);
+  const big = d.querySelector('img');
+  let i = 0;
+  const show = (n) => { i = (n + imgs.length) % imgs.length; big.src = imgs[i].currentSrc || imgs[i].src; big.alt = imgs[i].alt; };
+  imgs.forEach((im, n) => im.closest('button').addEventListener('click', () => { show(n); d.showModal(); }));
+  d.querySelector('.lbox__nav--p').addEventListener('click', () => show(i - 1));
+  d.querySelector('.lbox__nav--n').addEventListener('click', () => show(i + 1));
+  d.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+  grid.querySelectorAll('.gal__video').forEach((li) => {
+    const v = li.querySelector('video');
+    li.querySelector('.gal__play').addEventListener('click', () => { li.classList.add('is-on'); v.muted = false; v.controls = true; v.play().catch(() => {}); });
   });
 })();
