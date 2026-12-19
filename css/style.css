@@ -1460,3 +1460,13 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 @media (min-width: 1025px) { .has-spy #spb, .has-spy #form, .has-spy #certificates { scroll-margin-top: 92px; } }
 @media (prefers-reduced-motion: reduce) { .header.is-stuck.is-ready { transition: none; } }
 @media (min-width: 1025px) and (max-width: 1240px) { .header__in { gap: 22px; } .nav { gap: 18px; } .nav a { font-size: 15px; } .header__tg { flex: none; padding: 0 16px; font-size: 14px; } }
+
+/* «О проекте» + цифры: на всю ширину экрана, без скруглённых боков */
+.story { margin-left: 0; margin-right: 0; border-radius: 0; }
+.story__ph, .story__ph img { border-radius: 0; }
+@media (min-width: 1025px) {
+  .story__text { padding-right: max(var(--gut), calc((100vw - var(--wrap)) / 2)); }
+  .story__nums { padding-left: max(var(--gut), calc((100vw - var(--wrap)) / 2)); padding-right: max(var(--gut), calc((100vw - var(--wrap)) / 2)); }
+}
+@media (min-width: 1101px) { .story__grid .trust__num { font-size: clamp(42px, 3.4vw, 60px); } }
+@media (max-width: 640px) { .story__text { padding-left: 16px; padding-right: 16px; } }
