@@ -8,9 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261216b">
-<link rel="stylesheet" href="css/tour.css?v=20261216b">
-<link rel="stylesheet" href="css/pages.css?v=20261216b">
+<link rel="stylesheet" href="css/style.css?v=20261219a">
+<link rel="stylesheet" href="css/tour.css?v=20261219a">
+<link rel="stylesheet" href="css/pages.css?v=20261219a">
 <link rel="icon" href="assets/logo/rapt-logo-dark.svg">
 <!-- Яндекс Метрика: тот же счётчик, что на главной -->
 <!-- Примерка шрифтов заголовков: ?font=unb | osw | pf | dela (onest — как сейчас). Выбор запоминается до закрытия вкладки -->
@@ -81,7 +81,7 @@
       <a href="about.html" aria-current="page">О&nbsp;проекте</a>
       <a href="index.html#form">Связаться</a>
     </nav>
-    <a class="btn btn--ghost header__tg" href="https://t.me/raptteam" target="_blank" rel="noopener" data-goal="contact_click">Написать в&nbsp;Telegram</a>
+    <a class="btn btn--ghost header__tg" href="https://t.me/raptteam_manager" target="_blank" rel="noopener" data-goal="contact_click">Написать в&nbsp;Telegram</a>
     <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span></button>
   </div>
 </header>
@@ -96,7 +96,6 @@
     <div class="slider__shade hero__shade" aria-hidden="true"></div>
     <div class="wrap hero__in">
       <div class="hero__text">
-        <p class="a-hero__kicker">О&nbsp;проекте</p>
         <h1 class="hero__title a-hero__title" id="a-title">Дело, которым мы <span class="hero__accent">живём</span></h1>
         <p class="hero__sub">RAPT выросла из&nbsp;нашей любви к&nbsp;спорту, путешествиям и&nbsp;свободе. Сегодня мы&nbsp;делимся этим с&nbsp;другими, создавая приключения, которые хочется пережить самому.</p>
       </div>
@@ -122,15 +121,14 @@
         <h2 class="sr" id="hello-title">Приветствие от&nbsp;основателя</h2>
         <p class="hello__lead">Я&nbsp;всегда любил моменты, когда <span class="nowrap">по-настоящему</span> чувствуешь жизнь. В&nbsp;детстве это&nbsp;были поездки за&nbsp;город, велосипед, тусовки с&nbsp;пацанами. Позже&nbsp;— скалы, горы, экспедиции, прыжки и&nbsp;путешествия по&nbsp;миру.</p>
         <p>В&nbsp;2007 году мы&nbsp;с&nbsp;братом и&nbsp;друзьями создали RAPT. Нам нравилось прыгать, искать всё более высокие места и&nbsp;делиться этим с&nbsp;другими. Тогда мы&nbsp;ещё не&nbsp;знали, куда нас это&nbsp;приведёт.</p>
-        <p>Сначала мы&nbsp;просто устраивали прыжки, потом стали спортивной командой, а&nbsp;со&nbsp;временем выросли в&nbsp;организаторов приключений. С&nbsp;нами можно прыгнуть с&nbsp;250-метровой скалы на&nbsp;Кавказе, потусить в&nbsp;Карелии или&nbsp;прокатиться на&nbsp;машине через всю Намибию. Мы&nbsp;перестали ограничивать себя одними прыжками, но&nbsp;сохранили их&nbsp;в&nbsp;нашей ДНК.</p>
-        <p>Мне хочется создавать не&nbsp;просто поездки с&nbsp;осмотром достопримечательностей, а&nbsp;настоящий опыт для&nbsp;людей, где яркие эмоции, насыщенная программа и&nbsp;комфорт складываются в&nbsp;одно большое приключение.</p>
-        <p class="hello__end">И, читая ваши отзывы, я&nbsp;понимаю, что&nbsp;у&nbsp;нас это&nbsp;получается!</p>
+        <p>Сегодня с&nbsp;нами можно прыгнуть с&nbsp;250-метровой скалы на&nbsp;Кавказе, потусить в&nbsp;Карелии или&nbsp;проехать на&nbsp;машине через всю Намибию. Мне хочется, чтобы каждое наше путешествие становилось для&nbsp;вас настоящим приключением. И, читая ваши отзывы, я&nbsp;понимаю, что&nbsp;у&nbsp;нас это&nbsp;получается!</p>
         <p class="hello__sign">Андрей Нефёдов</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. История RAPT: слайдер из восьми вех, в каждой фото и текст. ФОТО ВРЕМЕННЫЕ — нужны снимки к каждой вехе -->
+  <!-- 3. История RAPT: слайдер из восьми вех. ФОТО ВРЕМЕННЫЕ. Вместо фото можно поставить короткое видео (пример — последняя карточка):
+       <video src="…" poster="…" muted loop playsinline preload="none"></video> — само включится без звука, когда карточка на экране -->
   <section class="hist" aria-labelledby="hist-title">
     <div class="wrap sl-head">
       <h2 class="h2" id="hist-title">История RAPT</h2>
@@ -143,129 +141,106 @@
       <li class="hc">
         <img src="assets/img/fall.jpg" alt="" loading="lazy">
         <div class="hc__body">
-          <p class="hc__y"><span>01</span>2007</p>
+          <p class="hc__y">2007</p>
           <h3>Начало RAPT</h3>
-          <p>11 июля 2007 года мы&nbsp;проводим первые коммерческие прыжки: «скидываем» знакомых парашютистов в&nbsp;Цеху на&nbsp;Лесной. На&nbsp;заработанные деньги покупаем первую верёвку, предназначенную специально для&nbsp;прыжков. Этот день и&nbsp;стал днём рождения команды.</p>
+          <p>11 июля 2007 года мы&nbsp;проводим первые коммерческие прыжки&nbsp;— «скидываем» знакомых парашютистов в&nbsp;Цеху на&nbsp;Лесной. На&nbsp;заработанные деньги покупаем первую верёвку, предназначенную специально для&nbsp;прыжков.</p>
+          <p>Этот день и&nbsp;стал днём рождения команды.</p>
+          <span class="hc__n" aria-hidden="true">01</span>
         </div>
       </li>
       <li class="hc">
         <img src="assets/img/hero.jpg" alt="" loading="lazy">
         <div class="hc__body">
-          <p class="hc__y"><span>02</span>2008–2009</p>
+          <p class="hc__y">2008–2009</p>
           <h3>Первые скалы и&nbsp;путь к&nbsp;рекорду</h3>
-          <p>Первые прыжки со&nbsp;скал в&nbsp;Крыму и&nbsp;первые поездки с&nbsp;группами ребят, которым прыжков в&nbsp;Питере уже было мало. Мы&nbsp;осваивали новые места, набирались опыта и&nbsp;постепенно замахнулись на&nbsp;большее&nbsp;— мировой рекорд в&nbsp;роупджампинге. В&nbsp;2008 году отправились на&nbsp;разведку в&nbsp;Норвегию, а&nbsp;в&nbsp;2009-м предприняли первую, но&nbsp;неудачную попытку установить рекорд: из-за&nbsp;суровой погоды прыгнуть так и&nbsp;не&nbsp;удалось.</p>
+          <p>Первые прыжки со&nbsp;скал в&nbsp;Крыму и&nbsp;поездки с&nbsp;ребятами, которым прыжков в&nbsp;Питере уже было мало.</p>
+          <p>В&nbsp;2008 году отправляемся на&nbsp;разведку в&nbsp;Норвегию, а&nbsp;в&nbsp;2009-м предпринимаем первую попытку установить мировой рекорд в&nbsp;роупджампинге. Из-за&nbsp;суровой погоды прыгнуть так и&nbsp;не&nbsp;удалось.</p>
+          <span class="hc__n" aria-hidden="true">02</span>
         </div>
       </li>
       <li class="hc">
         <img src="assets/img/caucasus.jpg" alt="" loading="lazy">
         <div class="hc__body">
-          <p class="hc__y"><span>03</span>2010</p>
+          <p class="hc__y">2010</p>
           <h3>Мировой рекорд на&nbsp;Кьераге</h3>
-          <p>После неудачной попытки в&nbsp;2009 году мы&nbsp;вернулись в&nbsp;Норвегию, чтобы довести задуманное до&nbsp;конца. Вместе с&nbsp;командой «Rock &amp; Rope» совершили прыжок с&nbsp;одной из&nbsp;самых известных скал мира&nbsp;— Кьерага. 280 метров свободного падения и&nbsp;360 метров общей глубины. Так мы&nbsp;установили мировой рекорд по&nbsp;глубине роупджампинга.</p>
+          <p>Возвращаемся в&nbsp;Норвегию, чтобы довести задуманное до&nbsp;конца. Вместе с&nbsp;командой Rock &amp; Rope совершаем прыжок с&nbsp;одной из&nbsp;самых известных скал мира&nbsp;— Кьерага.</p>
+          <p>280 метров свободного падения и&nbsp;360 метров общей глубины. Так мы&nbsp;установили мировой рекорд в&nbsp;роупджампинге.</p>
+          <span class="hc__n" aria-hidden="true">03</span>
         </div>
       </li>
       <li class="hc">
         <img src="assets/img/team.jpg" alt="" loading="lazy">
         <div class="hc__body">
-          <p class="hc__y"><span>04</span>2011–2017</p>
+          <p class="hc__y">2011–2017</p>
           <h3>Спорт и&nbsp;зарубежные проекты</h3>
-          <p>После мирового рекорда мы&nbsp;немного утихомирили амбиции в&nbsp;роупджампинге. Нас всё больше привлекали не&nbsp;высота и&nbsp;цифры, а&nbsp;необычные места и&nbsp;новый опыт. В&nbsp;нашей географии появились Иордания, Турция и&nbsp;Кавказ, а&nbsp;RAPT всё больше становилась спортивной командой: мы&nbsp;углубились в&nbsp;BASE-прыжки, скалолазание и&nbsp;альпинизм. Это&nbsp;было время, когда мы&nbsp;расширяли собственные горизонты и&nbsp;открывали для&nbsp;себя новые грани приключений.</p>
+          <p>После мирового рекорда нас всё больше привлекают необычные места и&nbsp;новый опыт. В&nbsp;нашей географии появляются Иордания, Турция и&nbsp;Кавказ.</p>
+          <p>RAPT становится спортивной командой. Мы&nbsp;увлекаемся BASE-прыжками, скалолазанием и&nbsp;альпинизмом.</p>
+          <span class="hc__n" aria-hidden="true">04</span>
         </div>
       </li>
       <li class="hc">
         <img src="assets/img/karelia-camp.jpg" alt="" loading="lazy">
         <div class="hc__body">
-          <p class="hc__y"><span>05</span>2017–2018</p>
+          <p class="hc__y">2017–2018</p>
           <h3>Карелия. Больше, чем прыжки</h3>
-          <p>К&nbsp;тому времени за&nbsp;плечами у&nbsp;нас были десятки поездок&nbsp;— Крым, Норвегия, Иордания и&nbsp;другие места. Но&nbsp;всё по-прежнему крутилось вокруг прыжков, а&nbsp;остальное было скорее дополнением.</p>
-          <p>Карелия стала переломным моментом. После одного непростого выезда мы&nbsp;поняли: пора менять подход и&nbsp;продумывать поездку целиком&nbsp;— от&nbsp;дороги и&nbsp;проживания до&nbsp;всей программы. Так у&nbsp;RAPT начали появляться не&nbsp;просто прыжковые выезды, а&nbsp;настоящие приключенческие туры.</p>
+          <p>До&nbsp;этого все наши поездки крутились вокруг прыжков, а&nbsp;остальное было скорее дополнением.</p>
+          <p>После одного непростого выезда в&nbsp;Карелию мы&nbsp;понимаем, что&nbsp;впечатления от&nbsp;поездки складываются из&nbsp;множества деталей. Начинаем продумывать всё&nbsp;— от&nbsp;дороги и&nbsp;проживания до&nbsp;программы каждого дня.</p>
+          <span class="hc__n" aria-hidden="true">05</span>
         </div>
       </li>
       <li class="hc">
         <img src="assets/img/group.jpg" alt="" loading="lazy">
         <div class="hc__body">
-          <p class="hc__y"><span>06</span>2021–2023</p>
+          <p class="hc__y">2021–2023</p>
           <h3>Первые авторские путешествия</h3>
-          <p>Мы&nbsp;попробовали новый формат&nbsp;— авторские путешествия, построенные вокруг прыжков. Теперь, чтобы прыгнуть с&nbsp;Шаан-Каи, не&nbsp;нужно было самостоятельно разбираться с&nbsp;дорогой, жильём и&nbsp;планами на&nbsp;остальные дни. Мы&nbsp;продумывали всё за&nbsp;гостей и&nbsp;превращали поездку в&nbsp;целое приключение: скалолазание, яхты, виа феррата, треккинг и, конечно, отличная компания. Прыжок становился не&nbsp;единственной целью, а&nbsp;частью большого путешествия. Мы&nbsp;провели в&nbsp;таком формате несколько туров по&nbsp;Крыму и&nbsp;в&nbsp;Турции. Ребятам очень понравилось!</p>
+          <p>Мы&nbsp;пробуем новый формат&nbsp;— авторские путешествия вокруг прыжков. Теперь, чтобы прыгнуть с&nbsp;Шаан-Каи, не&nbsp;нужно самостоятельно разбираться с&nbsp;дорогой, жильём и&nbsp;планами на&nbsp;остальные дни.</p>
+          <p>Скалолазание, яхты, виа феррата, треккинг и&nbsp;отличная компания. В&nbsp;таком формате мы&nbsp;проводим несколько туров в&nbsp;Крыму и&nbsp;Турции.</p>
+          <span class="hc__n" aria-hidden="true">06</span>
         </div>
       </li>
       <li class="hc">
         <img src="assets/img/hammock.jpg" alt="" loading="lazy">
         <div class="hc__body">
-          <p class="hc__y"><span>07</span>2023–2025</p>
+          <p class="hc__y">2023–2025</p>
           <h3>На&nbsp;пике активности</h3>
-          <p>В&nbsp;эти годы мы&nbsp;проводили рекордное для&nbsp;себя количество мероприятий. Крым, Карелия, Глазов с&nbsp;его 180-метровой трубой, снова Карелия&nbsp;— мы&nbsp;буквально ныряли из&nbsp;одной поездки в&nbsp;другую. Параллельно почти каждые выходные проводили городские прыжки. Это&nbsp;было яркое, насыщенное время. Но&nbsp;постепенно такой ритм стал нас выматывать. Мы&nbsp;поняли, что&nbsp;пора менять подход.</p>
+          <p>Мы&nbsp;проводим рекордное для&nbsp;себя количество мероприятий. Крым, Карелия, Глазов с&nbsp;его 180-метровой трубой, снова Карелия. А&nbsp;почти каждые выходные&nbsp;— городские прыжки.</p>
+          <p>Такой ритм начинает нас выматывать. Идей всё больше, а&nbsp;возможностей реализовать их&nbsp;своими силами уже не&nbsp;хватает. Пора что-то менять.</p>
+          <span class="hc__n" aria-hidden="true">07</span>
         </div>
       </li>
       <li class="hc hc--now">
-        <img src="assets/img/hero.jpg" alt="" loading="lazy">
+        <video src="assets/video/home.mp4" poster="assets/video/home-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
         <div class="hc__body">
-          <p class="hc__y"><span>08</span>2026–2027</p>
+          <p class="hc__y">2026–2027</p>
           <h3>Новый этап RAPT</h3>
-          <p>Роупджампинг навсегда останется частью RAPT и&nbsp;нашей истории. Но&nbsp;за&nbsp;эти годы мы&nbsp;поняли, что&nbsp;любим не&nbsp;только прыгать, но&nbsp;и&nbsp;создавать приключения. Находить необычные места, придумывать маршруты, соединять разные активности и&nbsp;делиться всем этим с&nbsp;другими.</p>
-          <p>Сегодня RAPT&nbsp;— это&nbsp;авторские путешествия, в&nbsp;которых есть место свободе, ярким эмоциям и&nbsp;открытиям. Где-то мы&nbsp;организуем прыжки своей командой, а&nbsp;где-то объединяемся с&nbsp;друзьями и&nbsp;другими сильными командами. Ведь для&nbsp;нас важен не&nbsp;сам прыжок, а&nbsp;всё приключение целиком.</p>
+          <p>Мы&nbsp;переосмысливаем подход к&nbsp;организации приключений. Продолжаем заниматься роупджампингом, исследуем новые направления и&nbsp;всё больше внимания уделяем авторским путешествиям.</p>
+          <p>Где-то проводим прыжки сами, а&nbsp;где-то отправляемся в&nbsp;гости к&nbsp;другим прыжковым командам. Это&nbsp;даёт нам больше свободы в&nbsp;создании маршрутов.</p>
+          <span class="hc__n" aria-hidden="true">08</span>
         </div>
       </li>
     </ol>
   </section>
 
-  <!-- 4. Наш подход: четыре пункта -->
+  <!-- 4. Наши принципы: четыре пункта -->
   <section class="way" aria-labelledby="way-title">
     <div class="wrap">
-      <h2 class="h2 way__title" id="way-title">Строим поездку так, чтобы каждый вечер вы говорили: <span class="nowrap"><span class="mark">«Вау!»</span></span></h2>
+      <p class="kicker kicker--red">Наши принципы</p>
+      <h2 class="h2 way__title" id="way-title">Мы&nbsp;создаём путешествия, в&nbsp;которые сами хотим отправиться</h2>
       <ol class="way__grid">
-        <li class="way__item"><p class="way__n">01</p><h3>Насыщенная программа</h3><p>Каждый день&nbsp;— разные впечатления. От&nbsp;горных маршрутов до&nbsp;морских прогулок и&nbsp;колоритных городов. Любим путешествия, в&nbsp;которых жизнь кипит и&nbsp;постоянно происходит что-то интересное.</p></li>
-        <li class="way__item way__item--red"><p class="way__n">02</p><h3>Сильные эмоции</h3><p>Не&nbsp;просто увидеть, а&nbsp;попробовать самому. Прыжки, скалолазание, виа-ферраты, сплавы и&nbsp;другие активности, которые превращают путешествие в&nbsp;настоящее приключение. Не&nbsp;нужно быть спортсменом&nbsp;— достаточно желания пробовать новое.</p></li>
-        <li class="way__item"><p class="way__n">03</p><h3>Комфорт</h3><p>Хорошие отели, продуманная логистика, вкусная еда и&nbsp;забота о&nbsp;деталях. Яркие приключения без&nbsp;бытовых неудобств.</p></li>
-        <li class="way__item way__item--dark"><p class="way__n">04</p><h3>Атмосфера</h3><p>Небольшие группы, вовлечённые тур-лидеры и&nbsp;дружеское общение без&nbsp;формальностей. Не&nbsp;просто путешествуем вместе, а&nbsp;становимся частью общего приключения. Здесь завязывается настоящая дружба, которая нередко продолжается и&nbsp;после путешествия.</p></li>
+        <li class="way__item"><p class="way__n">01</p><h3>Насыщенная программа</h3><p>Любим, когда каждый день отличается от&nbsp;предыдущего. Сегодня встречаем рассвет в&nbsp;горах, завтра исследуем колоритные улочки старого города, а&nbsp;послезавтра отправляемся в&nbsp;море на&nbsp;яхте.</p></li>
+        <li class="way__item way__item--red"><p class="way__n">02</p><h3>Сильные эмоции</h3><p>Одно дело&nbsp;— любоваться скалами, совсем другое&nbsp;— подняться на&nbsp;вершину или&nbsp;прыгнуть с&nbsp;неё. Скалолазание, виа ферраты, сплавы и&nbsp;прыжки. Чтобы попробовать многое из&nbsp;этого, необязательно быть спортсменом.</p></li>
+        <li class="way__item"><p class="way__n">03</p><h3>Комфорт</h3><p>После насыщенного дня хочется вкусно поужинать, принять горячий душ и&nbsp;выспаться в&nbsp;удобной кровати. Поэтому мы&nbsp;тщательно выбираем отели, продумываем логистику и&nbsp;уделяем внимание мелочам.</p></li>
+        <li class="way__item way__item--dark"><p class="way__n">04</p><h3>Атмосфера</h3><p>Мы&nbsp;путешествуем небольшими группами, общаемся без&nbsp;формальностей и&nbsp;проводим вечера за&nbsp;общим столом. Можно приехать, никого не&nbsp;зная, а&nbsp;уехать с&nbsp;друзьями, с&nbsp;которыми уже строишь планы на&nbsp;следующее приключение.</p></li>
       </ol>
     </div>
   </section>
 
-  <!-- 5. Отзывы: тот же блок, что на главной, в тёмном варианте. ФОТО ВРЕМЕННЫЕ -->
-  <section class="reviews reviews--dark" aria-labelledby="reviews-title">
-    <div class="wrap reviews__in">
-      <div class="reviews__lead">
-        <h2 class="h2" id="reviews-title">Что&nbsp;говорят <span class="mark">участники</span></h2>
-        <p>Лучше всего о&nbsp;поездках расскажут те, кто уже в&nbsp;них побывал.</p>
-        <div class="reviews__nav">
-          <button class="arrow arrow--light" type="button" data-deck="prev" aria-label="Предыдущий отзыв">←</button>
-          <p class="reviews__count" aria-live="polite"><b>01</b> / 03</p>
-          <button class="arrow arrow--light" type="button" data-deck="next" aria-label="Следующий отзыв">→</button>
-        </div>
-      </div>
-      <ul class="deck deck--ph">
-        <li class="dcard dcard--light">
-            <figure class="dcard__ph"><img src="assets/img/hammock.jpg" alt="" loading="lazy"><span class="ph__pill">Карелия, 2024</span></figure>
-            <div class="dcard__body">
-              <blockquote>«Это&nbsp;были райские дни, без&nbsp;преуменьшения, концентрированный кайф! Вы продумали все мелочи, все детали. Лучший отдых в&nbsp;моей жизни, спасибо»</blockquote>
-              <p class="dcard__who">Виолетта, Санкт-Петербург<span>Карелия, июль и&nbsp;август 2024</span></p>
-            </div>
-          </li>
-          <li class="dcard dcard--red">
-            <figure class="dcard__ph"><img src="assets/img/karelia-camp.jpg" alt="" loading="lazy"><span class="ph__pill">Карелия, 2021</span></figure>
-            <div class="dcard__body">
-              <blockquote>«Организация на&nbsp;высоте, эмоции через край, очень атмосферно и&nbsp;душевно! Это&nbsp;не&nbsp;просто команда&nbsp;— это&nbsp;одна большая семья, где каждый делает свою работу на&nbsp;высоком уровне»</blockquote>
-              <p class="dcard__who">Анна Николаева, Санкт-Петербург<span>Роуп-фестиваль в&nbsp;Карелии, июнь 2021</span></p>
-            </div>
-          </li>
-          <li class="dcard dcard--light">
-            <figure class="dcard__ph"><img src="assets/img/karelia-sup.jpg" alt="" loading="lazy"><span class="ph__pill">Карелия, 2024</span></figure>
-            <div class="dcard__body">
-              <blockquote>«Спасибо команде. Честно, не&nbsp;ожидала, что&nbsp;будет настолько круто. Вы обустроили для&nbsp;нас небольшой интересный мир, где в&nbsp;каждом уголке находишь что-нибудь новое»</blockquote>
-              <p class="dcard__who">Виолетта, Санкт-Петербург<span>Карелия, 2024</span></p>
-            </div>
-          </li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- 6. Люди RAPT: фото, имя, роль. Состав и роли — со старой страницы «Команда», уточнить у Андрея -->
+  <!-- 5. Люди RAPT: фото, имя, роль. Состав и роли — со старой страницы «Команда», уточнить у Андрея -->
   <section class="people" aria-labelledby="people-title">
     <div class="wrap">
       <div class="people__head">
         <h2 class="h2" id="people-title">Люди RAPT</h2>
-        <p>Путешествия создают люди. Те, кто отвечает на&nbsp;ваши сообщения, следит за&nbsp;безопасностью на&nbsp;прыжках, готовит ужины в&nbsp;Карелии и&nbsp;заботится о&nbsp;том, чтобы всё прошло как&nbsp;надо.</p>
+        <p>Те, кто отвечает на&nbsp;ваши сообщения, следит за&nbsp;безопасностью на&nbsp;прыжках, готовит ужины в&nbsp;Карелии и&nbsp;заботится о&nbsp;том, чтобы всё прошло как&nbsp;надо.</p>
       </div>
       <ul class="people__grid">
         <li><img src="assets/img/team/andrey.jpg" alt="" loading="lazy"><b>Андрей Нефёдов</b><span>Капитан и&nbsp;основатель RAPT</span></li>
@@ -275,6 +250,44 @@
         <li><img src="assets/img/team/igor.jpg" alt="" loading="lazy"><b>Игорь Дикушин</b><span>Инструктор прыжков</span></li>
         <li><img src="assets/img/team/slava.jpg" alt="" loading="lazy"><b>Вячеслав Мальцев</b><span>Инструктор и&nbsp;главный водитель</span></li>
       </ul>
+      <p class="people__more">А&nbsp;ещё десятки друзей и&nbsp;единомышленников, которые помогают нам воплощать самые смелые идеи.</p>
+    </div>
+  </section>
+
+  <!-- 6. Отзывы: тот же блок, что на главной. ФОТО ВРЕМЕННЫЕ -->
+  <section class="reviews" aria-labelledby="reviews-title">
+    <div class="wrap reviews__in">
+      <div class="reviews__lead">
+        <h2 class="h2" id="reviews-title">Что&nbsp;говорят <span class="mark">участники</span></h2>
+        <div class="reviews__nav">
+          <button class="arrow arrow--light" type="button" data-deck="prev" aria-label="Предыдущий отзыв">←</button>
+          <p class="reviews__count" aria-live="polite"><b>01</b> / 03</p>
+          <button class="arrow arrow--light" type="button" data-deck="next" aria-label="Следующий отзыв">→</button>
+        </div>
+      </div>
+      <ul class="deck deck--ph">
+        <li class="dcard dcard--light">
+          <figure class="dcard__ph"><img src="assets/img/hammock.jpg" alt="" loading="lazy"></figure>
+          <div class="dcard__body">
+            <blockquote>«Это&nbsp;были райские дни, без&nbsp;преуменьшения, концентрированный кайф! Спасибо хорошей погоде, которая несмотря на&nbsp;все прогнозы выдала нам сказочные виды и&nbsp;тёплую воду. Спасибо всем крутым ребятам, которые тут собрались,&nbsp;— с&nbsp;вами было очень легко, весело и&nbsp;интересно. А&nbsp;самое большое спасибо команде. Честно, не&nbsp;ожидала, что&nbsp;будет настолько круто. Вы продумали все мелочи, все детали. Вы обустроили для&nbsp;нас небольшой интересный мир, где в&nbsp;каждом уголке находишь что-нибудь новое и&nbsp;интересное. Вы заботились, помогали, поддерживали, вы такие драйвовые, сильные и&nbsp;смелые, просто кайф! Лучший отдых в&nbsp;моей жизни, спасибо»</blockquote>
+            <p class="dcard__who">Виолетта, Санкт-Петербург<span>Карелия, июль и&nbsp;август 2024</span></p>
+          </div>
+        </li>
+        <li class="dcard dcard--red">
+          <figure class="dcard__ph"><img src="assets/img/karelia-camp.jpg" alt="" loading="lazy"></figure>
+          <div class="dcard__body">
+            <blockquote>«Организация на&nbsp;высоте, эмоции через край, очень атмосферно и&nbsp;душевно! Это&nbsp;не&nbsp;просто команда&nbsp;— это&nbsp;одна большая семья, где каждый делает свою работу на&nbsp;высоком уровне»</blockquote>
+            <p class="dcard__who">Анна Николаева, Санкт-Петербург<span>Роуп-фестиваль в&nbsp;Карелии, июнь 2021</span></p>
+          </div>
+        </li>
+        <li class="dcard">
+          <figure class="dcard__ph"><img src="assets/img/karelia-sup.jpg" alt="" loading="lazy"></figure>
+          <div class="dcard__body">
+            <blockquote>«Здесь половина ребят боятся высоты, это&nbsp;нормально! Да и&nbsp;скидывать тебя никто не&nbsp;собирается. Помимо прыжков, там масса развлекух и&nbsp;активностей. Мы&nbsp;радовались, как&nbsp;дети»</blockquote>
+            <p class="dcard__who">Наталья<span>Карелия, июнь 2023</span></p>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -283,7 +296,7 @@
     <div class="wrap tours__head">
       <div>
         <h2 class="h2" id="tours-title">Продолжим эту историю вместе?</h2>
-        <p class="a-cta__lead">Посмотрите наши ближайшие путешествия и&nbsp;выберите то, которое захочется пережить самому.</p>
+        <p class="a-cta__lead">Выбирайте своё следующее приключение.</p>
       </div>
       <div class="tours__arrows">
         <button class="arrow arrow--light" type="button" data-dir="-1" aria-label="Предыдущие путешествия">←</button>
@@ -292,73 +305,53 @@
     </div>
     <ul class="track" id="track">
       <li class="card" style="--i:0">
-        <div class="card__ph card__ph--gallery"><img class="card__img" src="assets/img/karelia-jump-v.jpg" alt="Прыжок со скалы над водой в Карелии" loading="lazy"><img class="card__img" src="assets/img/karelia-camp.jpg" alt="Прыжок с верёвкой над озером" loading="lazy"><img class="card__img" src="assets/img/hammock.jpg" alt="Гамаки в лагере" loading="lazy"><img class="card__img" src="assets/img/karelia-food.jpg" alt="Ужин на костре" loading="lazy"></div>
+        <div class="card__ph card__ph--gallery"><p class="card__price">от&nbsp;34 900 ₽</p><img class="card__img" src="assets/img/karelia-jump-v.jpg" alt="Прыжок со скалы над водой в Карелии" loading="lazy"><img class="card__img" src="assets/img/karelia-camp.jpg" alt="Прыжок с верёвкой над озером" loading="lazy"><img class="card__img" src="assets/img/hammock.jpg" alt="Гамаки в лагере" loading="lazy"><img class="card__img" src="assets/img/karelia-food.jpg" alt="Ужин на костре" loading="lazy"></div>
         <div class="card__body">
           <h3 class="card__title">Карелия: экстрим-кэмп</h3>
-          <p class="card__text">Лагерь на&nbsp;скалистом берегу Ладоги: прыжки с&nbsp;35-метровой скалы над&nbsp;водой, сапы, баня и&nbsp;вечера у&nbsp;костра. Палатки, еда и&nbsp;снаряжение уже в&nbsp;цене.</p>
-          <ul class="card__dates" aria-label="Даты"><li>12–14 июня</li><li>3–5 июля</li><li>7–9 августа</li></ul>
-          <div class="card__foot">
-            <p class="card__price">от&nbsp;34 900 ₽</p>
-            <p class="card__group">Группа до&nbsp;10 человек</p>
-          </div>
+          <p class="card__text">Три дня на&nbsp;Ладоге. Прыжки со&nbsp;скалы, сапы, баня и&nbsp;вечера у&nbsp;костра.</p>
+          <div class="card__foot"><ul class="card__dates" aria-label="Даты"><li>12–14 июня</li><li>3–5 июля</li><li>7–9 августа</li><li class="card__more">ещё 2</li></ul><p class="card__group">до&nbsp;36 гостей</p></div>
           <a class="btn btn--line" href="tour.html">Подробнее</a>
         </div>
       </li>
       <li class="card" style="--i:1">
-        <div class="card__ph card__ph--gallery"><img class="card__img" src="assets/img/caucasus.jpg" alt="Девушка сидит над каньоном на Кавказе" loading="lazy"><img class="card__img" src="assets/img/climb.jpg" alt="Скалолазание" loading="lazy"><img class="card__img" src="assets/img/group.jpg" alt="Участники на скалах" loading="lazy"></div>
+        <div class="card__ph card__ph--gallery"><p class="card__price">от&nbsp;79 000 ₽</p><img class="card__img" src="assets/img/caucasus.jpg" alt="Девушка сидит над каньоном на Кавказе" loading="lazy"><img class="card__img" src="assets/img/climb.jpg" alt="Скалолазание" loading="lazy"><img class="card__img" src="assets/img/group.jpg" alt="Участники на скалах" loading="lazy"></div>
         <div class="card__body">
           <h3 class="card__title">Кавказ</h3>
-          <p class="card__text">Неделя в&nbsp;горах: прыжки над&nbsp;Сулакским каньоном, треккинг, гостевой дом и&nbsp;местная кухня. Подойдёт и&nbsp;тем, кто прыгает впервые.</p>
-          <ul class="card__dates" aria-label="Даты"><li>7–14 августа</li></ul>
-          <div class="card__foot">
-            <p class="card__price">от&nbsp;79 000 ₽</p>
-            <p class="card__group">Группа до&nbsp;10 человек</p>
-          </div>
+          <p class="card__text">Неделя в&nbsp;горах: прыжки над&nbsp;Сулакским каньоном, треккинг и&nbsp;местная кухня.</p>
+          <div class="card__foot"><ul class="card__dates" aria-label="Даты"><li>7–14 августа</li></ul><p class="card__group">до&nbsp;10 гостей</p></div>
           <a class="btn btn--line" href="#">Подробнее</a>
         </div>
       </li>
       <li class="card" style="--i:2">
-        <div class="card__ph card__ph--gallery"><img class="card__img" src="assets/img/karelia-sup.jpg" alt="Участники на сапах на озере в Карелии" loading="lazy"><img class="card__img" src="assets/img/boat.jpg" alt="Заброска на лодке по Ладоге" loading="lazy"><img class="card__img" src="assets/img/karelia-rock.jpg" alt="Скала у воды" loading="lazy"><img class="card__img" src="assets/img/chair.jpg" alt="Отдых в шезлонге у озера" loading="lazy"></div>
+        <div class="card__ph card__ph--gallery"><p class="card__price">от&nbsp;49 900 ₽</p><img class="card__img" src="assets/img/karelia-sup.jpg" alt="Участники на сапах на озере в Карелии" loading="lazy"><img class="card__img" src="assets/img/boat.jpg" alt="Заброска на лодке по Ладоге" loading="lazy"><img class="card__img" src="assets/img/karelia-rock.jpg" alt="Скала у воды" loading="lazy"><img class="card__img" src="assets/img/chair.jpg" alt="Отдых в шезлонге у озера" loading="lazy"></div>
         <div class="card__body">
           <h3 class="card__title">Карелия: второй формат</h3>
-          <p class="card__text">Пять дней на&nbsp;озере: два дня прыжков, сапы, домики у&nbsp;воды и&nbsp;баня. Спокойнее кэмпа, больше времени на&nbsp;отдых.</p>
-          <ul class="card__dates" aria-label="Даты"><li>22–26 июля</li><li>19–23 августа</li></ul>
-          <div class="card__foot">
-            <p class="card__price">от&nbsp;49 900 ₽</p>
-            <p class="card__group">Группа до&nbsp;10 человек</p>
-          </div>
+          <p class="card__text">Пять дней на&nbsp;озере: прыжки, сапы, домики у&nbsp;воды и&nbsp;баня.</p>
+          <div class="card__foot"><ul class="card__dates" aria-label="Даты"><li>22–26 июля</li><li>19–23 августа</li><li class="card__more">ещё 1</li></ul><p class="card__group">до&nbsp;10 гостей</p></div>
           <a class="btn btn--line" href="#">Подробнее</a>
         </div>
       </li>
       <li class="card" style="--i:3">
-        <div class="card__ph"><div class="card__img card__img--soon" aria-hidden="true"><span>Марокко</span><small>Фото с&nbsp;разведки&nbsp;— скоро</small></div></div>
+        <div class="card__ph"><p class="card__price">от&nbsp;129 000 ₽</p><div class="card__img card__img--soon" aria-hidden="true"><span>Марокко</span><small>Фото с&nbsp;разведки&nbsp;— скоро</small></div></div>
         <div class="card__body">
           <h3 class="card__title">Марокко</h3>
-          <p class="card__text">Ущелье Тодра, ночь в&nbsp;лагере посреди пустыни и&nbsp;колоритные города. Перелёт оплачивается отдельно.</p>
-          <ul class="card__dates card__dates--wait" aria-label="Даты"><li>Октябрь&nbsp;— лист ожидания</li></ul>
-          <div class="card__foot">
-            <p class="card__price">от&nbsp;129 000 ₽</p>
-            <p class="card__group">Группа до&nbsp;10 человек</p>
-          </div>
+          <p class="card__text">Ущелье Тодра, ночь в&nbsp;пустыне и&nbsp;колоритные города. Перелёт отдельно.</p>
+          <div class="card__foot"><ul class="card__dates card__dates--wait" aria-label="Даты"><li>Октябрь&nbsp;— лист ожидания</li></ul><p class="card__group">до&nbsp;10 гостей</p></div>
           <a class="btn btn--line" href="#">В&nbsp;лист ожидания</a>
         </div>
       </li>
       <li class="card" style="--i:4">
-        <div class="card__ph"><div class="card__img card__img--soon" aria-hidden="true"><span>Япония</span><small>Фото с&nbsp;разведки&nbsp;— скоро</small></div></div>
+        <div class="card__ph"><p class="card__price">от&nbsp;189 000 ₽</p><div class="card__img card__img--soon" aria-hidden="true"><span>Япония</span><small>Фото с&nbsp;разведки&nbsp;— скоро</small></div></div>
         <div class="card__body">
           <h3 class="card__title">Япония</h3>
-          <p class="card__text">Прыжки с&nbsp;горных мостов, рёканы и&nbsp;горячие источники. Перелёт оплачивается отдельно.</p>
-          <ul class="card__dates card__dates--wait" aria-label="Даты"><li>Ноябрь&nbsp;— лист ожидания</li></ul>
-          <div class="card__foot">
-            <p class="card__price">от&nbsp;189 000 ₽</p>
-            <p class="card__group">Группа до&nbsp;10 человек</p>
-          </div>
+          <p class="card__text">Прыжки с&nbsp;горных мостов, рёканы и&nbsp;горячие источники. Перелёт отдельно.</p>
+          <div class="card__foot"><ul class="card__dates card__dates--wait" aria-label="Даты"><li>Ноябрь&nbsp;— лист ожидания</li></ul><p class="card__group">до&nbsp;10 гостей</p></div>
           <a class="btn btn--line" href="#">В&nbsp;лист ожидания</a>
         </div>
       </li>
     </ul>
     <div class="wrap tours__foot">
-      <a class="btn btn--red tours__all" href="index.html#tours">Всё расписание<span aria-hidden="true">→</span></a>
+      <a class="btn btn--red tours__all" href="index.html#tours">Все приключения</a>
     </div>
   </section>
 
@@ -424,7 +417,7 @@
   <p class="modal__note">Список составила врач Наталья Терских. Если сомневаетесь&nbsp;— <a href="index.html#form" data-close>напишите нам</a> до&nbsp;прыжка.</p>
 </dialog>
 
-<script src="js/main.js?v=20261216b" defer></script>
+<script src="js/main.js?v=20261219a" defer></script>
 <!-- Панель примерки шрифтов: видна только когда открыт сайт с ?font=… -->
 <script>
 (function () {

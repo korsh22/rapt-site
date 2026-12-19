@@ -406,7 +406,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const count = document.querySelector('.reviews__count b');
   let order = cards.map((_, i) => i), busy = false, timer = 0;
   const render = () => {
-    order.forEach((ci, k) => { const c = cards[ci]; c.style.setProperty('--k', Math.min(k, 3)); c.classList.toggle('is-top', k === 0); c.setAttribute('aria-hidden', k === 0 ? 'false' : 'true'); });
+    order.forEach((ci, k) => { const c = cards[ci]; c.style.setProperty('--k', Math.min(k, 3)); c.classList.toggle('is-top', k === 0); c.setAttribute('aria-hidden', k === 0 ? 'false' : 'true'); c.inert = k !== 0; });
     if (count) count.textContent = String(order[0] + 1).padStart(2, '0');
   };
   const next = () => {
@@ -424,7 +424,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   let x0 = null, dx = 0, drag = null;
   deck.style.touchAction = 'pan-y';
   deck.addEventListener('pointerdown', (e) => {
-    if (busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (busy || e.target.closest('.dcard__more') || (e.pointerType === 'mouse' && e.button !== 0)) return;
     drag = cards[order[0]]; x0 = e.clientX; dx = 0;
     drag.style.transition = 'none';
     deck.setPointerCapture(e.pointerId);
@@ -457,6 +457,31 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   }, { passive: false });
   deck.addEventListener('mouseenter', () => clearInterval(timer));
   deck.addEventListener('mouseleave', restart);
+
+  // «Читать полностью»: кнопка появляется только там, где текст не поместился; весь отзыв открывается в окне
+  const dlg = document.createElement('dialog');
+  dlg.className = 'modal';
+  dlg.setAttribute('aria-label', 'Отзыв полностью');
+  dlg.innerHTML = '<button class="modal__x" type="button" data-close aria-label="Закрыть">×</button><blockquote class="modal__quote"></blockquote><p class="modal__who"></p>';
+  document.body.appendChild(dlg);
+  dlg.addEventListener('close', restart);
+  const quotes = cards.map((c) => {
+    const q = c.querySelector('blockquote');
+    const box = document.createElement('div'); box.className = 'dcard__txt';
+    q.before(box);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'dcard__more'; b.textContent = 'Читать полностью'; b.hidden = true;
+    box.append(q, b);
+    b.addEventListener('click', () => {
+      clearInterval(timer);
+      dlg.querySelector('.modal__quote').textContent = q.textContent;
+      dlg.querySelector('.modal__who').innerHTML = c.querySelector('.dcard__who').innerHTML;
+      dlg.showModal();
+    });
+    return [q, b];
+  });
+  const fit = () => quotes.forEach(([q, b]) => { b.hidden = q.scrollHeight <= q.clientHeight + 2; });
+  fit(); window.addEventListener('resize', fit);
+  if (document.fonts) document.fonts.ready.then(fit);
   render(); restart();
 })();
 
@@ -658,4 +683,12 @@ document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('clic
     const v = li.querySelector('video');
     li.querySelector('.gal__play').addEventListener('click', () => { li.classList.add('is-on'); v.muted = false; v.controls = true; v.play().catch(() => {}); });
   });
+})();
+
+// Видео в карточках истории: играет без звука, пока карточка на экране, потом останавливается
+(function () {
+  const vids = document.querySelectorAll('.hc video');
+  if (!vids.length || reduceMotion || !('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.6 });
+  vids.forEach((v) => io.observe(v));
 })();

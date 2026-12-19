@@ -71,7 +71,6 @@
 .xlink__lead { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.45; font-weight: 500; }
 .xlink__text p:not(.xlink__lead) { color: var(--muted); }
 .xlink__text .btn { margin-top: 10px; }
-.xlink__text .btn span { margin-left: 10px; }
 @media (max-width: 900px) { .xlink__in { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- 6. Формат путешествия: тёмный блок ---------- */
@@ -248,3 +247,47 @@
 @media (max-width: 640px) {
   .xlink__text .btn { white-space: normal; text-align: center; height: auto; min-height: 60px; padding: 14px 24px; width: 100%; justify-content: center; }
 }
+
+/* ===== 19.12 — правки Андрея по «О проекте» ===== */
+/* карточка Андрея на телефоне: фото слева, подпись справа */
+@media (max-width: 860px) {
+  .hello__card { max-width: none; display: grid; grid-template-columns: 42% minmax(0, 1fr); }
+  .hello__card img { height: 100%; aspect-ratio: 4 / 5; }
+  .hello__card figcaption { padding: 16px; align-content: center; }
+  .hello__card b { font-size: 20px; line-height: 1.15; }
+  .hello__tags { margin-top: 8px; display: grid; gap: 6px; }
+  .hello__tags li, .hello__tags li:first-child { padding: 0; background: none; border-radius: 0; font-size: 13px; font-weight: 500; color: #D6D6D6; }
+  .hello__lead { font-size: 21px; }
+}
+/* история: номер справа внизу, место под видео */
+.hc__body { position: relative; flex: 1; padding-bottom: 54px; }
+.hc__n { position: absolute; right: 22px; bottom: 18px; font-size: 18px; line-height: 1; font-weight: 700; color: #E0675F; }
+.hc--now .hc__n { color: #fff; }
+.hc video { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+@media (max-width: 640px) {
+  .hist { margin: 0; border-radius: 0; padding: 44px 0; }
+  .hist .sl-head { align-items: center; margin-bottom: 18px; }
+  .hist .sl-arrows { display: flex; }
+  .hist .arrow { width: 44px; height: 44px; }
+  .hist .sl { gap: 10px; }
+  .hc { width: calc(100vw - var(--gut) - 34px); }
+  .hc img, .hc video { aspect-ratio: auto; height: clamp(150px, 24svh, 200px); }
+  .hc__body { padding: 16px 18px 40px; gap: 8px; }
+  .hc__body p:not(.hc__y) { line-height: 1.45; }
+  .hc__n { bottom: 14px; right: 18px; }
+}
+.hist .arrow:disabled { color: #fff; }
+/* принципы */
+.way__title { max-width: 24ch; }
+/* люди: тёмный блок на всю ширину, портреты крупнее */
+.people { background: var(--ink); color: #fff; margin: 0 var(--edge); border-radius: var(--r-block); }
+.people .wrap { max-width: 1760px; }
+.people__head { display: block; }
+.people__head p { margin-top: 14px; color: #C9C9C9; max-width: 62ch; }
+.people__grid { gap: 16px; }
+.people__grid li { align-content: start; }
+.people__grid b { font-size: 18px; }
+.people__grid span { font-size: 15px; color: #B5B5B5; }
+.people__more { max-width: 30ch; margin: clamp(32px, 4vw, 56px) auto 0; text-align: center; font-family: "Marck Script", "Brush Script MT", cursive; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.2; text-wrap: balance; }
+/* ленты внутри скруглённых блоков: первая карточка ровно под заголовком */
+.hist .sl, .page-about .tours--dark .track { padding-left: max(var(--gut), calc((100vw - var(--wrap)) / 2 - var(--edge))); scroll-padding-left: max(var(--gut), calc((100vw - var(--wrap)) / 2 - var(--edge))); }

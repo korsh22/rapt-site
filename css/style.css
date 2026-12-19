@@ -1203,7 +1203,6 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 .spb__state[hidden] { display: none !important; }
 .spb__more { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.2); font-size: 14.5px; line-height: 1.4; color: #DADADA; }
 .spb__btn { margin-top: 14px; width: 100%; justify-content: center; }
-.spb__btn span { margin-left: 10px; }
 @media (max-width: 900px) {
   .spb__places li { flex: 1 1 0; width: auto; min-width: 0; }
   .spb__places b { font-size: 15px; }
@@ -1263,7 +1262,6 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 .story__lead { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.35; font-weight: 600; }
 .story__text p:not(.story__lead) { color: #C9C9C9; max-width: 52ch; }
 .story__text .btn { margin-top: 12px; }
-.story__text .btn span { margin-left: 10px; }
 @media (max-width: 900px) {
   .story__in { grid-template-columns: minmax(0, 1fr); min-height: 0; }
   .story__ph { aspect-ratio: 4 / 3; }
@@ -1335,3 +1333,117 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 .tours--white-cards .card:is(:hover, :focus-within) .card__title { color: var(--ink) !important; }
 .tours--white-cards .card:is(:hover, :focus-within) .btn--line:not(:hover) { color: var(--ink) !important; border-color: var(--ink) !important; }
 .deck { cursor: grab; } .deck:active { cursor: grabbing; } @media (hover:hover) and (pointer:fine) { .deck, .deck * { cursor: grab !important; } .deck:active, .deck:active * { cursor: grabbing !important; } }
+
+/* ===== 19.12 — вторые правки Андрея ===== */
+.kicker { font-size: 15px; font-weight: 600; color: #FF9C96; }
+.kicker--red { color: var(--red); margin-bottom: 14px; }
+.hero__sub { max-width: 46ch; }
+
+/* шапка: раздел, в котором находишься */
+.nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; text-underline-offset: 8px; }
+
+/* карточки путешествий: цена плашкой на фото, ниже даты и размер группы */
+.tours--white-cards .card__ph { position: relative; aspect-ratio: 8 / 9; }
+.tours--white-cards .card__price { position: absolute; z-index: 2; top: 22px; right: 16px; padding: 8px 14px; border-radius: 999px; background: #fff; color: var(--ink); font-size: 16px; line-height: 1.2; box-shadow: 0 6px 18px -8px rgba(0,0,0,.45); }
+.tours--white-cards .card__foot { border-top: 0; padding-top: 2px; gap: 8px; align-items: center; }
+.tours--white-cards .card__dates { margin: 0; flex: 1 1 100%; }
+.tours--white-cards .card__dates li { font-size: 13.5px; padding: 6px 10px; }
+.tours--white-cards .card__dates .card__more { display: none; }
+.tours--light .card__dates:not(.card__dates--wait) li { background: #fff; }
+@media (max-width: 640px) {
+  /* карточка и кнопка под ней помещаются в один экран телефона */
+  .tours--white-cards { padding: 44px 0 48px; }
+  .tours--white-cards .tours__head { margin-bottom: 14px; }
+  .tours--white-cards .tours__arrows { display: none; }
+  .tours--white-cards .track { gap: 12px; padding-top: 6px; padding-bottom: 16px; }
+  .tours--white-cards .card { flex-basis: min(290px, 78vw); }
+  .tours--white-cards .card__ph { aspect-ratio: auto; height: clamp(300px, 46svh, 350px); }
+  .tours--white-cards .card__body { gap: 10px; padding: 16px 16px 18px; }
+  .tours--white-cards .card__text { font-size: 15px; line-height: 1.38; }
+  .tours--white-cards .card__foot { flex-wrap: nowrap; justify-content: space-between; }
+  .tours--white-cards .card__dates { flex: 0 1 auto; flex-wrap: nowrap; gap: 0; }
+  .tours--white-cards .card__dates li { font-size: 13px; }
+  .tours--white-cards .card__dates li:nth-child(n+2):not(.card__more) { display: none; }
+  .tours--white-cards .card__dates .card__more { display: block; padding-left: 0; margin-left: -2px; border-radius: 0 999px 999px 0; }
+  .tours--white-cards .card__dates li:first-child:not(:last-child) { border-radius: 999px 0 0 999px; padding-right: 6px; }
+  .tours--white-cards .card__dates .card__more::before { content: "· "; }
+  .tours--white-cards .card__group { font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--ink); }
+  .tours--white-cards .tours__foot { margin-top: 0; }
+  .tours--white-cards .tours__foot .btn { width: 100%; justify-content: center; }
+}
+
+/* Петербург: серый градиент вместо фото, фото мест крупнее, плашка компактнее */
+.spb__card { min-height: 0; background: radial-gradient(90% 120% at 78% 0%, #777C82 0%, rgba(119,124,130,0) 62%), linear-gradient(120deg, #26282A 0%, #3A3E42 55%, #2B2F34 100%); }
+.spb__card::after { display: none; }
+.spb__in { align-items: flex-end; }
+.spb__text { flex: 0 1 680px; max-width: 680px; justify-items: stretch; }
+.spb__lead { max-width: none; font-size: 18px; line-height: 1.5; color: #F0F0F0; text-wrap: pretty; }
+.spb__places { gap: 14px; }
+.spb__places li { flex: 1 1 0; width: auto; min-width: 0; padding: 16px; }
+.spb__places b { font-size: 20px; }
+.spb__places span { font-size: 15px; }
+.spb__next { width: min(330px, 100%); padding: 22px; }
+.spb__meta { line-height: 1.5; }
+.spb__btn { margin-top: 18px; min-height: 48px; }
+@media (max-width: 900px) {
+  .spb__text { flex: none; max-width: none; }
+  .spb__in { gap: 14px; }
+  .spb__places { gap: 8px; margin-top: 22px; }
+  .spb__places li { padding: 10px; border-radius: var(--r-sm); }
+  .spb__places b { font-size: 15.5px; }
+  .spb__places span { font-size: 13px; }
+  .spb__next { width: 100%; padding: 18px; }
+}
+@media (max-width: 640px) { .spb__lead { font-size: 16px; } .spb__in { padding-top: 32px; padding-bottom: 20px; } .spb__btn { margin-top: 14px; } }
+
+/* О проекте + цифры: один графитовый блок */
+.story__in { min-height: 540px; }
+.story__text { gap: 16px; }
+.story__nums { padding: clamp(24px, 3vw, 40px) clamp(16px, 4vw, 56px) clamp(24px, 4vw, 56px); }
+.story__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 16px; }
+.story__grid .trust__n { min-height: 190px; }
+@media (max-width: 1100px) { .story__grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px) {
+  .story__in { min-height: 0; }
+  .story__text { padding: 28px 20px 12px; }
+  .story__text .btn { width: 100%; justify-content: center; }
+  .story__grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .story__grid .trust__n { min-height: 150px; padding: 22px; }
+}
+
+/* отзывы: длинный текст обрезается, целиком — в окне */
+.dcard__txt { display: grid; gap: 10px; justify-items: start; min-height: 0; }
+.deck--ph blockquote { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 9; overflow: hidden; }
+.dcard__more { padding: 6px 0; border: 0; background: none; color: inherit; font: 600 15px/1.3 'Onest', Arial, sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer !important; }
+.dcard__more[hidden] { display: none; }
+.dcard__more:hover { opacity: .7; }
+.modal__quote { margin: 0 44px 18px 0; font-size: 18px; line-height: 1.55; }
+.modal__who { font-weight: 600; }
+.modal__who span { display: block; font-weight: 400; font-size: 14.5px; color: var(--muted); }
+
+/* сертификат на телефоне: билет без вложенного 3D — в Safari слои расходились, часть карточки пропадала */
+@media (max-width: 1024px) {
+  .ticket { transform-style: flat; transform: rotate(-4deg); }
+  .ticket__body { transform: none; }
+  .ticket--back { transform: translate(12px, 12px) rotate(4deg); }
+}
+@media (max-width: 640px) {
+  .gift__opts { display: none; }
+  .gift__in { padding-top: 36px; padding-bottom: 16px; gap: 20px; }
+  .gift__lead { margin-top: 14px; font-size: 16px; line-height: 1.45; }
+  .gift__row { margin-top: 18px; }
+  .ticket-stage { height: 236px; }
+  .ticket { height: 196px; width: 90%; }
+  .ticket__body { padding: 16px; }
+  .marquee { padding-bottom: 20px; }
+}
+.tours__all span { margin-left: 0; }
+.story__text p.kicker { color: #FF9C96; }
+@media (max-width: 640px) {
+  .tours--white-cards .card__title { font-size: 19px; letter-spacing: -0.03em; white-space: nowrap; }
+  .ticket__kind { font-size: 10px; letter-spacing: .02em; margin-top: 8px; white-space: nowrap; }
+  .ticket__big { font-size: 44px; margin-top: 4px; }
+  .ticket__rows p:first-child { display: none; }
+  .ticket__code { width: 46px; height: 46px; right: 14px; bottom: 14px; }
+}
+.tours--dark .arrow:disabled { color: #fff; }
