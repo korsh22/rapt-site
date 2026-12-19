@@ -288,6 +288,6 @@
 .people__grid li { align-content: start; }
 .people__grid b { font-size: 18px; }
 .people__grid span { font-size: 15px; color: #B5B5B5; }
-.people__more { max-width: 30ch; margin: clamp(32px, 4vw, 56px) auto 0; text-align: center; font-family: "Marck Script", "Brush Script MT", cursive; font-size: clamp(26px, 2.6vw, 40px); line-height: 1.2; text-wrap: balance; }
+.people__more { max-width: 46ch; margin: clamp(32px, 4vw, 56px) auto 0; text-align: center; font-size: clamp(20px, 1.9vw, 30px); line-height: 1.35; font-weight: 600; letter-spacing: -0.02em; text-wrap: balance; }
 /* ленты внутри скруглённых блоков: первая карточка ровно под заголовком */
 .hist .sl, .page-about .tours--dark .track { padding-left: max(var(--gut), calc((100vw - var(--wrap)) / 2 - var(--edge))); scroll-padding-left: max(var(--gut), calc((100vw - var(--wrap)) / 2 - var(--edge))); }
