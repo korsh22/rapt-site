@@ -692,3 +692,40 @@ document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('clic
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.6 });
   vids.forEach((v) => io.observe(v));
 })();
+
+// Главная: шапка при прокрутке и подчёркивание раздела, который сейчас на экране
+(function () {
+  const header = document.querySelector('.header');
+  const hero = document.getElementById('hero');
+  if (!header || !hero) return;
+  const pairs = [...header.querySelectorAll('.nav a[href^="#"]')]
+    .map((a) => [a, document.getElementById(a.getAttribute('href').slice(1))]).filter((p) => p[1]);
+  if (!pairs.length) return;
+  document.documentElement.classList.add('has-spy');
+  const desktop = window.matchMedia('(min-width: 1025px)');
+  let last = window.scrollY, queued = false;
+  const update = () => {
+    queued = false;
+    const y = window.scrollY;
+    const line = window.innerHeight * 0.4;
+    pairs.forEach(([a, s]) => {
+      const r = s.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+    if (header.classList.contains('is-open')) { last = y; return; }
+    const stuck = y > hero.offsetHeight - 120;
+    if (stuck !== header.classList.contains('is-stuck')) {
+      header.classList.remove('is-ready');
+      header.classList.toggle('is-stuck', stuck);
+      header.classList.remove('is-shown');
+      if (stuck) { void header.offsetHeight; header.classList.add('is-ready'); }
+    }
+    if (stuck && desktop.matches) header.classList.add('is-shown');
+    else if (stuck && Math.abs(y - last) > 6) header.classList.toggle('is-shown', y < last);
+    if (Math.abs(y - last) > 6) last = y;
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+})();
