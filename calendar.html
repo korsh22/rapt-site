@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261224d">
-<link rel="stylesheet" href="css/tour.css?v=20261224d">
-<link rel="stylesheet" href="css/pages.css?v=20261224d">
+<link rel="stylesheet" href="css/style.css?v=20261224e">
+<link rel="stylesheet" href="css/tour.css?v=20261224e">
+<link rel="stylesheet" href="css/pages.css?v=20261224e">
+<link rel="stylesheet" href="css/motion.css?v=20261224e">
 <link rel="icon" href="assets/logo/rapt-logo-dark.svg">
 <!-- Яндекс Метрика: тот же счётчик, что на главной -->
 <!-- Примерка шрифтов заголовков: ?font=unb | osw | pf | dela (onest — как сейчас). Выбор запоминается до закрытия вкладки -->
@@ -129,12 +130,21 @@
   <!-- 6. Не знаете, что выбрать? -->
   <section class="plaque-sec" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
-      <div class="plaque">
-        <h2 class="plaque__title" id="contact-title">Не&nbsp;знаете, что&nbsp;выбрать?</h2>
-        <p class="plaque__text">Расскажите, куда хочется отправиться и&nbsp;сколько у&nbsp;вас времени. Поможем подобрать приключение по&nbsp;душе.</p>
-        <div class="plaque__btns">
-          <button class="btn btn--red btn--lg" type="button" data-form="ask">Задать вопрос</button>
-          <a class="btn btn--white btn--lg" href="https://t.me/raptteam_manager" target="_blank" rel="noopener" data-goal="contact_click">Написать в&nbsp;Telegram</a>
+      <div class="ask">
+        <div class="ask__main">
+          <h2 class="ask__title" id="contact-title">Не&nbsp;знаете, что&nbsp;выбрать?</h2>
+          <p class="ask__text">Расскажите, куда хочется отправиться и&nbsp;сколько у&nbsp;вас времени. Поможем подобрать приключение по&nbsp;душе.</p>
+          <!-- вопрос из поля переносится в форму с контактами. data-hints — примеры, которые печатаются в пустом поле -->
+          <form class="ask__form" data-ask novalidate>
+            <label class="sr" for="ask-q">Ваш вопрос</label>
+            <input id="ask-q" name="q" type="text" maxlength="500" autocomplete="off" placeholder="Ваш вопрос" data-hints="Хочу в горы на неделю|Есть только три дня|Хочу прыгнуть в первый раз">
+            <button class="btn btn--dark btn--lg" type="submit">Задать вопрос</button>
+          </form>
+          <a class="ask__tg" href="https://t.me/raptteam_manager" target="_blank" rel="noopener" data-goal="contact_click">Написать в&nbsp;Telegram</a>
+        </div>
+        <div class="ask__scene" aria-hidden="true">
+          <div class="ask__ph"><img src="assets/img/karelia-jump-v.jpg" alt="" loading="lazy"></div>
+          <div class="ask__chat" data-advice="caucasus:Хочу в горы на неделю|camp:У меня только три дня"><!-- ответы собирает js/pages.js из расписания --> </div>
         </div>
       </div>
     </div>
@@ -202,9 +212,10 @@
   <p class="modal__note">Список составила врач Наталья Терских. Если сомневаетесь&nbsp;— <a href="#contact" data-close>напишите нам</a> до&nbsp;прыжка.</p>
 </dialog>
 
-<script src="js/data.js?v=20261224d" defer></script>
-<script src="js/pages.js?v=20261224d" defer></script>
-<script src="js/main.js?v=20261224d" defer></script>
+<script src="js/data.js?v=20261224e" defer></script>
+<script src="js/pages.js?v=20261224e" defer></script>
+<script src="js/main.js?v=20261224e" defer></script>
+<script src="js/motion.js?v=20261224e" defer></script>
 <!-- Панель примерки шрифтов: видна только когда открыт сайт с ?font=… -->
 <script>
 (function () {

@@ -351,16 +351,27 @@
     if (asked && location.hash === '#book' && !history.state) window.addEventListener('load', () => $('#book').scrollIntoView({ behavior: 'auto' }), { once: true });
   })();
 
+  /* ---------- «Не знаете, что выбрать?»: примеры ответов из расписания, прошедшие даты не попадут ---------- */
+  $$('[data-advice]').forEach((box) => {
+    let t = 0.3;
+    box.innerHTML = box.dataset.advice.split('|').map((x) => {
+      const i = x.indexOf(':'), trip = byId(x.slice(0, i)), d = trip && live(trip).find((k) => k[2] !== 'full');
+      if (!d) return '';
+      const out = `<p class="ask__b" style="--t:${t.toFixed(1)}">${nb(x.slice(i + 1))}</p><p class="ask__b ask__b--re" style="--t:${(t + 0.7).toFixed(1)}"><img src="assets/img/team/anton.jpg" alt=""><span><b>${nb(trip.name)}</b><br>${range(d)}</span><span class="ask__dots"><i></i><i></i><i></i></span></p>`;
+      t += 2.3; return out;
+    }).join('');
+  });
+
   /* ---------- всплывающие формы: «Оставить заявку» и «Задать вопрос» ----------
      Открываются любой кнопкой с data-form="apply" / data-form="ask"; data-topic — о чём речь.
      Пока без отправки: сюда подключается Telegram-бот, почта или CRM */
   (function () {
-    if (!$('[data-form]')) return;
+    if (!$('[data-form], [data-ask]')) return;
     const dlg = document.createElement('dialog');
     dlg.className = 'modal fmodal'; dlg.setAttribute('aria-labelledby', 'fm-title');
     document.body.appendChild(dlg);
     const agree = 'Даю согласие на\u00A0обработку персональных данных в\u00A0соответствии с\u00A0<a href="consent.html" target="_blank">Согласием на\u00A0обработку персональных данных</a> и\u00A0подтверждаю, что\u00A0ознакомлен(а) с\u00A0<a href="privacy.html" target="_blank">Политикой в\u00A0отношении обработки персональных данных</a>.';
-    function open(kind, topic) {
+    function open(kind, topic, text) {
       const ask = kind === 'ask', c = topic ? null : choice;
       const lines = topic ? [topic] : c ? (ask ? (c.picked.length ? [c.trip, ...c.picked] : []) : [c.trip, ...c.all]) : [];
       const title = ask ? 'Задать вопрос' : c && c.jump ? 'Заявка на\u00A0прыжок' : 'Оставить заявку';
@@ -389,8 +400,11 @@
         f.outerHTML = `<div class="form__done" tabindex="-1"><svg class="form__ok" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24" pathLength="1"/><path d="M15 27l7 7 15-16" pathLength="1"/></svg><h2 class="modal__title" id="fm-title">${ask ? 'Вопрос отправлен' : 'Заявка отправлена'}</h2><p>Скоро свяжемся с\u00A0вами. А\u00A0пока можно написать нам в\u00A0<a href="https://t.me/raptteam_manager" target="_blank" rel="noopener">Telegram</a>.</p></div>`;
         $('.form__done', dlg).focus();
       });
+      if (text && f.elements.question) f.elements.question.value = text;
       dlg.showModal(); f.elements.name.focus({ preventScroll: true });
     }
+    // блок «Остались вопросы?»: написанное в поле переносится в форму
+    $$('[data-ask]').forEach((a) => a.addEventListener('submit', (e) => { e.preventDefault(); open('ask', '', a.elements.q.value.trim()); }));
     document.addEventListener('click', (e) => { const b = e.target.closest('[data-form]'); if (b) { e.preventDefault(); open(b.dataset.form, b.dataset.topic); } });
   })();
 

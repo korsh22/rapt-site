@@ -8,9 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261224d">
-<link rel="stylesheet" href="css/tour.css?v=20261224d">
-<link rel="stylesheet" href="css/pages.css?v=20261224d">
+<link rel="stylesheet" href="css/style.css?v=20261224e">
+<link rel="stylesheet" href="css/tour.css?v=20261224e">
+<link rel="stylesheet" href="css/pages.css?v=20261224e">
+<link rel="stylesheet" href="css/motion.css?v=20261224e">
 <link rel="icon" href="assets/logo/rapt-logo-dark.svg">
 <!-- Яндекс Метрика: тот же счётчик, что на главной -->
 <!-- Примерка шрифтов заголовков: ?font=unb | osw | pf | dela (onest — как сейчас). Выбор запоминается до закрытия вкладки -->
@@ -368,7 +369,8 @@
   <!-- 11. Заявка: компактная плашка. Кнопки открывают те же формы, что и в конструкторе, выбор гостя сохраняется -->
   <section class="plaque-sec" id="form" aria-labelledby="form-title">
     <div class="wrap">
-      <div class="plaque plaque--row">
+      <div class="plaque plaque--row plaque--photo">
+        <div class="plaque__pic" aria-hidden="true"><img class="plaque__bg" src="assets/img/group.jpg" alt="" loading="lazy"></div>
         <h2 class="plaque__title" id="form-title">Поехали с&nbsp;нами в&nbsp;Карелию?</h2>
         <div class="plaque__btns">
           <button class="btn btn--red btn--lg" type="button" data-form="apply">Оставить заявку</button>
@@ -461,9 +463,10 @@
   <p class="modal__note">Список составила врач Наталья Терских. Если сомневаетесь&nbsp;— <a href="#form" data-close>напишите нам</a> до&nbsp;прыжка.</p>
 </dialog>
 
-<script src="js/data.js?v=20261224d" defer></script>
-<script src="js/pages.js?v=20261224d" defer></script>
-<script src="js/main.js?v=20261224d" defer></script>
+<script src="js/data.js?v=20261224e" defer></script>
+<script src="js/pages.js?v=20261224e" defer></script>
+<script src="js/main.js?v=20261224e" defer></script>
+<script src="js/motion.js?v=20261224e" defer></script>
 <!-- Панель примерки шрифтов: видна только когда открыт сайт с ?font=… -->
 <script>
 (function () {
