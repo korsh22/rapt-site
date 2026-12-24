@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прыжки в&nbsp;Петербурге&nbsp;— RAPT</title>
+<meta name="description" content="Роупджампинг под Петербургом: три площадки от 27 до 60 метров. Ближайшие даты, цены и как добраться.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Onest:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css?v=20261224b">
+<link rel="stylesheet" href="css/tour.css?v=20261224b">
+<link rel="stylesheet" href="css/pages.css?v=20261224b">
+<link rel="icon" href="assets/logo/rapt-logo-dark.svg">
+<!-- Яндекс Метрика: тот же счётчик, что на главной -->
+<!-- Примерка шрифтов заголовков: ?font=unb | osw | pf | dela (onest — как сейчас). Выбор запоминается до закрытия вкладки -->
+<script>
+(function () {
+  var F = {unb:'Unbounded:wght@500;600;700',osw:'Oswald:wght@500;600;700',pf:'Playfair+Display:ital,wght@0,600;0,700;1,600',dela:'Dela+Gothic+One'}, q = new URLSearchParams(location.search).get('font'), k;
+  try { if (q !== null) sessionStorage.setItem('rapt-font', q); k = sessionStorage.getItem('rapt-font'); } catch (e) { k = q; }
+  if (!k || !F[k]) return;
+  document.documentElement.classList.add('f-' + k, 'f-try');
+  var l = document.createElement('link'); l.rel = 'stylesheet';
+  l.href = 'https://fonts.googleapis.com/css2?family=' + F[k] + '&display=swap';
+  document.head.appendChild(l);
+})();
+</script>
+</head>
+<body class="page-jumps">
+<!-- Заставка при первом входе: верёвка с логотипом «прыгает» вниз, счётчик высоты 0 → 35 м, потом экран уезжает вверх.
+     Показывается один раз за визит (sessionStorage), не показывается при переходе между страницами и при «меньше движения» -->
+<script>
+(function () {
+  var d = document, h = d.documentElement;
+  try {
+    if (sessionStorage.getItem('rapt-intro') || sessionStorage.getItem('rapt-nav') === '1' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    sessionStorage.setItem('rapt-intro', '1');
+  } catch (e) { return; }
+  h.classList.add('intro-on');
+  d.body.insertAdjacentHTML('afterbegin',
+    '<div class="intro" aria-hidden="true">' +
+      '<img class="intro__logo" src="assets/logo/rapt-logo-light.svg" alt="">' +
+      '<div class="intro__rope"><i class="intro__line"></i><img class="intro__mark" src="assets/logo/rapt-mark.svg" alt=""></div>' +
+      '<p class="intro__msg"><span>Готовим снаряжение</span><span>Проверяем дважды</span><span>Прыгаем!</span></p>' +
+      '<p class="intro__alt"><b>0</b><small>м</small></p>' +
+      '<i class="intro__bar"></i>' +
+    '</div><div class="intro-red" aria-hidden="true"></div>');
+  var el = d.querySelector('.intro'), num = el.querySelector('.intro__alt b'), t0 = performance.now(), done = false, loaded = false;
+  // высота: свободное падение 0.35–1.35 с, потом чуть «отыгрывает» верёвка
+  (function tick(t) {
+    var k = Math.min(1, Math.max(0, (t - t0 - 350) / 1000));
+    num.textContent = Math.round(35 * k * k);
+    if (k < 1 && !done) requestAnimationFrame(tick);
+  })(t0);
+  setTimeout(function () { num.textContent = '35'; }, 1500);
+  var finish = function () {
+    if (done) return; done = true;
+    num.textContent = '35';
+    h.classList.add('intro-out');
+    setTimeout(function () { h.classList.remove('intro-on', 'intro-out'); el.remove(); var r = d.querySelector('.intro-red'); if (r) r.remove(); }, 1300);
+  };
+  var tryFinish = function () { if (loaded && performance.now() - t0 > 2300) finish(); };
+  window.addEventListener('load', function () { loaded = true; tryFinish(); setTimeout(tryFinish, Math.max(0, 2300 - (performance.now() - t0))); });
+  setTimeout(finish, 5000);        // если что-то грузится слишком долго — не держим человека
+  el.addEventListener('click', finish);
+})();
+</script>
+
+
+<a class="skip" href="#main">Перейти к&nbsp;содержанию</a>
+
+<header class="header" id="top">
+  <div class="header__in">
+    <a class="header__logo" href="index.html" aria-label="RAPT — на главную">
+      <img src="assets/logo/rapt-logo-light.svg" alt="RAPT" width="171" height="30">
+    </a>
+    <nav class="nav" id="nav" aria-label="Основное меню">
+      <a href="calendar.html">Календарь приключений</a>
+      <a href="jumps.html" aria-current="page">Прыжки в&nbsp;Петербурге</a>
+      <a href="index.html#certificates">Сертификаты</a>
+      <a href="about.html">О&nbsp;проекте</a>
+      <a href="#contact">Связаться</a>
+    </nav>
+    <a class="btn btn--ghost header__tg" href="https://t.me/raptteam_manager" target="_blank" rel="noopener" data-goal="contact_click">Написать в&nbsp;Telegram</a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav" aria-label="Открыть меню"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. Первый экран. ВИДЕО ВРЕМЕННОЕ (ролик с главной) — Андрей готовит нарезку с городскими прыжками -->
+  <section class="slider hero j-hero" id="hero" aria-labelledby="j-title">
+    <video class="slider__video" autoplay muted loop playsinline poster="assets/video/home-poster.jpg" aria-hidden="true">
+      <source src="assets/video/home.mp4" type="video/mp4">
+    </video>
+    <div class="slider__shade hero__shade" aria-hidden="true"></div>
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <h1 class="hero__title hero__title--words" id="j-title"><span>Прыжки</span> <span>в&nbsp;Петербурге</span></h1>
+        <p class="hero__sub">Три площадки для&nbsp;роупджампинга под&nbsp;Петербургом. От&nbsp;27 до&nbsp;60 метров высоты и&nbsp;всего один шаг, чтобы почувствовать себя по-настоящему живым.</p>
+      </div>
+      <div class="hero__btns">
+        <a class="btn btn--red btn--lg" href="#places">Ближайшие прыжки</a>
+        <a class="btn btn--white btn--lg" href="#how">Как&nbsp;всё проходит</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Ближайшие прыжки: площадки, даты, цены и проезд — в js/data.js (jumps).
+       Прямые ссылки: jumps.html#mayak, #vyshka, #morkovka. Нет ни одной даты — заголовок сам станет «Где мы прыгаем» -->
+  <section class="places" id="places" aria-labelledby="places-title">
+    <div class="wrap">
+      <h2 class="h2" id="places-title">Ближайшие <span class="mark">прыжки</span></h2>
+      <p class="places__sub">Выберите площадку и&nbsp;приезжайте в&nbsp;часы прыжков. Живая очередь, без&nbsp;записи и&nbsp;предоплаты.</p>
+      <div class="ptabs" id="places-tabs" role="tablist" aria-label="Площадки"></div>
+      <div class="pl" id="places-panel" role="tabpanel"></div>
+      <p class="places__note">Обычно мы&nbsp;объявляем ближайшие прыжки в&nbsp;начале недели. Перед выездом проверьте дату и&nbsp;время.</p>
+      <p class="places__links"><a href="https://t.me/raptteam" target="_blank" rel="noopener" data-goal="contact_click">Telegram</a><a href="https://vk.ru/rapt_team" target="_blank" rel="noopener" data-goal="contact_click">ВКонтакте</a></p>
+    </div>
+  </section>
+
+  <!-- 3. Как проходят прыжки -->
+  <section class="way" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 class="h2 way__title" id="how-title">Как&nbsp;проходят <span class="mark">прыжки</span></h2>
+      <ol class="way__grid">
+        <li class="way__item"><p class="way__n">01</p><h3>Знакомимся</h3><p>Приезжаете на&nbsp;место, знакомитесь с&nbsp;командой и&nbsp;занимаете очередь. А&nbsp;пока можно посмотреть, как&nbsp;прыгают другие.</p></li>
+        <li class="way__item"><p class="way__n">02</p><h3>Готовимся</h3><p>Подбираем и&nbsp;надеваем снаряжение, проводим инструктаж и&nbsp;отвечаем на&nbsp;все ваши вопросы.</p></li>
+        <li class="way__item way__item--dark"><p class="way__n">03</p><h3>Поднимаемся</h3><p>Поднимаетесь на&nbsp;площадку, где вас встречает инструктор. Ещё раз всё проверяем и&nbsp;готовимся к&nbsp;прыжку.</p></li>
+        <li class="way__item way__item--red"><p class="way__n">04</p><h3>Прыгаем!</h3><p>Несколько секунд свободного падения, подхват верёвок и&nbsp;совершенно детская улыбка, которую ещё долго не&nbsp;получится спрятать.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. Команда и безопасность: тот же блок, что «О проекте» на главной, без цифр -->
+  <section class="story story--solo" aria-labelledby="team-title">
+    <div class="story__in">
+      <figure class="story__ph"><img src="assets/img/jumps/mayak-1.jpg" alt="Инструктор и участница перед прыжком на Маяке" loading="lazy"></figure>
+      <div class="story__text">
+        <p class="kicker">Команда и&nbsp;безопасность</p>
+        <h2 class="h2 story__title" id="team-title">За&nbsp;каждым прыжком стоит команда</h2>
+        <p class="story__lead">Несколько секунд вашего полёта&nbsp;— это&nbsp;часы нашей подготовки. Мы&nbsp;исследуем объекты, разрабатываем схемы прыжков, устанавливаем верёвочные системы и&nbsp;проверяем снаряжение.</p>
+        <p>Мы&nbsp;занимаемся роупджампингом с&nbsp;2007 года и&nbsp;за&nbsp;это&nbsp;время организовали более 35 000 прыжков. Но&nbsp;до&nbsp;сих пор помним, как&nbsp;волнительно стоять на&nbsp;краю в&nbsp;первый раз.</p>
+        <a class="btn btn--white btn--lg" href="about.html">Познакомиться с&nbsp;командой</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Отзывы: пока те же, что на главной. Андрей подготовит отзывы о прыжках -->
+  <section class="reviews" aria-labelledby="reviews-title">
+    <div class="wrap reviews__in">
+      <div class="reviews__lead">
+        <h2 class="h2" id="reviews-title">Что&nbsp;говорят <span class="mark">участники</span></h2>
+        <div class="reviews__nav">
+          <button class="arrow arrow--light" type="button" data-deck="prev" aria-label="Предыдущий отзыв">←</button>
+          <p class="reviews__count" aria-live="polite"><b>01</b> / 03</p>
+          <button class="arrow arrow--light" type="button" data-deck="next" aria-label="Следующий отзыв">→</button>
+        </div>
+      </div>
+      <ul class="deck deck--ph">
+        <li class="dcard dcard--light">
+          <figure class="dcard__ph"><img src="assets/img/hammock.jpg" alt="" loading="lazy"></figure>
+          <div class="dcard__body">
+            <blockquote>«Это&nbsp;были райские дни, без&nbsp;преуменьшения, концентрированный кайф! Спасибо хорошей погоде, которая несмотря на&nbsp;все прогнозы выдала нам сказочные виды и&nbsp;тёплую воду. Спасибо всем крутым ребятам, которые тут собрались,&nbsp;— с&nbsp;вами было очень легко, весело и&nbsp;интересно. А&nbsp;самое большое спасибо команде. Честно, не&nbsp;ожидала, что&nbsp;будет настолько круто. Вы продумали все мелочи, все детали. Вы обустроили для&nbsp;нас небольшой интересный мир, где в&nbsp;каждом уголке находишь что-нибудь новое и&nbsp;интересное. Вы заботились, помогали, поддерживали, вы такие драйвовые, сильные и&nbsp;смелые, просто кайф! Лучший отдых в&nbsp;моей жизни, спасибо»</blockquote>
+            <p class="dcard__who">Виолетта, Санкт-Петербург<span>Карелия, июль и&nbsp;август 2024</span></p>
+          </div>
+        </li>
+        <li class="dcard dcard--red">
+          <figure class="dcard__ph"><img src="assets/img/karelia-camp.jpg" alt="" loading="lazy"></figure>
+          <div class="dcard__body">
+            <blockquote>«Организация на&nbsp;высоте, эмоции через край, очень атмосферно и&nbsp;душевно! Это&nbsp;не&nbsp;просто команда&nbsp;— это&nbsp;одна большая семья, где каждый делает свою работу на&nbsp;высоком уровне»</blockquote>
+            <p class="dcard__who">Анна Николаева, Санкт-Петербург<span>Роуп-фестиваль в&nbsp;Карелии, июнь 2021</span></p>
+          </div>
+        </li>
+        <li class="dcard">
+          <figure class="dcard__ph"><img src="assets/img/karelia-sup.jpg" alt="" loading="lazy"></figure>
+          <div class="dcard__body">
+            <blockquote>«Здесь половина ребят боятся высоты, это&nbsp;нормально! Да и&nbsp;скидывать тебя никто не&nbsp;собирается. Помимо прыжков, там масса развлекух и&nbsp;активностей. Мы&nbsp;радовались, как&nbsp;дети»</blockquote>
+            <p class="dcard__who">Наталья<span>Карелия, июнь 2023</span></p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Вопросы. Ответы временные, Андрей допишет -->
+  <section class="faq-sec faq-sec--dark" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 class="faq-sec__title" id="faq-title">Знаем, что&nbsp;вас <span class="mark">волнует</span></h2>
+      <div class="qa qa--split" data-solo>
+        <div class="qa__col"><h3 class="qa__h">О&nbsp;прыжках</h3>
+          <details class="qa__item"><summary>Что&nbsp;такое роупджампинг?</summary><div class="qa__a"><p>Это&nbsp;прыжок с&nbsp;высоты с&nbsp;верёвкой. Система верёвок мягко подхватывает вас в&nbsp;конце свободного падения, и&nbsp;вы раскачиваетесь, как&nbsp;на&nbsp;огромном маятнике.</p></div></details>
+          <details class="qa__item"><summary>Насколько это&nbsp;безопасно?</summary><div class="qa__a"><p>Мы&nbsp;проводим прыжки с&nbsp;2007 года. Используем сертифицированное снаряжение, проверяем системы тестовыми прыжками перед началом мероприятия, проводим двойной контроль и&nbsp;дублируем прыжковую систему.</p><p>При&nbsp;этом важно помнить: роупджампинг&nbsp;— экстремальная активность, связанная с&nbsp;риском.</p></div></details>
+          <details class="qa__item"><summary>Есть ли&nbsp;ограничения по&nbsp;возрасту, весу и&nbsp;здоровью?</summary><div class="qa__a"><p>К&nbsp;прыжкам допускаются участники от&nbsp;18 лет весом до&nbsp;110 кг. Есть небольшой список медицинских противопоказаний. <button class="qa__link" type="button" data-open="contra">Ознакомиться с&nbsp;противопоказаниями</button></p></div></details>
+          <details class="qa__item"><summary>Что, если я&nbsp;не&nbsp;решусь прыгнуть?</summary><div class="qa__a"><p>Ничего страшного. Никто не&nbsp;будет торопить или&nbsp;подталкивать.</p></div></details>
+        </div>
+        <div class="qa__col"><h3 class="qa__h">Организационные вопросы</h3>
+          <details class="qa__item"><summary>Нужно ли&nbsp;записываться заранее?</summary><div class="qa__a"><p>Нет. Прыжки проходят в&nbsp;порядке живой очереди. Приезжайте в&nbsp;день мероприятия к&nbsp;времени, указанному в&nbsp;анонсе. Предоплата не&nbsp;нужна, оплата происходит на&nbsp;месте.</p></div></details>
+          <details class="qa__item"><summary>Сколько времени займёт прыжок?</summary><div class="qa__a"><p>Сам прыжок длится несколько секунд. Остальное время зависит от&nbsp;очереди в&nbsp;этот день.</p></div></details>
+          <details class="qa__item"><summary>Что&nbsp;делать, если испортится погода?</summary><div class="qa__a"><p>Перед выездом проверьте дату и&nbsp;время на&nbsp;этой странице или&nbsp;в&nbsp;нашем канале: если прыжки перенесём, сообщим там.</p></div></details>
+          <details class="qa__item"><summary>Где получить фотографии и&nbsp;видео?</summary><div class="qa__a"><p>Расскажем на&nbsp;площадке в&nbsp;день прыжков.</p></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Остались вопросы? -->
+  <section class="plaque-sec" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="plaque">
+        <h2 class="plaque__title" id="contact-title">Остались вопросы?</h2>
+        <p class="plaque__text">Поможем выбрать площадку и&nbsp;расскажем, как&nbsp;подготовиться к&nbsp;первому прыжку.</p>
+        <div class="plaque__btns">
+          <button class="btn btn--red btn--lg" type="button" data-form="ask">Задать вопрос</button>
+          <a class="btn btn--white btn--lg" href="https://t.me/raptteam_manager" target="_blank" rel="noopener" data-goal="contact_click">Написать в&nbsp;Telegram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Сертификаты: копия блока с главной -->
+  <section class="gift" id="certificates" data-bg="red" aria-labelledby="cert-title">
+    <div class="gift__card">
+      <div class="gift__in">
+        <div class="gift__text">
+          <h2 class="gift__title" id="cert-title">Дарите не&nbsp;вещи, а <span class="mark">впечатления</span></h2>
+          <p class="gift__lead">Подарочный сертификат RAPT&nbsp;— это&nbsp;возможность прыгнуть с&nbsp;высоты, провести выходные на&nbsp;берегу Ладоги или&nbsp;отправиться в&nbsp;путешествие. А&nbsp;когда именно&nbsp;— получатель решит сам.</p>
+          <div class="gift__row">
+            <a class="btn btn--red btn--lg" href="index.html#form">Заказать сертификат</a>
+          </div>
+          <ul class="gift__opts">
+            <li><i class="gift__oi" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg></i><b>На&nbsp;прыжок</b><span>Возможность исполнить мечту и&nbsp;прыгнуть с&nbsp;выбранной высоты</span></li>
+            <li><i class="gift__oi" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 17V7h3.5a3 3 0 0 1 0 6H8.5M8.5 15.5H14"/></svg></i><b>На&nbsp;сумму</b><span>Чтобы самостоятельно выбрать своё следующее приключение</span></li>
+          </ul>
+        </div>
+
+        <!-- 3D-билет: две карточки стопкой, верхняя наклоняется вслед за мышью -->
+        <div class="ticket-stage" id="ticket" aria-hidden="true">
+          <div class="ticket ticket--back"></div>
+          <div class="ticket">
+            <div class="ticket__photo"><img src="assets/img/karelia-jump-v.jpg" alt="" loading="lazy"></div>
+            <div class="ticket__body">
+              <img class="ticket__logo" src="assets/logo/rapt-logo-dark.svg" alt="" width="120" height="21">
+              <p class="ticket__kind">Подарочный сертификат</p>
+              <p class="ticket__big">35<small>м</small></p>
+              <p class="ticket__what">прыжок над&nbsp;Ладогой</p>
+              <div class="ticket__rows">
+                <p><span>Кому</span>Тому, кто давно мечтал</p>
+                <p><span>Дата</span>Открытая</p>
+              </div>
+              <div class="ticket__code"></div>
+            </div>
+            <i class="ticket__shine"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Лента с акцией. ВЫКЛЮЧИТЬ: добавить атрибут hidden → <div class="marquee marquee--hot" hidden>. ВКЛЮЧИТЬ: убрать hidden.
+           Текст акции — пример, заменить на настоящий -->
+      <div class="marquee marquee--hot">
+        <div class="marquee__row"><div class="marquee__track" aria-hidden="true"><span>Новогодняя акция: сертификат на&nbsp;любой тур −10% до&nbsp;31 декабря</span><b></b><span>Новогодняя акция: сертификат на&nbsp;любой тур −10% до&nbsp;31 декабря</span><b></b><span>Новогодняя акция: сертификат на&nbsp;любой тур −10% до&nbsp;31 декабря</span><b></b><span>Новогодняя акция: сертификат на&nbsp;любой тур −10% до&nbsp;31 декабря</span><b></b><span>Новогодняя акция: сертификат на&nbsp;любой тур −10% до&nbsp;31 декабря</span><b></b><span>Новогодняя акция: сертификат на&nbsp;любой тур −10% до&nbsp;31 декабря</span><b></b></div></div>
+        <p class="sr">Новогодняя акция: сертификат на&nbsp;любой тур со&nbsp;скидкой 10% до&nbsp;31 декабря</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Другие приключения -->
+  <section class="tours tours--white-cards tours--light" aria-labelledby="tours-title">
+    <div class="wrap tours__head">
+      <div>
+        <h2 class="h2" id="tours-title">А&nbsp;если отправиться дальше?</h2>
+        <p class="tours__sub">Прыжки с&nbsp;250-метровой скалы на&nbsp;Кавказе, палаточный лагерь в&nbsp;Карелии или&nbsp;автомобильное путешествие по&nbsp;Намибии. Выбирайте приключение по&nbsp;душе.</p>
+      </div>
+      <div class="tours__arrows">
+        <button class="arrow" type="button" data-dir="-1" aria-label="Предыдущие путешествия">←</button>
+        <button class="arrow" type="button" data-dir="1" aria-label="Следующие путешествия">→</button>
+      </div>
+    </div>
+    <ul class="track" id="track" data-cards></ul>
+    <div class="wrap tours__foot">
+      <a class="btn btn--red tours__all" href="calendar.html">Все приключения</a>
+    </div>
+  </section>
+
+</main>
+
+
+<footer class="footer">
+  <div class="wrap footer__in">
+    <img src="assets/logo/rapt-logo-light.svg" alt="RAPT" width="171" height="30">
+    <nav class="footer__nav" aria-label="Разделы">
+      <a href="calendar.html">Календарь приключений</a>
+      <a href="jumps.html">Прыжки в&nbsp;Петербурге</a>
+      <a href="index.html#certificates">Сертификаты</a>
+      <a href="about.html">О&nbsp;проекте</a>
+    </nav>
+    <div class="footer__contacts">
+      <a href="https://t.me/raptteam" target="_blank" rel="noopener" data-goal="contact_click">Telegram</a>
+      <a href="https://vk.ru/rapt_team" target="_blank" rel="noopener" data-goal="contact_click">ВКонтакте</a>
+      <a href="https://www.instagram.com/raptteam/" target="_blank" rel="noopener" data-goal="contact_click">Instagram*</a>
+      <a href="mailto:droha8a@gmail.com" data-goal="contact_click">droha8a@gmail.com</a>
+      <p class="footer__hours">Пн–пт, 10:00–18:00 по&nbsp;Москве</p>
+    </div>
+    <div class="footer__legal">
+      <p>© RAPT, 2007–2026</p>
+      <a href="privacy.html">Политика обработки персональных данных</a>
+      <a href="consent.html">Согласие на&nbsp;обработку данных</a>
+      <a href="offer.html">Публичная оферта</a>
+      <button class="footer__ip" type="button" data-open="ip">ИП Нефёдов Андрей Владимирович</button>
+      <p class="footer__note">* Instagram принадлежит компании Meta, признанной экстремистской и&nbsp;запрещённой в&nbsp;России</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Всплывающие окна: данные ИП (из подвала) и противопоказания (из вопросов). Открываются кнопками с data-open -->
+<dialog class="modal" id="ip" aria-labelledby="ip-title">
+  <button class="modal__x" type="button" data-close aria-label="Закрыть">×</button>
+  <h2 class="modal__title" id="ip-title">Данные ИП</h2>
+  <dl class="modal__dl">
+    <dt>Индивидуальный предприниматель</dt><dd>Нефёдов Андрей Владимирович</dd>
+    <dt>ИНН</dt><dd>781425562262</dd>
+    <dt>ОГРНИП</dt><dd>325784700042459</dd>
+    <dt>Адрес регистрации</dt><dd>197372, Россия, г. Санкт-Петербург, ул. Планерная, д. 25, корп. 2, литера А, кв. 118</dd>
+    <dt>Регистрирующий орган</dt><dd>Межрайонная инспекция Федеральной налоговой службы № 15 по&nbsp;Санкт-Петербургу</dd>
+    <dt>Дата регистрации</dt><dd>10 февраля 2025 года</dd>
+    <dt>Электронная почта</dt><dd><a href="mailto:droha8a@gmail.com">droha8a@gmail.com</a></dd>
+    <dt>Режим работы</dt><dd>Понедельник&nbsp;— пятница, с&nbsp;10:00 до&nbsp;18:00 по&nbsp;московскому времени</dd>
+  </dl>
+</dialog>
+<dialog class="modal" id="contra" aria-labelledby="contra-title">
+  <button class="modal__x" type="button" data-close aria-label="Закрыть">×</button>
+  <h2 class="modal__title" id="contra-title">Противопоказания к&nbsp;прыжкам</h2>
+  <ul class="modal__list">
+    <li>Травмы и&nbsp;операции на&nbsp;позвоночнике, грыжи межпозвоночных дисков, сколиоз 3 степени</li>
+    <li>Пороки сердца, кардиостимулятор, нарушения ритма, гипертония 2–3 стадии, сердечная недостаточность</li>
+    <li>Бронхиальная астма</li>
+    <li>Первые 1,5–2 месяца после операции</li>
+    <li>Сильная миопия, лазерная коррекция зрения</li>
+    <li>Повышенное внутричерепное давление, эпилепсия</li>
+    <li>Тиреотоксикоз, беременность</li>
+    <li>Психиатрические заболевания в&nbsp;стадии обострения, сильные нервные расстройства</li>
+    <li>Опущение почек 2–3 степени</li>
+  </ul>
+  <p class="modal__note">Список составила врач Наталья Терских. Если сомневаетесь&nbsp;— <a href="#contact" data-close>напишите нам</a> до&nbsp;прыжка.</p>
+</dialog>
+
+<script src="js/data.js?v=20261224b" defer></script>
+<script src="js/pages.js?v=20261224b" defer></script>
+<script src="js/main.js?v=20261224b" defer></script>
+<!-- Панель примерки шрифтов: видна только когда открыт сайт с ?font=… -->
+<script>
+(function () {
+  var h = document.documentElement; if (!/(^| )f-try( |$)/.test(h.className) && new URLSearchParams(location.search).get('font') === null) return;
+  var cur = (h.className.match(/f-(unb|osw|pf|dela)/) || [, 'onest'])[1];
+  var L = [['onest', 'Onest (сейчас)'], ['unb', 'Unbounded'], ['osw', 'Oswald'], ['pf', 'Playfair Display'], ['dela', 'Dela Gothic One']];
+  var d = document.createElement('div'); d.className = 'font-try';
+  d.innerHTML = '<b>Шрифт заголовков</b>' + L.map(function (x) { return '<a href="?font=' + x[0] + '"' + (x[0] === cur ? ' class="is-on"' : '') + '>' + x[1] + '</a>'; }).join('') + '<a class="font-try__all" href="fonts.html">Сравнить все</a>';
+  document.body.appendChild(d);
+})();
+</script>
+</body>
+</html>

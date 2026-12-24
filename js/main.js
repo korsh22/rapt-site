@@ -217,10 +217,13 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const hero = document.querySelector('.t-hero');
   const form = document.getElementById('form');
   if (!stick || !hero || !('IntersectionObserver' in window)) return;
-  let pastHero = false, nearForm = false;
-  const render = () => stick.classList.toggle('is-on', pastHero && !nearForm);
+  let pastHero = false;
+  const near = new Set();
+  const render = () => stick.classList.toggle('is-on', pastHero && !near.size);
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; render(); }).observe(hero);
-  if (form) new IntersectionObserver(([e]) => { nearForm = e.isIntersecting; render(); }).observe(form);
+  // у конструктора цены и у плашки с заявкой свои кнопки — липкая прячется
+  const io = new IntersectionObserver((es) => { es.forEach((e) => { if (e.isIntersecting) near.add(e.target); else near.delete(e.target); }); render(); });
+  [document.getElementById('book'), form].filter(Boolean).forEach((s) => io.observe(s));
 })();
 
 // Появление блоков при прокрутке: заголовки, плитки, вопросы, шаги и фото выезжают снизу по очереди
@@ -589,9 +592,16 @@ document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('clic
 (function () {
   document.querySelectorAll('[data-solo]').forEach((box) => {
     const items = [...box.querySelectorAll('details')];
-    items.forEach((d) => d.addEventListener('toggle', () => {
-      if (d.open) items.forEach((o) => { if (o !== d) o.open = false; });
-    }));
+    // открываем сами: ответ выше закрывается, а заголовок, на который нажали, остаётся на том же месте экрана
+    box.addEventListener('click', (e) => {
+      const sum = e.target.closest('summary');
+      const d = sum && sum.parentElement;
+      if (!d || !items.includes(d)) return;
+      e.preventDefault();
+      const y = sum.getBoundingClientRect().top, open = !d.open;
+      items.forEach((o) => { o.open = o === d && open; });
+      window.scrollBy({ top: sum.getBoundingClientRect().top - y, behavior: 'instant' });
+    });
   });
 })();
 
@@ -662,29 +672,6 @@ document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('clic
   });
 })();
 
-// Галерея: фото открываются крупно (стрелки, клавиши ← →, Esc), видео запускается по кнопке
-(function () {
-  const grid = document.querySelector('.gal__grid');
-  if (!grid) return;
-  const imgs = [...grid.querySelectorAll('.gal__ph img')];
-  const d = document.createElement('dialog');
-  d.className = 'lbox';
-  d.setAttribute('aria-label', 'Фото');
-  d.innerHTML = '<button class="lbox__x" type="button" data-close aria-label="Закрыть">×</button><button class="lbox__nav lbox__nav--p" type="button" aria-label="Предыдущее фото">←</button><img alt=""><button class="lbox__nav lbox__nav--n" type="button" aria-label="Следующее фото">→</button>';
-  document.body.appendChild(d);
-  const big = d.querySelector('img');
-  let i = 0;
-  const show = (n) => { i = (n + imgs.length) % imgs.length; big.src = imgs[i].currentSrc || imgs[i].src; big.alt = imgs[i].alt; };
-  imgs.forEach((im, n) => im.closest('button').addEventListener('click', () => { show(n); d.showModal(); }));
-  d.querySelector('.lbox__nav--p').addEventListener('click', () => show(i - 1));
-  d.querySelector('.lbox__nav--n').addEventListener('click', () => show(i + 1));
-  d.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
-  grid.querySelectorAll('.gal__video').forEach((li) => {
-    const v = li.querySelector('video');
-    li.querySelector('.gal__play').addEventListener('click', () => { li.classList.add('is-on'); v.muted = false; v.controls = true; v.play().catch(() => {}); });
-  });
-})();
-
 // Видео в карточках истории: играет без звука, пока карточка на экране, потом останавливается
 (function () {
   const vids = document.querySelectorAll('.hc video');
@@ -698,8 +685,8 @@ document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('clic
   const header = document.querySelector('.header');
   const hero = document.getElementById('hero');
   if (!header || !hero) return;
-  const pairs = [...header.querySelectorAll('.nav a[href^="#"]')]
-    .map((a) => [a, document.getElementById(a.getAttribute('href').slice(1))]).filter((p) => p[1]);
+  const pairs = [...header.querySelectorAll('.nav a[href^="#"], .nav a[data-spy]')]
+    .map((a) => [a, document.getElementById(a.dataset.spy || a.getAttribute('href').slice(1))]).filter((p) => p[1]);
   if (!pairs.length) return;
   document.documentElement.classList.add('has-spy');
   const desktop = window.matchMedia('(min-width: 1025px)');

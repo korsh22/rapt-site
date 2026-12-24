@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RAPT — авторские туры, путешествия и&nbsp;роупджампинг в&nbsp;Санкт-Петербурге</title>
+<title>RAPT&nbsp;— авторские туры, путешествия и&nbsp;роупджампинг в&nbsp;Санкт-Петербурге</title>
 <meta name="description" content="Авторские путешествия и экспедиции по России и миру, экстрим-кэмпы и прыжки с верёвкой в Санкт-Петербурге и Ленинградской области. Команда RAPT с 2007 года.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=20261219e">
+<link rel="stylesheet" href="css/style.css?v=20261224b">
+<link rel="stylesheet" href="css/pages.css?v=20261224b">
 <link rel="icon" href="assets/logo/rapt-logo-dark.svg">
 <!-- Яндекс Метрика: вставить счётчик сюда. Цели: отправка формы (form_sent), клики по Telegram / телефону / почте (contact_click) -->
 <!-- Примерка шрифтов заголовков: ?font=unb | osw | pf | dela (onest — как сейчас). Выбор запоминается до закрытия вкладки -->
@@ -73,8 +74,8 @@
       <img src="assets/logo/rapt-logo-light.svg" alt="RAPT" width="171" height="30">
     </a>
     <nav class="nav" id="nav" aria-label="Основное меню">
-      <a href="#tours">Календарь приключений</a>
-      <a href="#spb">Прыжки в&nbsp;Петербурге</a>
+      <a href="calendar.html" data-spy="tours">Календарь приключений</a>
+      <a href="jumps.html" data-spy="spb">Прыжки в&nbsp;Петербурге</a>
       <a href="#certificates">Сертификаты</a>
       <a href="about.html">О&nbsp;проекте</a>
       <a href="#form">Связаться</a>
@@ -123,62 +124,16 @@
     </div>
 
     <!-- Порядок карточек задаётся вручную: горящие и плохо набирающиеся направления — первыми -->
-    <ul class="track" id="track">
-      <li class="card" style="--i:0">
-        <div class="card__ph card__ph--gallery"><p class="card__price">от&nbsp;34 900 ₽</p><img class="card__img" src="assets/img/karelia-jump-v.jpg" alt="Прыжок со скалы над водой в Карелии" loading="lazy"><img class="card__img" src="assets/img/karelia-camp.jpg" alt="Прыжок с верёвкой над озером" loading="lazy"><img class="card__img" src="assets/img/hammock.jpg" alt="Гамаки в лагере" loading="lazy"><img class="card__img" src="assets/img/karelia-food.jpg" alt="Ужин на костре" loading="lazy"></div>
-        <div class="card__body">
-          <h3 class="card__title">Карелия: экстрим-кэмп</h3>
-          <p class="card__text">Три дня на&nbsp;Ладоге. Прыжки со&nbsp;скалы, сапы, баня и&nbsp;вечера у&nbsp;костра.</p>
-          <div class="card__foot"><ul class="card__dates" aria-label="Даты"><li>12–14 июня</li><li>3–5 июля</li><li>7–9 августа</li><li class="card__more">ещё 2</li></ul><p class="card__group">до&nbsp;36 гостей</p></div>
-          <a class="btn btn--line" href="tour.html">Подробнее</a>
-        </div>
-      </li>
-      <li class="card" style="--i:1">
-        <div class="card__ph card__ph--gallery"><p class="card__price">от&nbsp;79 000 ₽</p><img class="card__img" src="assets/img/caucasus.jpg" alt="Девушка сидит над каньоном на Кавказе" loading="lazy"><img class="card__img" src="assets/img/climb.jpg" alt="Скалолазание" loading="lazy"><img class="card__img" src="assets/img/group.jpg" alt="Участники на скалах" loading="lazy"></div>
-        <div class="card__body">
-          <h3 class="card__title">Кавказ</h3>
-          <p class="card__text">Неделя в&nbsp;горах: прыжки над&nbsp;Сулакским каньоном, треккинг и&nbsp;местная кухня.</p>
-          <div class="card__foot"><ul class="card__dates" aria-label="Даты"><li>7–14 августа</li></ul><p class="card__group">до&nbsp;10 гостей</p></div>
-          <a class="btn btn--line" href="#">Подробнее</a>
-        </div>
-      </li>
-      <li class="card" style="--i:2">
-        <div class="card__ph card__ph--gallery"><p class="card__price">от&nbsp;49 900 ₽</p><img class="card__img" src="assets/img/karelia-sup.jpg" alt="Участники на сапах на озере в Карелии" loading="lazy"><img class="card__img" src="assets/img/boat.jpg" alt="Заброска на лодке по Ладоге" loading="lazy"><img class="card__img" src="assets/img/karelia-rock.jpg" alt="Скала у воды" loading="lazy"><img class="card__img" src="assets/img/chair.jpg" alt="Отдых в шезлонге у озера" loading="lazy"></div>
-        <div class="card__body">
-          <h3 class="card__title">Карелия: второй формат</h3>
-          <p class="card__text">Пять дней на&nbsp;озере: прыжки, сапы, домики у&nbsp;воды и&nbsp;баня.</p>
-          <div class="card__foot"><ul class="card__dates" aria-label="Даты"><li>22–26 июля</li><li>19–23 августа</li><li class="card__more">ещё 1</li></ul><p class="card__group">до&nbsp;10 гостей</p></div>
-          <a class="btn btn--line" href="#">Подробнее</a>
-        </div>
-      </li>
-      <li class="card" style="--i:3">
-        <div class="card__ph"><p class="card__price">от&nbsp;129 000 ₽</p><div class="card__img card__img--soon" aria-hidden="true"><span>Марокко</span><small>Фото с&nbsp;разведки&nbsp;— скоро</small></div></div>
-        <div class="card__body">
-          <h3 class="card__title">Марокко</h3>
-          <p class="card__text">Ущелье Тодра, ночь в&nbsp;пустыне и&nbsp;колоритные города. Перелёт отдельно.</p>
-          <div class="card__foot"><ul class="card__dates card__dates--wait" aria-label="Даты"><li>Октябрь&nbsp;— лист ожидания</li></ul><p class="card__group">до&nbsp;10 гостей</p></div>
-          <a class="btn btn--line" href="#">В&nbsp;лист ожидания</a>
-        </div>
-      </li>
-      <li class="card" style="--i:4">
-        <div class="card__ph"><p class="card__price">от&nbsp;189 000 ₽</p><div class="card__img card__img--soon" aria-hidden="true"><span>Япония</span><small>Фото с&nbsp;разведки&nbsp;— скоро</small></div></div>
-        <div class="card__body">
-          <h3 class="card__title">Япония</h3>
-          <p class="card__text">Прыжки с&nbsp;горных мостов, рёканы и&nbsp;горячие источники. Перелёт отдельно.</p>
-          <div class="card__foot"><ul class="card__dates card__dates--wait" aria-label="Даты"><li>Ноябрь&nbsp;— лист ожидания</li></ul><p class="card__group">до&nbsp;10 гостей</p></div>
-          <a class="btn btn--line" href="#">В&nbsp;лист ожидания</a>
-        </div>
-      </li>
-    </ul>
+    <!-- Карточки строятся из js/data.js -->
+    <ul class="track" id="track" data-cards></ul>
 
     <div class="wrap tours__foot">
-      <a class="btn btn--red tours__all" href="#">Все приключения</a>
+      <a class="btn btn--red tours__all" href="calendar.html">Все приключения</a>
     </div>
   </section>
 
   <!-- 3. Прыжки в Петербурге: серый градиент, слева текст и три фото мест, справа на верёвке плашка с ближайшим прыжком.
-       Плашка: два состояния. ЗИМА — .spb__state--winter, СЕЗОН — .spb__state--season.
-       Чтобы переключить, переставить атрибут hidden с одного на другое -->
+       Плашка переключается сама: есть даты прыжков в js/data.js — показывает ближайшую, нет — зимний текст -->
   <section class="spb" id="spb" aria-labelledby="spb-title">
     <div class="spb__card">
       <div class="spb__in">
@@ -186,9 +141,9 @@
           <h2 class="h2 spb__title" id="spb-title">Прыжки в&nbsp;Петербурге</h2>
           <p class="spb__lead">За&nbsp;приключениями не&nbsp;всегда нужно ехать далеко. Совсем рядом&nbsp;— три места для&nbsp;прыжков с&nbsp;верёвкой. Разная высота. И&nbsp;всего один шаг, чтобы почувствовать себя по-настоящему живым.</p>
           <ul class="spb__places">
-            <li><img src="assets/img/spb-mayak.jpg?v=2" alt="" loading="lazy"><b>Маяк</b><span>27 метров</span></li>
-            <li><img src="assets/img/spb-morkovka.jpg?v=2" alt="" loading="lazy"><b>Морковка</b><span>60 метров</span></li>
-            <li><img src="assets/img/spb-vyshka.jpg?v=2" alt="" loading="lazy"><b>Вышка</b><span>30 метров</span></li>
+            <li><img src="assets/img/spb-mayak.jpg?v=2" alt="" loading="lazy"><b>Маяк</b><span>27 метров</span><a class="spb__a" href="jumps.html#mayak" aria-label="Маяк: подробнее о площадке"></a></li>
+            <li><img src="assets/img/spb-morkovka.jpg?v=2" alt="" loading="lazy"><b>Морковка</b><span>60 метров</span><a class="spb__a" href="jumps.html#morkovka" aria-label="Морковка: подробнее о площадке"></a></li>
+            <li><img src="assets/img/spb-vyshka.jpg?v=2" alt="" loading="lazy"><b>Вышка</b><span>30 метров</span><a class="spb__a" href="jumps.html#vyshka" aria-label="Вышка: подробнее о площадке"></a></li>
           </ul>
         </div>
         <div class="spb__next">
@@ -203,7 +158,7 @@
             <p class="spb__date">Маяк · 27 метров</p>
             <p class="spb__meta">12 июня, суббота<br>12:00–17:00 · 2 500 ₽</p>
           </div>
-          <a class="btn btn--red spb__btn" href="#">Всё о&nbsp;прыжках</a>
+          <a class="btn btn--red spb__btn" href="jumps.html">Всё о&nbsp;прыжках</a>
         </div>
       </div>
     </div>
@@ -386,8 +341,8 @@
   <div class="wrap footer__in">
     <img src="assets/logo/rapt-logo-light.svg" alt="RAPT" width="171" height="30">
     <nav class="footer__nav" aria-label="Разделы">
-      <a href="#tours">Календарь приключений</a>
-      <a href="#spb">Прыжки в&nbsp;Петербурге</a>
+      <a href="calendar.html">Календарь приключений</a>
+      <a href="jumps.html">Прыжки в&nbsp;Петербурге</a>
       <a href="#certificates">Сертификаты</a>
       <a href="about.html">О&nbsp;проекте</a>
     </nav>
@@ -441,7 +396,9 @@
   <p class="modal__note">Список составила врач Наталья Терских. Если сомневаетесь&nbsp;— <a href="#form" data-close>напишите нам</a> до&nbsp;прыжка.</p>
 </dialog>
 
-<script src="js/main.js?v=20261219e" defer></script>
+<script src="js/data.js?v=20261224b" defer></script>
+<script src="js/pages.js?v=20261224b" defer></script>
+<script src="js/main.js?v=20261224b" defer></script>
 <!-- Панель примерки шрифтов: видна только когда открыт сайт с ?font=… -->
 <script>
 (function () {
