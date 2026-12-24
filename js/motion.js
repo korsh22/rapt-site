@@ -117,14 +117,6 @@
     days.slice(0, -1).forEach((d, i) => add(d, (r) => (d.classList.contains('is-pin') ? clamp(1 - (days[i + 1].getBoundingClientRect().top - r.top) / d.offsetHeight) : 0), (p) => { d.style.scale = p < 0.002 ? '' : (1 - p * 0.05).toFixed(4); }));
   });
 
-  // знак RAPT на верёвке у правого края: спускается вместе с прокруткой и качается от скорости (только широкий экран)
-  const line = document.createElement('div');
-  line.className = 'drop'; line.setAttribute('aria-hidden', 'true');
-  line.innerHTML = '<i></i><img src="assets/logo/rapt-mark.svg" alt="">';
-  document.body.appendChild(line);
-  let ang = 0, vel = 0, lastY = scrollY;
-  const drop = { cur: null };
-
   /* ---------- общий цикл: работает только пока что-то движется ---------- */
   let raf = 0;
   function frame() {
@@ -139,15 +131,8 @@
       if (v !== goal) busy = true;
       if (v !== it.cur) { it.cur = v; jobs.push(it); }
     });
-    const max = document.documentElement.scrollHeight - vh, gp = max > 0 ? clamp(scrollY / max) : 0;
-    const dd = drop.cur === null ? 0 : gp - drop.cur; drop.cur = drop.cur === null || Math.abs(dd) < 0.0004 ? gp : drop.cur + dd * 0.14; if (drop.cur !== gp) busy = true;
-    vel += Math.max(-2.2, Math.min(2.2, (scrollY - lastY) * 0.02)) - ang * 0.05; lastY = scrollY; vel *= 0.93; ang += vel;
-    if (Math.abs(ang) + Math.abs(vel) > 0.05) busy = true; else { ang = 0; vel = 0; }
     reveal();
     jobs.forEach((it) => it.set(it.cur));
-    line.style.setProperty('--y', (90 + drop.cur * (vh - 190)).toFixed(1) + 'px');
-    line.style.setProperty('--a', Math.max(-24, Math.min(24, ang)).toFixed(2) + 'deg');
-    line.classList.toggle('is-on', scrollY > vh * 0.5);
     if (busy) kick();
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }

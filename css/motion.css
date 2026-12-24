@@ -87,12 +87,3 @@
 @keyframes ask-text { from { opacity: 0; } to { opacity: 1; } }
 @keyframes ask-dots { 0%, 92% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes ask-dot { to { transform: translateY(-6px); } }
-
-/* знак на верёвке у правого края */
-.drop { display: none; }
-@media (min-width: 1400px) and (hover: hover) {
-  .drop { display: block; position: fixed; z-index: 9; right: 14px; top: 0; width: 34px; height: var(--y, 90px); pointer-events: none; opacity: 0; transform: rotate(var(--a, 0deg)); transform-origin: 50% 0; transition: opacity .4s; }
-  .drop.is-on { opacity: 1; }
-  .drop i { position: absolute; left: 50%; top: 0; bottom: 14px; width: 2px; margin-left: -1px; background: var(--red); }
-  .drop img { position: absolute; left: 0; bottom: 0; width: 34px; height: auto; filter: drop-shadow(0 0 0 #fff) drop-shadow(0 4px 8px rgba(0,0,0,.35)); }
-}
