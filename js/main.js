@@ -283,7 +283,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   let cur = null;
   const update = () => {
     const mid = window.innerHeight / 2;
-    const s = secs.find((x) => { const r = x.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; });
+    const s = secs.filter((x) => { const r = x.getBoundingClientRect(); return r.top <= mid && r.bottom >= mid; }).pop(); // верхний лист
     const bg = (s && s.dataset.bg) || '';
     if (bg !== cur) { cur = bg; document.body.dataset.bg = bg; }
   };

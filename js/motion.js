@@ -56,7 +56,7 @@
   /* ---------- движение, привязанное к прокрутке ---------- */
   // Каждый элемент: at() — где он сейчас (0…1 или −1…1), set(p) — как выглядит в этой точке
   const items = [];
-  const add = (ref, at, set) => items.push({ ref, at, set, cur: null });
+  const add = (ref, at, set, now) => items.push({ ref, at, set, now, cur: null }); // now — без сглаживания
   const enter = (r, from, to) => clamp((innerHeight * from - r.top) / (innerHeight * (from - to)));
 
   // первый экран отстаёт от прокрутки, и следующий блок наезжает на него сразу во всю ширину
@@ -69,19 +69,49 @@
     });
   });
 
-  // блоки сразу стоят во всю свою ширину, а содержимое внутри мягко поднимается следом
-  $$('.story__in, .places > .wrap, .book > .wrap, .faq-sec--dark > .wrap, .crew--dark > .wrap, .people > .wrap, .gift__in, .ask__main, .footer__in').forEach((el) => {
-    const box = el.closest('section, footer'), foot = box.matches('.footer');
-    add(box, (r) => (foot ? clamp((innerHeight - r.top) / Math.min(r.height, innerHeight * 0.6)) : enter(r, 1, 0.35)), (p) => {
-      const k = 1 - ease(p);
-      el.style.translate = k < 0.002 ? '' : `0 ${(k * (foot ? 36 : small() ? 44 : 90)).toFixed(1)}px`;
-    });
+  // блоки лежат листами: уходящий отстаёт от прокрутки, следующий накрывает его ровным краем во всю ширину.
+  // Два белых подряд не накрывают друг друга: края не видно, и текст выглядел бы срезанным
+  const sheets = $$('main > section:not([hidden])');
+  const tone = (el) => getComputedStyle(el).backgroundColor;
+  sheets.forEach((el, i) => {
+    el.classList.add('is-sheet');
+    const next = sheets[i + 1];
+    if (!next || el.matches('.is-under') || tone(el) === tone(next)) return;
+    add(el, () => { const left = el.offsetTop + el.offsetHeight - scrollY; return left <= 0 ? 0 : clamp(1 - left / innerHeight); },
+      (p) => { el.style.translate = p ? `0 ${(p * innerHeight * (small() ? 0.25 : 0.42)).toFixed(1)}px` : ''; }, true);
   });
+  // переход по ссылке считает место блока без сдвига
+  document.addEventListener('click', (e) => {
+    const l = e.target.closest('a[href*="#"]'), id = l && l.hash.slice(1), t = id && document.getElementById(id);
+    if (t && t.classList.contains('is-sheet')) t.style.translate = '';
+  }, true);
+
+  // каждая часть блока поднимается, когда сама доходит до экрана: заголовок, карточка, кнопка внизу
+  let last = 0; // на сколько страница прокручивается всего
+  const rise = (el, dist) => {
+    let y = 0;
+    add(el, (r) => {
+      const top = r.top - y, to = Math.max(innerHeight * 0.55, Math.min(innerHeight - 40, top + scrollY - last + 30));
+      return clamp((innerHeight - top) / (innerHeight - to));
+    }, (p) => { const k = 1 - ease(p); y = k < 0.002 ? 0 : k * dist * (small() ? 0.42 : 1); el.style.translate = y ? `0 ${y.toFixed(1)}px` : ''; });
+  };
+  const BIG = '.spb__card, .gift__card, .ask, .plaque';
+  $$(BIG).forEach((el) => rise(el, 190));
+  $$('.tours__head, .tours__foot, .sl-head, .story__in > *, .story__nums > *, .reviews__in > *, .apply__in > *, .hello__in > *, .xlink__in > *, .places > .wrap > *, .people > .wrap > *, .faq-sec > .wrap > *, .crew > .wrap > *, .book > .wrap > *, .life > .wrap > *, .gal > .wrap > *, .city > .wrap > *')
+    .filter((el) => !el.matches(BIG + ', #gal-tiles, .sl, .track') && !el.closest('#cal'))
+    .forEach((el) => rise(el, 100 + ([...el.parentElement.children].indexOf(el) % 4) * 45));
+  $$('.footer__in').forEach((el) => add(el.parentElement, (r) => clamp((innerHeight - r.top) / Math.min(r.height, innerHeight * 0.6)), (p) => { const k = 1 - ease(p); el.style.translate = k < 0.002 ? '' : `0 ${(k * 36).toFixed(1)}px`; }));
 
   // фото «плывут» внутри своих рамок
   $$('.story__ph img, .life__ph img, .city__ph img, .ask__ph img, .plaque__bg').forEach((img) => {
     img.parentElement.classList.add('px'); img.classList.add('px__i');
     add(img.parentElement, (r) => clamp((innerHeight - r.top) / (innerHeight + r.height)) * 2 - 1, (p) => { img.style.translate = `0 ${(p * -6).toFixed(2)}%`; });
+  });
+  // фото в карточках туров и моментов тоже чуть сдвигаются
+  $$('.card__ph, .mo').forEach((box) => {
+    const pics = $$('img', box); if (!pics.length || box.closest('#cal')) return;
+    pics.forEach((i) => i.classList.add('px__i'));
+    add(box, (r) => clamp((innerHeight - r.top) / (innerHeight + r.height)) * 2 - 1, (p) => pics.forEach((i) => { i.style.translate = `0 ${(p * -6).toFixed(2)}%`; }));
   });
   $$('.xlink__b').forEach((img) => add(img.parentElement, (r) => clamp((innerHeight - r.top) / (innerHeight + r.height)) * 2 - 1, (p) => { img.style.translate = `0 ${(p * (small() ? -14 : -46)).toFixed(1)}px`; }));
 
@@ -122,12 +152,13 @@
   function frame() {
     raf = 0;
     const vh = innerHeight; let busy = false;
+    last = document.documentElement.scrollHeight - vh;
     const jobs = [];
     items.forEach((it) => {
       const r = it.ref.getBoundingClientRect();
       if (!r.height || (it.cur !== null && (r.top > vh * 1.4 || r.bottom < -vh * 0.4))) { if (r.height) { const e = it.at(r); if (e !== it.cur) { it.cur = e; jobs.push(it); } } return; }
       const goal = it.at(r), d = it.cur === null ? 0 : goal - it.cur;
-      const v = it.cur === null || Math.abs(d) < 0.0015 ? goal : it.cur + d * 0.16;
+      const v = it.now || it.cur === null || Math.abs(d) < 0.0015 ? goal : it.cur + d * 0.16;
       if (v !== goal) busy = true;
       if (v !== it.cur) { it.cur = v; jobs.push(it); }
     });

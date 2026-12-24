@@ -57,9 +57,12 @@
 .mo-on .split .wd-in { opacity: 0; transition: opacity .45s ease calc(var(--w, 0) * 60ms), color .3s ease .75s; }
 .mo-on .split.in .wd-in { opacity: 1; }
 
-/* первый экран лежит под следующими блоками */
-.mo-on .is-under { z-index: 0; }
-.mo-on .is-under ~ * { position: relative; z-index: 1; }
+/* блоки лежат листами, каждый следующий выше предыдущего */
+.mo-on .is-sheet { position: relative; z-index: 1; }
+.mo-on .is-sheet.is-under { z-index: 0; }
+.mo-on .spb, .mo-on .gift { background: #fff; }
+.mo-on .gift { transition: background-color .7s ease; }
+.mo-on body[data-bg="red"] .gift { background: var(--red); }
 
 .mo-on .px { overflow: clip; }
 .mo-on .px__i { scale: 1.14; }
