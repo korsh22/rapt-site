@@ -57,25 +57,13 @@
 .mo-on .split .wd-in { opacity: 0; transition: opacity .45s ease calc(var(--w, 0) * 60ms), color .3s ease .75s; }
 .mo-on .split.in .wd-in { opacity: 1; }
 
-/* блоки лежат листами, каждый следующий выше предыдущего */
-.mo-on .is-sheet { position: relative; z-index: 1; }
-.mo-on .is-sheet.is-under { z-index: 0; }
-.mo-on .spb, .mo-on .gift { background: #fff; }
-.mo-on .gift { transition: background-color .7s ease; }
-.mo-on body[data-bg="red"] .gift { background: var(--red); }
-
-.mo-on .px { overflow: clip; }
-.mo-on .px__i { scale: 1.14; }
-
-/* программа: дни складываются стопкой */
-.mo-on .dday { position: relative; transform-origin: 50% 0; box-shadow: 0 -10px 24px -18px rgba(0,0,0,.5); }
-.mo-on .pdays { overflow-anchor: none; }
-.mo-on .dday.is-pin { position: sticky; top: var(--top); }
-/* шаги на телефоне: следующий накрывает предыдущий */
-@media (max-width: 560px) {
-  .mo-on .way__item { position: sticky; top: 84px; box-shadow: 0 -5px 14px -10px rgba(0,0,0,.3); }
-  .mo-on .way__item:nth-child(2) { top: 94px; } .mo-on .way__item:nth-child(3) { top: 104px; } .mo-on .way__item:nth-child(4) { top: 114px; }
-}
+/* части блоков появляются один раз; сами блоки не двигаются и не накрывают друг друга */
+.mo-on .up { opacity: 0; }
+.mo-on .up--big { opacity: 1; translate: 0 56px; }
+.mo-on .up.in { opacity: 1; translate: none; animation: up .75s cubic-bezier(.2,.7,.2,1) calc(var(--u, 0) * 80ms) backwards; }
+.mo-on .up--big.in { animation-name: up-big; }
+@keyframes up { from { opacity: 0; translate: 0 36px; } }
+@keyframes up-big { from { translate: 0 56px; } }
 
 /* переписка: вопрос, «печатает…», ответ */
 .mo-on .ask .ask__b { opacity: 0; transform: translateY(26px) scale(.86); transform-origin: 100% 100%; }
