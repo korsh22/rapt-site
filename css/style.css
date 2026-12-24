@@ -1496,8 +1496,9 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 
 /* «Все приключения»: кнопка ровно посередине между карточками и низом блока */
 .tours--white-cards { padding-bottom: 0; }
-.tours--white-cards .track { padding-bottom: 0; }
-.tours--white-cards .tours__foot { margin: 0; padding-top: clamp(32px, 4vw, 52px); padding-bottom: clamp(32px, 4vw, 52px); }
+/* запас снизу, чтобы тень карточки при наведении не обрезалась; на отступ до кнопки не влияет */
+.tours--white-cards .track { padding-bottom: 48px; margin-bottom: -48px; }
+.tours--white-cards .tours__foot { position: relative; z-index: 1; margin-top: 0; margin-bottom: 0; padding-top: clamp(32px, 4vw, 52px); padding-bottom: clamp(32px, 4vw, 52px); }
 .tours--white-cards .tours__foot .btn { margin: 0; }
 /* фото площадок на главной ведут на страницу прыжков */
 .spb__a { position: absolute; inset: 0; border-radius: inherit; }
