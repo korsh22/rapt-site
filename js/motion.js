@@ -59,23 +59,22 @@
   const add = (ref, at, set) => items.push({ ref, at, set, cur: null });
   const enter = (r, from, to) => clamp((innerHeight * from - r.top) / (innerHeight * (from - to)));
 
-  // первый экран: фото уходит медленнее страницы, текст плавно гаснет
+  // первый экран отстаёт от прокрутки, и следующий блок наезжает на него сразу во всю ширину
   $$('.hero, .t-hero').forEach((h) => {
-    const bg = $('.slider__video, .t-hero__bg', h), tx = $('.hero__in, .t-hero__in', h);
-    add(h, (r) => clamp(-r.top / r.height), (p) => {
-      if (bg) bg.style.translate = `0 ${(p * 22).toFixed(2)}%`;
-      if (tx) { tx.style.translate = `0 ${(p * (small() ? 40 : 110)).toFixed(1)}px`; tx.style.opacity = small() ? '' : clamp(1.25 - p * 1.7).toFixed(3); }
+    const tx = $('.hero__in, .t-hero__in', h);
+    h.classList.add('is-under');
+    add(h, () => clamp(scrollY / h.offsetHeight), (p) => {
+      h.style.translate = p ? `0 ${(p * h.offsetHeight * (small() ? 0.2 : 0.38)).toFixed(1)}px` : '';
+      if (tx) tx.style.opacity = small() ? '' : clamp(1.25 - p * 1.7).toFixed(3);
     });
   });
 
-  // тёмные и цветные блоки раскрываются в стороны, пока выезжают на экран
-  $$('main > .tours--dark:not(.cal), .story, .faq-sec--dark, .crew--dark, .people, .hist, .gift__card, .places, .book, .spb__card, .ask, .plaque, .footer').forEach((el) => {
-    const foot = el.matches('.footer');
-    const cs = getComputedStyle(el), end = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map((v) => parseFloat(v) || 0);
-    add(el, (r) => (foot ? clamp((innerHeight - r.top) / Math.min(r.height, innerHeight * 0.6)) : enter(r, 1, 0.4)), (p) => {
-      if (p >= 0.999) { el.style.clipPath = ''; return; }
-      const k = 1 - ease(p), side = (small() ? 14 : Math.min(120, innerWidth * 0.07)) * k, r = end.map((v) => (v + (48 - v) * k).toFixed(1) + 'px').join(' ');
-      el.style.clipPath = `inset(0 ${side.toFixed(1)}px round ${r})`;
+  // блоки сразу стоят во всю свою ширину, а содержимое внутри мягко поднимается следом
+  $$('.story__in, .places > .wrap, .book > .wrap, .faq-sec--dark > .wrap, .crew--dark > .wrap, .people > .wrap, .gift__in, .ask__main, .footer__in').forEach((el) => {
+    const box = el.closest('section, footer'), foot = box.matches('.footer');
+    add(box, (r) => (foot ? clamp((innerHeight - r.top) / Math.min(r.height, innerHeight * 0.6)) : enter(r, 1, 0.35)), (p) => {
+      const k = 1 - ease(p);
+      el.style.translate = k < 0.002 ? '' : `0 ${(k * (foot ? 36 : small() ? 44 : 90)).toFixed(1)}px`;
     });
   });
 
