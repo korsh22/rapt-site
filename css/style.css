@@ -499,7 +499,7 @@ a { color: inherit; }
 /* два тёмных блока подряд — между ними небольшой зазор */
 .nums + .why, .t-prog + .t-price { margin-top: var(--edge); }
 .nums__sticky { border-radius: var(--r-block); }
-.footer { border-radius: var(--r-block) var(--r-block) 0 0; margin: var(--edge) var(--edge) 0; }
+.footer { border-radius: var(--r-block) var(--r-block) 0 0; margin: var(--edge) 0 0; }
 .apply--sell { margin-bottom: 0; }
 
 /* инструкторы: на красном фоне страницы, капитан — крупной карточкой, остальные сеткой.
