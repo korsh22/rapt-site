@@ -572,12 +572,12 @@
   .hero + #tours .tours__foot { grid-area: 1 / 1; width: 100%; align-self: center; justify-content: flex-end; margin-bottom: 12px; padding-top: 0; padding-bottom: 0; padding-right: calc(var(--gut) + 134px); pointer-events: none; }
   .hero + #tours .tours__foot .btn { pointer-events: auto; min-height: 50px; }
   .hero + #tours .track { grid-area: 2 / 1; min-width: 0; padding-top: 10px; }
-  .hero + #tours .card { flex-basis: clamp(290px, 23.5vw, 360px); height: clamp(416px, calc(100svh - 224px), 700px); }
+  .hero + #tours .card { flex-basis: clamp(290px, 23.5vw, 360px); height: clamp(416px, calc(100svh - 208px), 700px); }
   .hero + #tours .card__ph { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
   .hero + #tours .card__body { flex: none; gap: 10px; padding: 18px 20px 20px; }
   .hero + #tours .card__title { font-size: 21px; }
   .hero + #tours .card__text { flex: none; font-size: 15px; line-height: 1.4; }
-  .hero + #tours .card__foot { gap: 6px; padding-top: 0; }
+  .hero + #tours .card__foot { gap: 6px; padding-top: 6px; }
   .hero + #tours .card__dates { gap: 4px; }
   .hero + #tours .card__dates li { padding: 5px 9px; font-size: 13px; }
 }
@@ -596,6 +596,6 @@ main > .gift { padding-top: var(--sec); }
 .gift__in { padding-top: clamp(40px, 5.6vw, 84px); }
 main > :is(.days, .life), main > .reviews + .faq-sec:not(.faq-sec--dark), main > :is(.gal, .city) + .plaque-sec, main > .plaque-sec + :is(.gift, .tours--light) { padding-top: 0; }
 @media (min-width: 901px) {
-  main > .hero + #tours { padding: 104px 0 44px; }
+  main > .hero + #tours { padding: 104px 0 var(--sec); } /* карточки целиком в экране, под ними — общий отступ */
   main > .hero + #tours .tours__foot { padding-top: 0; padding-bottom: 0; }
 }
