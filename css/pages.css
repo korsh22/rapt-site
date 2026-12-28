@@ -562,3 +562,23 @@
 @media (max-width: 640px) { .city__ph { gap: 6px; } .city__ph a { padding: 10px; border-radius: 14px; } .city__ph b { font-size: 15.5px; } .city__ph span { font-size: 13px; } .city__sub { font-size: 16px; } .city__in { margin-top: 20px; gap: 12px; } }
 /* галерея на телефоне: два фото справа ровно по высоте видео */
 @media (max-width: 760px) { .gt--3, .gt--4 { height: 100%; } .gt--3 .gt__ph, .gt--4 .gt__ph { position: absolute; inset: 0; } }
+
+/* Главная, «Ближайшие приключения»: весь блок помещается в один экран. Фото занимает высоту, оставшуюся от заголовка и текста;
+   «Все приключения» стоит в строке заголовка рядом со стрелками. На телефоне и планшете всё по-прежнему */
+@media (min-width: 901px) {
+  .hero + #tours { display: grid; grid-template: auto auto / minmax(0, 1fr); padding: 88px 0 28px; }
+  .hero + #tours .tours__head { grid-area: 1 / 1; width: 100%; align-items: center; min-height: 54px; margin-bottom: 6px; }
+  .hero + #tours .h2 { max-width: none; font-size: clamp(32px, 3.2vw, 48px); line-height: 1.1; white-space: nowrap; }
+  .hero + #tours .tours__foot { grid-area: 1 / 1; width: 100%; align-self: center; justify-content: flex-end; margin-bottom: 6px; padding-top: 0; padding-bottom: 0; padding-right: calc(var(--gut) + 134px); pointer-events: none; }
+  .hero + #tours .tours__foot .btn { pointer-events: auto; min-height: 50px; }
+  .hero + #tours .track { grid-area: 2 / 1; min-width: 0; padding-top: 10px; }
+  .hero + #tours .card { flex-basis: clamp(290px, 23.5vw, 360px); height: clamp(430px, calc(100svh - 186px), 700px); }
+  .hero + #tours .card__ph { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+  .hero + #tours .card__body { flex: none; gap: 8px; padding: 16px 20px 18px; }
+  .hero + #tours .card__title { font-size: 21px; }
+  .hero + #tours .card__text { flex: none; font-size: 15px; line-height: 1.4; }
+  .hero + #tours .card__foot { gap: 6px; padding-top: 0; }
+  .hero + #tours .card__dates { gap: 4px; }
+  .hero + #tours .card__dates li { padding: 5px 9px; font-size: 13px; }
+}
+@media (min-width: 901px) and (max-width: 1400px) { .hero + #tours .card__dates li { padding: 5px 6px; font-size: 12.5px; letter-spacing: -0.01em; } }

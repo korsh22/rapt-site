@@ -564,6 +564,9 @@ document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('clic
   if (next) next.addEventListener('pointermove', (e) => { if (useRope() && e.pointerType === 'mouse') { va += Math.max(-0.12, Math.min(0.12, e.movementX * 0.006)); kick(); } });
   addEventListener('resize', () => { measure(); parallax(); });
   measure(); parallax();
+  // шрифты и фото меняют высоту блока — длину верёвки меряем ещё раз
+  addEventListener('load', measure);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
 })();
 
 // «RAPT в цифрах»: число досчитывает от нуля, когда плитка появилась на экране (год 2007 — без пробела)
