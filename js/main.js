@@ -525,7 +525,7 @@ document.querySelectorAll('[data-goal]').forEach((a) => a.addEventListener('clic
     if (!next) return;
     card.classList.toggle('spb--rope', useRope());
     const s = next.style.transform; next.style.transform = 'none';
-    rope = Math.max(60, next.getBoundingClientRect().top - card.getBoundingClientRect().top);
+    rope = Math.max(60, next.getBoundingClientRect().top - card.getBoundingClientRect().top); // верх белого блока = край чёрного над ним
     next.style.transform = s;
     card.style.setProperty('--rope', rope + 'px');
   }

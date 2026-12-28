@@ -1145,10 +1145,10 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
 .spb__bg { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); transition: none; will-change: transform; }
 .spb__card:hover .spb__bg { transform: translate3d(0, var(--py, 0px), 0) scale(1.14); }
 .spb__next { position: relative; transform-origin: 50% calc(-1 * var(--rope, 300px)); transform: translate3d(0, var(--sy, 0px), 0) rotate(var(--sa, 0deg)); will-change: transform; }
-.spb__rope { display: none; position: absolute; left: 50%; bottom: calc(100% - 6px); width: 4px; margin-left: -2px; height: calc(var(--rope, 300px) + var(--sy, 0px)); border-radius: 3px; pointer-events: none;
+.spb__rope { display: none; position: absolute; left: 50%; bottom: calc(100% - 6px); width: 4px; margin-left: -2px; height: calc(var(--rope, 300px) + var(--sy, 0px) + 6px); border-radius: 3px; pointer-events: none;
   background: repeating-linear-gradient(180deg, #C2453F 0 7px, #A8362F 7px 9px); box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
 .spb__rope::after { content: ""; position: absolute; left: 50%; bottom: -4px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; border: 3px solid #fff; background: var(--red); box-shadow: 0 4px 12px -4px rgba(0,0,0,.5); }
-.spb__rope::before { content: ""; position: absolute; left: 50%; top: -2px; width: 26px; height: 8px; margin-left: -13px; border-radius: 0 0 6px 6px; background: #fff; }
+.spb__rope::before { content: ""; position: absolute; left: 50%; top: -5px; width: 26px; height: 13px; margin-left: -13px; border-radius: 0 0 6px 6px; background: var(--ink); }
 .spb--rope .spb__rope { display: block; }
 @keyframes spb-drop { 0% { opacity: 0; transform: translateY(-70px); } 45% { opacity: 1; transform: translateY(12px); } 68% { transform: translateY(-6px); } 86% { transform: translateY(2px); } 100% { opacity: 1; transform: none; } }
 .spb--anim:not(.is-in) :is(.spb__text > *, .spb__places li) { opacity: 0; }
@@ -1372,17 +1372,18 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
   .tours--white-cards .tours__foot .btn { width: 100%; justify-content: center; }
 }
 
-/* Петербург: серый градиент вместо фото, фото мест крупнее, плашка компактнее */
-.spb__card { min-height: 0; background: radial-gradient(90% 120% at 78% 0%, #777C82 0%, rgba(119,124,130,0) 62%), linear-gradient(120deg, #26282A 0%, #3A3E42 55%, #2B2F34 100%); }
+/* Петербург: белый блок без рамки, чёрная плашка висит на верёвке от края чёрного блока выше */
+.spb { padding: 0; background: var(--paper); overflow-x: clip; }
+.spb__card { min-height: 0; margin: 0; border-radius: 0; overflow: visible; background: none; color: var(--ink); }
 .spb__card::after { display: none; }
-.spb__in { align-items: flex-end; }
+.spb__in { align-items: flex-end; padding-top: clamp(56px, 7vw, 112px); padding-bottom: clamp(56px, 7vw, 112px); }
 .spb__text { flex: 0 1 680px; max-width: 680px; justify-items: stretch; }
-.spb__lead { max-width: none; font-size: 18px; line-height: 1.5; color: #F0F0F0; text-wrap: pretty; }
+.spb__lead { max-width: none; font-size: 18px; line-height: 1.5; color: #3A3A3A; text-wrap: pretty; }
 .spb__places { gap: 14px; }
-.spb__places li { flex: 1 1 0; width: auto; min-width: 0; padding: 16px; }
+.spb__places li { flex: 1 1 0; width: auto; min-width: 0; padding: 16px; border: 0; color: #fff; }
 .spb__places b { font-size: 20px; }
 .spb__places span { font-size: 15px; }
-.spb__next { width: min(330px, 100%); padding: 22px; }
+.spb__next { width: min(360px, 100%); padding: 26px; background: var(--ink); color: #fff; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
 .spb__meta { line-height: 1.5; }
 .spb__btn { margin-top: 18px; min-height: 48px; }
 @media (max-width: 900px) {
@@ -1394,7 +1395,7 @@ html.f-dela :is(.h2, .faq-sec__title, .gift__title, .apply__title, .crew__title)
   .spb__places span { font-size: 13px; }
   .spb__next { width: 100%; padding: 18px; }
 }
-@media (max-width: 640px) { .spb__lead { font-size: 16px; } .spb__in { padding-top: 32px; padding-bottom: 20px; } .spb__btn { margin-top: 14px; } }
+@media (max-width: 640px) { .spb__lead { font-size: 16px; } .spb__in { padding-top: 56px; padding-bottom: 56px; } .spb__btn { margin-top: 14px; } }
 
 /* О проекте + цифры: один графитовый блок */
 .story__in { min-height: 540px; }

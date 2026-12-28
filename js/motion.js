@@ -53,7 +53,7 @@
   /* ---------- части блоков один раз мягко появляются и дальше стоят на месте ---------- */
   // К самой прокрутке ничего не привязано: блоки не наезжают друг на друга и ничего не закрывают
   const up = (el, i, big) => { el.classList.add('up'); if (big) el.classList.add('up--big'); el.style.setProperty('--u', Math.min(i, 4)); wait.push(el); };
-  const BIG = '.spb__card, .gift__card, .ask, .plaque';
+  const BIG = '.gift__card, .ask, .plaque';
   $$(BIG).forEach((el) => up(el, 0, true));
   $$('.tours__foot, .story__in > *, .story__nums > *, .reviews__in > *, .apply__in > *, .hello__in > *, .xlink__in > *, .places > .wrap > *, .people > .wrap > *, .faq-sec > .wrap > *, .crew > .wrap > *, .book > .wrap > *, .life > .wrap > *, .city > .wrap > *, .way__grid > *, .sl > *, #gal-tiles > *, .pdays > *')
     .filter((el) => !el.matches(BIG + ', .rv') && !el.querySelector('.rv') && !el.closest('#cal'))
